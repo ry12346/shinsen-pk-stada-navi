@@ -1382,7 +1382,41 @@ function setCurrentByIndex(idx){
  if(prev){prev.href='#'+stageKeys[Math.max(0,idx-1)]; prev.style.opacity=idx===0?'.45':'1';}
  if(next){next.href='#'+stageKeys[Math.min(stageKeys.length-1,idx+1)]; next.style.opacity=idx===stageKeys.length-1?'.45':'1';}
 }
+// While a menu link / prev-next scrolls the page smoothly, keep the chosen stage
+// highlighted instead of recomputing it from each intermediate scroll position
+// (that recomputation made the selected row and the previous row flicker).
+// The lock ends when the scroll reaches its destination, when the user scrolls by
+// hand, or after a quiet fallback period. (scrollend is not used: a late scrollend
+// from the previous scroll can arrive right after a new click.)
+let navLock=null, navTargetY=null, navLockTimer=null, navLockStart=0;
+function scrollTargetY(el){
+ if(!el) return null;
+ const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ return Math.max(0,Math.min(max,el.getBoundingClientRect().top+window.scrollY-pad));
+}
+function armStageLock(){clearTimeout(navLockTimer);navLockTimer=setTimeout(onStageLockTimer,1200);}
+function onStageLockTimer(){
+ // still short of the destination (slow or paused rendering): keep waiting, up to 4s in total
+ if(navTargetY!==null&&Math.abs(window.scrollY-navTargetY)>2&&performance.now()-navLockStart<4000){armStageLock();return;}
+ releaseStageLock();
+}
+function lockStage(i,el){navLock=i;navTargetY=scrollTargetY(el);navLockStart=performance.now();setCurrentByIndex(i);armStageLock();}
+function releaseStageLock(){navLock=null;navTargetY=null;clearTimeout(navLockTimer);}
+['wheel','touchstart','keydown'].forEach(t=>window.addEventListener(t,()=>{if(navLock!==null)releaseStageLock()},{passive:true}));
+function stageIndexFor(id){
+ const i=stageKeys.indexOf(id); if(i>=0) return i;
+ const el=id&&document.getElementById(id); const st=el&&el.closest('.stage');
+ return st?stageKeys.indexOf(st.id):-1;
+}
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented) return;
+ const a=e.target.closest('a[href^="#"]'); if(!a) return;
+ let id=a.getAttribute('href').slice(1); try{id=decodeURIComponent(id)}catch(_){}
+ const i=stageIndexFor(id); if(i>=0) lockStage(i,document.getElementById(id));
+});
 function detectStage(){
+ if(navLock!==null){if(navTargetY!==null&&Math.abs(window.scrollY-navTargetY)<=2)releaseStageLock();else armStageLock();return;}
  const marker=window.scrollY + Math.min(180,window.innerHeight*.28);
  let idx=0;
  stageKeys.forEach((k,i)=>{const el=document.getElementById(k); if(el && el.offsetTop<=marker) idx=i;});
@@ -1391,7 +1425,7 @@ function detectStage(){
  setCurrentByIndex(idx);
 }
 window.addEventListener('scroll',detectStage,{passive:true}); window.addEventListener('resize',detectStage);
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const i=stageKeys.indexOf(h);if(i>=0)setCurrentByIndex(i)});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(_){}const i=stageIndexFor(h);if(i>=0&&i!==navLock)lockStage(i,document.getElementById(h))});
 setTimeout(detectStage,0);
 
 // desktop hamburger uses the same drawer
@@ -1407,9 +1441,9 @@ const closeA=drawer&&drawer.querySelector('.close-btn'); if(closeA)closeA.addEve
 // bottom-nav prev/next: scroll explicitly instead of relying on native anchor jump
 function goToStage(id){
  const el=document.getElementById(id);
+ const i=stageKeys.indexOf(id); if(i>=0) lockStage(i,el);
  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
  if(location.hash!=='#'+id){try{history.pushState(null,'','#'+id)}catch(e){location.hash=id}}
- const i=stageKeys.indexOf(id); if(i>=0) setCurrentByIndex(i);
 }
 if(prev) prev.addEventListener('click',e=>{e.preventDefault();goToStage(prev.getAttribute('href').slice(1))});
 if(next) next.addEventListener('click',e=>{e.preventDefault();goToStage(next.getAttribute('href').slice(1))});
