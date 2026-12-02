@@ -312,7 +312,12 @@ document.querySelectorAll('.tool-tab').forEach(btn=>btn.addEventListener('click'
 })();
 
 // ================= 速度計算機 =================
-// 共通データ。data/generals.csv, data/tactics.csv, data/enemy_generals.csv を編集すると更新されます。
+// 武将の速度（Lv1・成長値）は真戦データ帳（ry12346.github.io）の heroes.json を正として読み込みます。
+// 新しい武将はデータ帳に追加されれば自動でここにも出ます。
+// data/generals.csv は、データ帳を読めなかったときの予備です。
+// data/tactics.csv（速度ボーナス戦法）, data/enemy_generals.csv（土地守備軍の大将）はこのサイト固有のデータです。
+const SHARED_HEROES_URL = 'https://ry12346.github.io/data/heroes.json';
+const FACTION_ORDER = ['織田','豊臣','徳川','武田','上杉','群雄'];
 let BUILTIN_GENERALS = [];
 let BUILTIN_TACTICS = [];
 let BUILTIN_ENEMIES = [];
@@ -328,14 +333,32 @@ function parseCSV(text){
   return obj;
  });
 }
+async function loadSharedGenerals(){
+ const res = await fetch(SHARED_HEROES_URL, {cache:'no-cache'});
+ if(!res.ok) throw new Error('heroes.json '+res.status);
+ const heroes = await res.json();
+ const list = heroes.filter(h=>h && h.name && h.stats && Array.isArray(h.stats.spd)).map(h=>({
+  name:h.name, kana:h.kana||'', faction:h.faction||'',
+  lv1Speed:Number(h.stats.spd[0]), increment:Number(h.stats.spd[1]||0)
+ }));
+ if(!list.length) throw new Error('heroes.json: no generals');
+ return list;
+}
 async function loadBuiltinData(){
+ let csvGenerals = [];
  try{
   const res = await fetch('data/generals.csv');
   const rows = parseCSV(await res.text());
-  BUILTIN_GENERALS = rows.filter(r=>r.name).map(r=>({
+  csvGenerals = rows.filter(r=>r.name).map(r=>({
    name:r.name, lv1Speed:Number(r.lv1Speed||0), increment:Number(r.increment||0)
   }));
- }catch(e){ BUILTIN_GENERALS = []; }
+ }catch(e){ csvGenerals = []; }
+ try{
+  BUILTIN_GENERALS = await loadSharedGenerals();
+ }catch(e){
+  // データ帳に届かないとき（オフライン等）は、このサイトの generals.csv だけで動かす
+  BUILTIN_GENERALS = csvGenerals;
+ }
  try{
   const res = await fetch('data/tactics.csv');
   const rows = parseCSV(await res.text());
@@ -375,10 +398,28 @@ function dupeSelectHTML(prefix){
  html += '</select>';
  return html;
 }
+function generalOptionHTML(g, gi){
+ return '<option value="'+gi+'">'+g.name+'（Lv1速度'+g.lv1Speed+(g.increment?' / +'+g.increment+'per Lv':'')+'）</option>';
+}
+// 勢力ごと・読み順に並べる
+function generalOptionsHTML(){
+ let html = '<option value="">武将を選択</option>';
+ const indexed = BUILTIN_GENERALS.map((g,gi)=>({g,gi}));
+ const grouped = indexed.some(x=>x.g.faction);
+ if(!grouped){ indexed.forEach(x=>{ html += generalOptionHTML(x.g, x.gi); }); return html; }
+ const factions = FACTION_ORDER.concat([...new Set(indexed.map(x=>x.g.faction))].filter(f=>!FACTION_ORDER.includes(f)));
+ factions.forEach(f=>{
+  const members = indexed.filter(x=>x.g.faction===f).sort((a,b)=>(a.g.kana||a.g.name).localeCompare(b.g.kana||b.g.name,'ja'));
+  if(!members.length) return;
+  html += '<optgroup label="'+(f||'その他')+'">';
+  members.forEach(x=>{ html += generalOptionHTML(x.g, x.gi); });
+  html += '</optgroup>';
+ });
+ return html;
+}
 function buildSlot(label, i){
  const slot = document.createElement('div'); slot.className='slot'; slot.dataset.slot=i;
- let genOpts = '<option value="">武将を選択</option>';
- BUILTIN_GENERALS.forEach((g,gi)=>{ genOpts += '<option value="'+gi+'">'+g.name+'（Lv1速度'+g.lv1Speed+(g.increment?' / +'+g.increment+'per Lv':'')+'）</option>'; });
+ const genOpts = generalOptionsHTML();
  slot.innerHTML =
   '<h4>'+label+'</h4>'+
   '<div class="field"><select class="genSelect">'+genOpts+'</select></div>'+
