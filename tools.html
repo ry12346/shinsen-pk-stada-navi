@@ -314,12 +314,11 @@ document.querySelectorAll('.tool-tab').forEach(btn=>btn.addEventListener('click'
 // ================= 速度計算機 =================
 // 武将の速度（Lv1・成長値）は真戦データ帳（ry12346.github.io）の heroes.json を正として読み込みます。
 // 新しい武将はデータ帳に追加されれば自動でここにも出ます。
-// data/generals.csv は「よく使う武将」の並び（先頭に表示）と、データ帳を読めなかったときの予備です。
+// data/generals.csv は、データ帳を読めなかったときの予備です。
 // data/tactics.csv（速度ボーナス戦法）, data/enemy_generals.csv（土地守備軍の大将）はこのサイト固有のデータです。
 const SHARED_HEROES_URL = 'https://ry12346.github.io/data/heroes.json';
 const FACTION_ORDER = ['織田','豊臣','徳川','武田','上杉','群雄'];
 let BUILTIN_GENERALS = [];
-let FAVORITE_GENERALS = []; // generals.csv に載っている武将名（表示順）
 let BUILTIN_TACTICS = [];
 let BUILTIN_ENEMIES = [];
 
@@ -354,7 +353,6 @@ async function loadBuiltinData(){
    name:r.name, lv1Speed:Number(r.lv1Speed||0), increment:Number(r.increment||0)
   }));
  }catch(e){ csvGenerals = []; }
- FAVORITE_GENERALS = csvGenerals.map(g=>g.name);
  try{
   BUILTIN_GENERALS = await loadSharedGenerals();
  }catch(e){
@@ -403,19 +401,12 @@ function dupeSelectHTML(prefix){
 function generalOptionHTML(g, gi){
  return '<option value="'+gi+'">'+g.name+'（Lv1速度'+g.lv1Speed+(g.increment?' / +'+g.increment+'per Lv':'')+'）</option>';
 }
-// よく使う武将（generals.csv の順）を先頭に、残りは勢力ごと・読み順に並べる
+// 勢力ごと・読み順に並べる
 function generalOptionsHTML(){
  let html = '<option value="">武将を選択</option>';
  const indexed = BUILTIN_GENERALS.map((g,gi)=>({g,gi}));
- const byName = new Map(indexed.map(x=>[x.g.name, x]));
- const favs = FAVORITE_GENERALS.map(n=>byName.get(n)).filter(Boolean);
  const grouped = indexed.some(x=>x.g.faction);
  if(!grouped){ indexed.forEach(x=>{ html += generalOptionHTML(x.g, x.gi); }); return html; }
- if(favs.length){
-  html += '<optgroup label="よく使う武将">';
-  favs.forEach(x=>{ html += generalOptionHTML(x.g, x.gi); });
-  html += '</optgroup>';
- }
  const factions = FACTION_ORDER.concat([...new Set(indexed.map(x=>x.g.faction))].filter(f=>!FACTION_ORDER.includes(f)));
  factions.forEach(f=>{
   const members = indexed.filter(x=>x.g.faction===f).sort((a,b)=>(a.g.kana||a.g.name).localeCompare(b.g.kana||b.g.name,'ja'));
