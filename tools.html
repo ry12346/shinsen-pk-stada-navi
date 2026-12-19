@@ -64,6 +64,12 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 .eb-exp-wrap span{font-size:12px;color:var(--muted);white-space:nowrap}
 .eb-exp-wrap span.eb-over{color:var(--warn);font-weight:800}
 #ebSlotsHead{scroll-margin-top:72px}
+.eb-grid td.eb-lv.eb-goal{background:var(--gold-soft)}
+.eb-goal-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.eb-goal-table th,.eb-goal-table td{border:1px solid var(--line);padding:6px 6px;text-align:center;vertical-align:middle}
+.eb-goal-table th{background:#eef1ef}
+.eb-goal-table td small{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.eb-goal-table tr.eb-hit td{background:var(--gold-soft);font-weight:800}
 .eb-grid td.eb-again-cell{padding:5px 3px}
 .eb-again{width:100%;max-width:64px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:5px 2px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .eb-again:disabled{border-color:var(--line);color:var(--muted);cursor:default}
@@ -335,9 +341,7 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 
 <div class="card">
 <h2>演武場 訓練計算</h2>
-<p class="note">演武場で訓練すると、武将のレベルが回数ごとにいくつまで上がるかを計算します。<br/>訓練1回につき、銀銭30,000と武将の体力20を使います。獲得経験値は、訓練に出した武将（最大3名）で等分されます。体力は最大100なので、続けて訓練できるのは最大5回です。</p>
 
-<h3>演武場</h3>
 <div class="field"><label for="ebFacility">演武場のレベル</label>
 <select id="ebFacility">
 <option value="1">Lv1（1回 80,000）</option>
@@ -350,7 +354,6 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 
 <h3 id="ebSlotsHead">訓練する武将</h3>
 <div id="ebSlots"></div>
-<p class="note">今の経験値は、今のレベルになってからたまっている分です（横の数字は次のレベルに必要な量）。最初は、任務報酬を受け取った後の「Lv9・経験値2,050」にしてあります。</p>
 
 <div id="ebNotice"></div>
 <div id="ebResult"></div>
@@ -358,7 +361,6 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 
 <div class="card">
 <h2>武将の経験値テーブル</h2>
-<p class="note">そのレベルから次のレベルに上がるのに必要な経験値です。</p>
 <div class="eb-scroll" id="ebTable"></div>
 </div>
 
@@ -1044,6 +1046,7 @@ var SLOT_COUNT = 3;
 // 最初の値：スタダで訓練を始めるころは、任務報酬を受け取って Lv9・経験値2,050 になっている
 var DEFAULT_LEVEL = 9;
 var DEFAULT_EXP = 2050;
+var GOAL_LEVEL = 20;          // 優先して目指すレベル（何回の訓練で届くかの目安を出す）
 var STORE_KEY = 'stada-tools-enbujo';
 
 var NEXT_EXP = {};           // level -> 次のレベルまでの経験値
@@ -1159,7 +1162,6 @@ function render(){
  head += '</tr>'; silver += '</tr>'; stamina += '</tr>';
 
  var rows = '';
- var hasUnknown = false;
  var after = {};
  for(var k=1;k<=MAX_TIMES;k++) after[k] = [];
  members.forEach(function(m){
@@ -1170,10 +1172,11 @@ function render(){
   res.forEach(function(r){
    var cls = 'eb-lv';
    var sub;
-   if(r.unknown){ hasUnknown = true; rows += '<td class="eb-lv"><strong>Lv'+r.lv+'〜</strong><small>未確認</small></td>'; prevLv = r.lv; return; }
+   if(r.unknown){ rows += '<td class="eb-lv"><strong>Lv'+r.lv+'〜</strong><small>未確認</small></td>'; prevLv = r.lv; return; }
    if(r.lv >= MAX_LEVEL){ cls += ' eb-max'; sub = '最大'; }
    else { sub = 'あと'+fmt(NEXT_EXP[r.lv] - r.exp); }
    if(r.lv > prevLv) cls += ' eb-up';
+   if(r.lv >= GOAL_LEVEL && prevLv < GOAL_LEVEL) cls += ' eb-goal';
    var tip = r.lv >= MAX_LEVEL ? '' : ' title="経験値 '+fmt(r.exp)+'／'+fmt(NEXT_EXP[r.lv])+'"';
    rows += '<td class="'+cls+'"'+tip+'><strong>Lv'+r.lv+'</strong><small>'+sub+'</small></td>';
    prevLv = r.lv;
@@ -1191,18 +1194,73 @@ function render(){
  again += '</tr>';
  lastRun = after;
 
- var html = '<div class="result-box info">1回の獲得経験値 '+fmt(total)+' を '+members.length+'名で分けて、<strong>1名あたり '+fmt(gain)+'</strong></div>'
+ var html = '<div class="result-box info">1回につき1名 <strong>'+fmt(gain)+'</strong></div>'
   + '<div class="eb-scroll"><table class="eb-grid"><thead>'+head+'</thead><tbody>'+silver+stamina+rows+again+'</tbody></table></div>'
-  + '<p class="note" style="margin-top:8px">「あと」は次のレベルまでに足りない経験値です。体力は武将ごとに使います。<br/>体力が回復してからまた訓練するときは、「再訓練」の「ここから」を押すと、その回数の訓練が終わった後のレベルと経験値が入力欄に入ります。</p>';
- if(hasUnknown) html += '<p class="note">「未確認」は、経験値テーブルにまだ載っていないレベルです。</p>';
+  + goalHTML(members, gain);
  box.innerHTML = html;
+}
+
+// Lv{lv} になるまでの、Lv{MIN_LEVEL}からの経験値の合計（未確認のレベルをはさむなら null）
+function cumTo(lv){
+ var sum = 0;
+ for(var l=MIN_LEVEL;l<lv;l++){
+  if(NEXT_EXP[l] == null) return null;
+  sum += NEXT_EXP[l];
+ }
+ return sum;
+}
+
+// Lv{MIN_LEVEL}からの合計 total を、レベルとそのレベルでたまっている経験値に直す
+function fromCum(total){
+ var lv = MIN_LEVEL;
+ while(lv < MAX_LEVEL && NEXT_EXP[lv] != null && total >= NEXT_EXP[lv]){ total -= NEXT_EXP[lv]; lv++; }
+ return { lv: lv, exp: total };
+}
+
+// 6回 → 5回＋1回（体力100で続けられるのは5回まで）
+function splitTimes(n){
+ var parts = [];
+ while(n > MAX_TIMES){ parts.push(MAX_TIMES+'回'); n -= MAX_TIMES; }
+ parts.push(n+'回');
+ return parts.join('＋');
+}
+
+// Lv{GOAL_LEVEL}まで：何回の訓練で届くか。回数ごとに「今これ以上なら届く」レベル・経験値と、当てはまる武将
+function goalHTML(members, gain){
+ var goalCum = cumTo(GOAL_LEVEL);
+ if(goalCum == null || gain <= 0) return '';
+ var hits = {};
+ members.forEach(function(m){
+  var n = 0;
+  if(m.lv < GOAL_LEVEL){
+   var c = cumTo(m.lv);
+   if(c == null) return;
+   n = Math.max(0, Math.ceil((goalCum - c - m.exp) / gain));
+  }
+  (hits[n] = hits[n] || []).push(m.no);
+ });
+ var maxN = Math.ceil(goalCum / gain);
+ var body = '';
+ for(var n=(hits[0]?0:1); n<=maxN; n++){
+  var cond;
+  if(n === 0) cond = 'Lv'+GOAL_LEVEL+' 以上';
+  else {
+   var need = goalCum - n*gain;
+   if(need <= 0) cond = 'Lv'+MIN_LEVEL+'・0 以上';
+   else { var st = fromCum(need); cond = 'Lv'+st.lv+'・'+fmt(st.exp)+' 以上'; }
+  }
+  var times = n+'回' + (n > MAX_TIMES ? '<small>'+splitTimes(n)+'</small>' : '');
+  var who = hits[n] ? '武将'+hits[n].join('・') : '';
+  body += '<tr'+(hits[n]?' class="eb-hit"':'')+'><td>'+times+'</td><td>'+cond+'</td><td>'+who+'</td></tr>';
+ }
+ return '<h3>Lv'+GOAL_LEVEL+'まで</h3><div class="eb-scroll"><table class="eb-goal-table"><thead><tr><th>回数</th><th>今のレベル・経験値</th><th>武将</th></tr></thead><tbody>'+body+'</tbody></table></div>';
 }
 
 function renderTable(){
  var box = document.getElementById('ebTable');
  if(!loaded){ box.innerHTML = '<div class="result-box warn">経験値テーブルを読み込めませんでした。</div>'; return; }
  var html = '<table class="eb-exp-table"><thead><tr><th>レベル</th><th>次のレベルまで</th><th>Lv'+MIN_LEVEL+'からの合計</th></tr></thead><tbody>';
- var sum = 0, known = true, prevKnown = true, unknownFrom = null;
+ var sum = 0, known = true, prevKnown = true;
  for(var lv=MIN_LEVEL;lv<=MAX_LEVEL;lv++){
   var need = NEXT_EXP[lv];
   var cumCell = known ? '<td>'+fmt(sum)+'</td>' : '<td class="eb-unknown">—</td>';
@@ -1211,15 +1269,13 @@ function renderTable(){
   } else if(need == null){
    // 未確認が続くところは、最初の1行だけ出す
    if(prevKnown) html += '<tr><td>Lv'+lv+'</td><td class="eb-unknown">未確認</td>'+cumCell+'</tr>';
-   if(unknownFrom == null) unknownFrom = lv;
    known = false; prevKnown = false;
   } else {
    html += '<tr><td>Lv'+lv+'</td><td>'+fmt(need)+'</td>'+cumCell+'</tr>';
    sum += need; prevKnown = true;
   }
  }
- html += '</tbody></table><p class="note" style="margin-top:8px">「Lv'+MIN_LEVEL+'からの合計」は、Lv'+MIN_LEVEL+'からそのレベルになるまでに必要な経験値の合計です。'
-  + (unknownFrom != null ? '<br/>Lv'+unknownFrom+'から先は、まだ確認できていません。' : '') + '</p>';
+ html += '</tbody></table>';
  box.innerHTML = html;
 }
 
@@ -1260,7 +1316,7 @@ function trainAgain(times){
   flash(sel); flash(input);
  });
  save(); updateNeeds(); render();
- document.getElementById('ebNotice').innerHTML = '<div class="eb-notice" role="status"><span>'+times+'回の訓練が終わった後のレベルと経験値を入れました。</span>'
+ document.getElementById('ebNotice').innerHTML = '<div class="eb-notice" role="status"><span>'+times+'回後の値を入れました。</span>'
   + '<button id="ebUndo" type="button">元に戻す</button></div>';
  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.getElementById('ebSlotsHead').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
