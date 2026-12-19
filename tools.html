@@ -58,6 +58,11 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 .eb-slot-row{margin-bottom:8px}
 .eb-slot-row label{font-weight:800;font-size:13px;color:var(--navy2)}
 .eb-slot-row select,.eb-slot-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:#fff}
+.eb-exp-wrap{display:flex;align-items:center;gap:6px}
+.eb-exp-wrap input{flex:1}
+.eb-exp-wrap input:disabled{background:#f3f3f0;color:var(--muted)}
+.eb-exp-wrap span{font-size:12px;color:var(--muted);white-space:nowrap}
+.eb-exp-wrap span.eb-over{color:var(--warn);font-weight:800}
 .eb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
 .eb-grid{width:100%;border-collapse:collapse;font-size:12px}
 .eb-grid th,.eb-grid td{border:1px solid var(--line);padding:6px 2px;text-align:center;vertical-align:middle}
@@ -336,6 +341,7 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 
 <h3>訓練する武将</h3>
 <div id="ebSlots"></div>
+<p class="note">今の経験値は、今のレベルになってからたまっている分です（横の数字は次のレベルに必要な量）。最初は、任務報酬を受け取った後の「Lv9・経験値2,050」にしてあります。</p>
 
 <div id="ebResult"></div>
 </div>
@@ -1025,6 +1031,9 @@ var SILVER_PER_TIME = 30000;
 var STAMINA_PER_TIME = 20;
 var FACILITY_EXP = {1:80000, 2:100000, 3:120000, 4:160000, 5:200000};
 var SLOT_COUNT = 3;
+// 最初の値：スタダで訓練を始めるころは、任務報酬を受け取って Lv9・経験値2,050 になっている
+var DEFAULT_LEVEL = 9;
+var DEFAULT_EXP = 2050;
 var STORE_KEY = 'stada-tools-enbujo';
 
 var NEXT_EXP = {};           // level -> 次のレベルまでの経験値
@@ -1035,16 +1044,35 @@ function man(n){ return (n/10000).toLocaleString('ja-JP') + '万'; }
 
 function buildSlots(){
  var box = document.getElementById('ebSlots');
- var html = '<div class="eb-slot-head"><span></span><span>今のレベル</span><span>今のレベルでたまっている経験値（任意）</span></div>';
+ var html = '<div class="eb-slot-head"><span></span><span>今のレベル</span><span>今の経験値</span></div>';
  for(var i=1;i<=SLOT_COUNT;i++){
   var opts = '<option value="">訓練しない</option>';
   for(var lv=MIN_LEVEL;lv<=MAX_LEVEL;lv++) opts += '<option value="'+lv+'">Lv'+lv+'</option>';
   html += '<div class="eb-slot-row"><label for="ebLv'+i+'">武将'+i+'</label>'
    + '<select id="ebLv'+i+'">'+opts+'</select>'
-   + '<input aria-label="武将'+i+'のたまっている経験値" id="ebExp'+i+'" inputmode="numeric" min="0" placeholder="0" step="1" type="number"/>'
+   + '<div class="eb-exp-wrap"><input aria-label="武将'+i+'の今の経験値" id="ebExp'+i+'" inputmode="numeric" min="0" placeholder="0" step="1" type="number"/>'
+   + '<span id="ebNeed'+i+'"></span></div>'
    + '</div>';
  }
  box.innerHTML = html;
+}
+
+// 経験値の欄の横に、そのレベルで次に上がるのに必要な量を出す（ゲームの「2,050/4,000」と同じ見え方）
+function updateNeeds(){
+ for(var i=1;i<=SLOT_COUNT;i++){
+  var lvRaw = document.getElementById('ebLv'+i).value;
+  var span = document.getElementById('ebNeed'+i);
+  var input = document.getElementById('ebExp'+i);
+  input.disabled = lvRaw==='';
+  span.className = '';
+  if(lvRaw===''){ span.textContent = ''; continue; }
+  var lv = Number(lvRaw);
+  if(lv >= MAX_LEVEL){ span.textContent = '最大'; continue; }
+  var need = NEXT_EXP[lv];
+  if(need == null){ span.textContent = loaded ? '／未確認' : ''; continue; }
+  span.textContent = '／' + fmt(need);
+  if((Number(input.value)||0) >= need) span.className = 'eb-over';
+ }
 }
 
 function readState(){
@@ -1062,7 +1090,7 @@ function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(readState()
 function restore(){
  var s = null;
  try{ s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){}
- if(!s){ s = { facility:1, slots:[{lv:MIN_LEVEL,exp:''},{lv:MIN_LEVEL,exp:''},{lv:MIN_LEVEL,exp:''}] }; }
+ if(!s){ s = { facility:1, slots:[{lv:DEFAULT_LEVEL,exp:DEFAULT_EXP},{lv:DEFAULT_LEVEL,exp:DEFAULT_EXP},{lv:DEFAULT_LEVEL,exp:DEFAULT_EXP}] }; }
  document.getElementById('ebFacility').value = String(FACILITY_EXP[s.facility]?s.facility:1);
  for(var i=1;i<=SLOT_COUNT;i++){
   var sl = (s.slots||[])[i-1] || {lv:null,exp:''};
@@ -1181,12 +1209,12 @@ async function load(){
 buildSlots();
 restore();
 document.getElementById('panel-enbujo').addEventListener('input', function(ev){
- if(ev.target.closest('#ebFacility, #ebSlots')){ save(); render(); }
+ if(ev.target.closest('#ebFacility, #ebSlots')){ save(); updateNeeds(); render(); }
 });
 document.getElementById('panel-enbujo').addEventListener('change', function(ev){
- if(ev.target.closest('#ebFacility, #ebSlots')){ save(); render(); }
+ if(ev.target.closest('#ebFacility, #ebSlots')){ save(); updateNeeds(); render(); }
 });
-load().then(function(){ renderTable(); render(); });
+load().then(function(){ updateNeeds(); renderTable(); render(); });
 })();
 </script>
 </body>
