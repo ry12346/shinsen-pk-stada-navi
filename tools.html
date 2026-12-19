@@ -1013,11 +1013,12 @@ el.jbRetryBtn.addEventListener("click", function(){
 
 <script>
 // ================= 演武場 訓練計算 =================
-// data/general_exp.csv：level,next（そのレベルから次のレベルに上がるのに必要な経験値）。
+// data/general_exp.csv：level,next（そのレベルから次のレベルに上がるのに必要な経験値）。武将はLv5から。
 // 訓練1回の獲得経験値（演武場のレベル別）を、訓練に出した武将の数で等分する（端数は切り捨て）。
 (function(){
 "use strict";
 
+var MIN_LEVEL = 5;           // 武将の最初のレベル
 var MAX_LEVEL = 50;          // 武将の最大レベル
 var MAX_TIMES = 5;           // 体力100 ÷ 1回20
 var SILVER_PER_TIME = 30000;
@@ -1037,7 +1038,7 @@ function buildSlots(){
  var html = '<div class="eb-slot-head"><span></span><span>今のレベル</span><span>今のレベルでたまっている経験値（任意）</span></div>';
  for(var i=1;i<=SLOT_COUNT;i++){
   var opts = '<option value="">訓練しない</option>';
-  for(var lv=1;lv<=MAX_LEVEL;lv++) opts += '<option value="'+lv+'">Lv'+lv+'</option>';
+  for(var lv=MIN_LEVEL;lv<=MAX_LEVEL;lv++) opts += '<option value="'+lv+'">Lv'+lv+'</option>';
   html += '<div class="eb-slot-row"><label for="ebLv'+i+'">武将'+i+'</label>'
    + '<select id="ebLv'+i+'">'+opts+'</select>'
    + '<input aria-label="武将'+i+'のたまっている経験値" id="ebExp'+i+'" inputmode="numeric" min="0" placeholder="0" step="1" type="number"/>'
@@ -1061,11 +1062,12 @@ function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(readState()
 function restore(){
  var s = null;
  try{ s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){}
- if(!s){ s = { facility:1, slots:[{lv:1,exp:''},{lv:1,exp:''},{lv:1,exp:''}] }; }
+ if(!s){ s = { facility:1, slots:[{lv:MIN_LEVEL,exp:''},{lv:MIN_LEVEL,exp:''},{lv:MIN_LEVEL,exp:''}] }; }
  document.getElementById('ebFacility').value = String(FACILITY_EXP[s.facility]?s.facility:1);
  for(var i=1;i<=SLOT_COUNT;i++){
   var sl = (s.slots||[])[i-1] || {lv:null,exp:''};
-  document.getElementById('ebLv'+i).value = sl.lv==null ? '' : String(sl.lv);
+  var lv = sl.lv==null ? null : Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Number(sl.lv)||MIN_LEVEL));
+  document.getElementById('ebLv'+i).value = lv==null ? '' : String(lv);
   document.getElementById('ebExp'+i).value = sl.exp==='' || sl.exp==null ? '' : String(sl.exp);
  }
 }
@@ -1140,22 +1142,25 @@ function render(){
 function renderTable(){
  var box = document.getElementById('ebTable');
  if(!loaded){ box.innerHTML = '<div class="result-box warn">経験値テーブルを読み込めませんでした。</div>'; return; }
- var html = '<table class="eb-exp-table"><thead><tr><th>レベル</th><th>次のレベルまで</th><th>Lv1からの合計</th></tr></thead><tbody>';
- var sum = 0, known = true;
- for(var lv=1;lv<=MAX_LEVEL;lv++){
+ var html = '<table class="eb-exp-table"><thead><tr><th>レベル</th><th>次のレベルまで</th><th>Lv'+MIN_LEVEL+'からの合計</th></tr></thead><tbody>';
+ var sum = 0, known = true, prevKnown = true, unknownFrom = null;
+ for(var lv=MIN_LEVEL;lv<=MAX_LEVEL;lv++){
   var need = NEXT_EXP[lv];
   var cumCell = known ? '<td>'+fmt(sum)+'</td>' : '<td class="eb-unknown">—</td>';
   if(lv >= MAX_LEVEL){
-   html += '<tr><td>Lv'+lv+'</td><td class="eb-unknown">最大</td>'+cumCell+'</tr>';
+   if(known) html += '<tr><td>Lv'+lv+'</td><td class="eb-unknown">最大</td>'+cumCell+'</tr>';
   } else if(need == null){
-   html += '<tr><td>Lv'+lv+'</td><td class="eb-unknown">未確認</td>'+cumCell+'</tr>';
-   known = false;
+   // 未確認が続くところは、最初の1行だけ出す
+   if(prevKnown) html += '<tr><td>Lv'+lv+'</td><td class="eb-unknown">未確認</td>'+cumCell+'</tr>';
+   if(unknownFrom == null) unknownFrom = lv;
+   known = false; prevKnown = false;
   } else {
    html += '<tr><td>Lv'+lv+'</td><td>'+fmt(need)+'</td>'+cumCell+'</tr>';
-   sum += need;
+   sum += need; prevKnown = true;
   }
  }
- html += '</tbody></table><p class="note" style="margin-top:8px">「Lv1からの合計」は、Lv1からそのレベルになるまでに必要な経験値の合計です。</p>';
+ html += '</tbody></table><p class="note" style="margin-top:8px">「Lv'+MIN_LEVEL+'からの合計」は、Lv'+MIN_LEVEL+'からそのレベルになるまでに必要な経験値の合計です。'
+  + (unknownFrom != null ? '<br/>Lv'+unknownFrom+'から先は、まだ確認できていません。' : '') + '</p>';
  box.innerHTML = html;
 }
 
