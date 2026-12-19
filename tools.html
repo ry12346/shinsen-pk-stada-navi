@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#1f3443" name="theme-color"/>
 <title>スタダ ツール集</title>
-<meta content="自爆部隊速度計算機・資源必要量トラッカー・自爆部隊練習ミニゲーム。PKシーズン スタダナビゲーションの補助ツールです。" name="description"/>
+<meta content="自爆部隊速度計算機・資源必要量トラッカー・自爆部隊練習ミニゲーム・演武場の訓練計算。PKシーズン スタダナビゲーションの補助ツールです。" name="description"/>
 <style>
 :root{--paper:#f6f3ed;--surface:#fff;--ink:#202a30;--muted:#68747b;--navy:#1f3443;--navy2:#29495d;--gold:#b38a45;--gold-soft:#f1e8d7;--line:#dde2df;--warn:#9c443b;--warn-bg:#fff4f1;--ok:#3c6a56;--ok-bg:#eff7f3;--shadow:0 12px 30px rgba(24,39,48,.08)}
 *{box-sizing:border-box;min-width:0}
@@ -51,6 +51,28 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 .summary-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
 .summary-table th,.summary-table td{border:1px solid var(--line);padding:6px 8px;text-align:left}
 .summary-table th{background:#eef1ef}
+
+/* ---- 演武場 訓練計算 ---- */
+.eb-slot-head,.eb-slot-row{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;align-items:center}
+.eb-slot-head{font-size:12px;color:var(--muted);margin-bottom:4px;line-height:1.4}
+.eb-slot-row{margin-bottom:8px}
+.eb-slot-row label{font-weight:800;font-size:13px;color:var(--navy2)}
+.eb-slot-row select,.eb-slot-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:#fff}
+.eb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+.eb-grid{width:100%;border-collapse:collapse;font-size:12px}
+.eb-grid th,.eb-grid td{border:1px solid var(--line);padding:6px 2px;text-align:center;vertical-align:middle}
+.eb-grid thead th{background:#eef1ef}
+.eb-grid th.eb-rowhead{background:#f7f6f2;text-align:left;padding-left:6px;white-space:nowrap}
+.eb-grid td.eb-cost{color:var(--muted)}
+.eb-grid td.eb-lv strong{display:block;font-size:14px;color:var(--navy)}
+.eb-grid td.eb-lv.eb-up strong{color:var(--ok)}
+.eb-grid td.eb-lv small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;letter-spacing:-.02em}
+.eb-grid td.eb-lv.eb-max strong{color:#7e6234}
+.eb-exp-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.eb-exp-table th,.eb-exp-table td{border:1px solid var(--line);padding:5px 8px;text-align:right}
+.eb-exp-table th{background:#eef1ef;text-align:center}
+.eb-exp-table td:first-child{text-align:center}
+.eb-exp-table td.eb-unknown{color:var(--muted);text-align:center}
 
 /* ---- 自爆部隊 練習ミニゲーム ---- */
 .jb-step-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
@@ -127,6 +149,7 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 <button aria-selected="true" class="tool-tab active" data-tool="speed" role="tab">自爆部隊速度計算機</button>
 <button aria-selected="false" class="tool-tab" data-tool="tracker" role="tab">資源必要量トラッカー</button>
 <button aria-selected="false" class="tool-tab" data-tool="jibaku" role="tab">自爆部隊 練習ミニゲーム</button>
+<button aria-selected="false" class="tool-tab" data-tool="enbujo" role="tab">演武場 訓練計算</button>
 </div>
 
 <!-- ===== 速度計算機 ===== -->
@@ -289,6 +312,38 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 <div class="jb-kanji" id="jbFxKanji">占領</div>
 <div class="jb-sub" id="jbFxSub">守備軍の土地を占領した</div>
 </div>
+</div>
+
+</div>
+
+<!-- ===== 演武場 訓練計算 ===== -->
+<div class="tool-panel" id="panel-enbujo">
+
+<div class="card">
+<h2>演武場 訓練計算</h2>
+<p class="note">演武場で訓練すると、武将のレベルが回数ごとにいくつまで上がるかを計算します。<br/>訓練1回につき、銀銭30,000と武将の体力20を使います。獲得経験値は、訓練に出した武将（最大3名）で等分されます。体力は最大100なので、続けて訓練できるのは最大5回です。</p>
+
+<h3>演武場</h3>
+<div class="field"><label for="ebFacility">演武場のレベル</label>
+<select id="ebFacility">
+<option value="1">Lv1（1回 80,000）</option>
+<option value="2">Lv2（1回 100,000）</option>
+<option value="3">Lv3（1回 120,000）</option>
+<option value="4">Lv4（1回 160,000）</option>
+<option value="5">Lv5（1回 200,000）</option>
+</select>
+</div>
+
+<h3>訓練する武将</h3>
+<div id="ebSlots"></div>
+
+<div id="ebResult"></div>
+</div>
+
+<div class="card">
+<h2>武将の経験値テーブル</h2>
+<p class="note">そのレベルから次のレベルに上がるのに必要な経験値です。</p>
+<div class="eb-scroll" id="ebTable"></div>
 </div>
 
 </div>
@@ -953,6 +1008,180 @@ el.jbRetryBtn.addEventListener("click", function(){
 });
 
 }
+})();
+</script>
+
+<script>
+// ================= 演武場 訓練計算 =================
+// data/general_exp.csv：level,next（そのレベルから次のレベルに上がるのに必要な経験値）。
+// 訓練1回の獲得経験値（演武場のレベル別）を、訓練に出した武将の数で等分する（端数は切り捨て）。
+(function(){
+"use strict";
+
+var MAX_LEVEL = 50;          // 武将の最大レベル
+var MAX_TIMES = 5;           // 体力100 ÷ 1回20
+var SILVER_PER_TIME = 30000;
+var STAMINA_PER_TIME = 20;
+var FACILITY_EXP = {1:80000, 2:100000, 3:120000, 4:160000, 5:200000};
+var SLOT_COUNT = 3;
+var STORE_KEY = 'stada-tools-enbujo';
+
+var NEXT_EXP = {};           // level -> 次のレベルまでの経験値
+var loaded = false;
+
+function fmt(n){ return Number(n).toLocaleString('ja-JP'); }
+function man(n){ return (n/10000).toLocaleString('ja-JP') + '万'; }
+
+function buildSlots(){
+ var box = document.getElementById('ebSlots');
+ var html = '<div class="eb-slot-head"><span></span><span>今のレベル</span><span>今のレベルでたまっている経験値（任意）</span></div>';
+ for(var i=1;i<=SLOT_COUNT;i++){
+  var opts = '<option value="">訓練しない</option>';
+  for(var lv=1;lv<=MAX_LEVEL;lv++) opts += '<option value="'+lv+'">Lv'+lv+'</option>';
+  html += '<div class="eb-slot-row"><label for="ebLv'+i+'">武将'+i+'</label>'
+   + '<select id="ebLv'+i+'">'+opts+'</select>'
+   + '<input aria-label="武将'+i+'のたまっている経験値" id="ebExp'+i+'" inputmode="numeric" min="0" placeholder="0" step="1" type="number"/>'
+   + '</div>';
+ }
+ box.innerHTML = html;
+}
+
+function readState(){
+ var s = { facility: Number(document.getElementById('ebFacility').value)||1, slots: [] };
+ for(var i=1;i<=SLOT_COUNT;i++){
+  var lvRaw = document.getElementById('ebLv'+i).value;
+  var expRaw = document.getElementById('ebExp'+i).value;
+  s.slots.push({ lv: lvRaw===''?null:Number(lvRaw), exp: expRaw===''?'':Math.max(0, Math.floor(Number(expRaw)||0)) });
+ }
+ return s;
+}
+
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(readState())); }catch(e){} }
+
+function restore(){
+ var s = null;
+ try{ s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){}
+ if(!s){ s = { facility:1, slots:[{lv:1,exp:''},{lv:1,exp:''},{lv:1,exp:''}] }; }
+ document.getElementById('ebFacility').value = String(FACILITY_EXP[s.facility]?s.facility:1);
+ for(var i=1;i<=SLOT_COUNT;i++){
+  var sl = (s.slots||[])[i-1] || {lv:null,exp:''};
+  document.getElementById('ebLv'+i).value = sl.lv==null ? '' : String(sl.lv);
+  document.getElementById('ebExp'+i).value = sl.exp==='' || sl.exp==null ? '' : String(sl.exp);
+ }
+}
+
+// 1回ごとのレベルと、そのレベルでたまっている経験値
+function simulate(lv, exp, gain){
+ var out = [];
+ var unknown = false;
+ for(var t=1;t<=MAX_TIMES;t++){
+  if(!unknown && lv < MAX_LEVEL){
+   exp += gain;
+   while(lv < MAX_LEVEL){
+    var need = NEXT_EXP[lv];
+    if(need == null){ unknown = true; break; }
+    if(exp < need) break;
+    exp -= need; lv++;
+   }
+   if(lv >= MAX_LEVEL) exp = 0;
+  }
+  out.push({ lv: lv, exp: exp, unknown: unknown });
+ }
+ return out;
+}
+
+function render(){
+ var box = document.getElementById('ebResult');
+ if(!loaded){ box.innerHTML = '<div class="result-box warn">経験値テーブルを読み込めませんでした。</div>'; return; }
+ var s = readState();
+ var members = [];
+ s.slots.forEach(function(sl, idx){ if(sl.lv!=null) members.push({ no: idx+1, lv: sl.lv, exp: sl.exp===''?0:sl.exp }); });
+ if(!members.length){ box.innerHTML = '<div class="result-box info">訓練する武将のレベルを選んでください。</div>'; return; }
+
+ var total = FACILITY_EXP[s.facility];
+ var gain = Math.floor(total / members.length);
+
+ var head = '<tr><th class="eb-rowhead">回数</th>';
+ var silver = '<tr><th class="eb-rowhead">銀銭</th>';
+ var stamina = '<tr><th class="eb-rowhead">体力</th>';
+ for(var t=1;t<=MAX_TIMES;t++){
+  head += '<th>'+t+'回</th>';
+  silver += '<td class="eb-cost">'+man(SILVER_PER_TIME*t)+'</td>';
+  stamina += '<td class="eb-cost">'+(STAMINA_PER_TIME*t)+'</td>';
+ }
+ head += '</tr>'; silver += '</tr>'; stamina += '</tr>';
+
+ var rows = '';
+ var hasUnknown = false;
+ members.forEach(function(m){
+  var res = simulate(m.lv, m.exp, gain);
+  rows += '<tr><th class="eb-rowhead">武将'+m.no+'<br/><small>今 Lv'+m.lv+'</small></th>';
+  var prevLv = m.lv;
+  res.forEach(function(r){
+   var cls = 'eb-lv';
+   var sub;
+   if(r.unknown){ hasUnknown = true; rows += '<td class="eb-lv"><strong>Lv'+r.lv+'〜</strong><small>未確認</small></td>'; prevLv = r.lv; return; }
+   if(r.lv >= MAX_LEVEL){ cls += ' eb-max'; sub = '最大'; }
+   else { sub = 'あと'+fmt(NEXT_EXP[r.lv] - r.exp); }
+   if(r.lv > prevLv) cls += ' eb-up';
+   rows += '<td class="'+cls+'"><strong>Lv'+r.lv+'</strong><small>'+sub+'</small></td>';
+   prevLv = r.lv;
+  });
+  rows += '</tr>';
+ });
+
+ var html = '<div class="result-box info">1回の獲得経験値 '+fmt(total)+' を '+members.length+'名で分けて、<strong>1名あたり '+fmt(gain)+'</strong></div>'
+  + '<div class="eb-scroll"><table class="eb-grid"><thead>'+head+'</thead><tbody>'+silver+stamina+rows+'</tbody></table></div>'
+  + '<p class="note" style="margin-top:8px">「あと」は次のレベルまでに足りない経験値です。体力は武将ごとに使います。</p>';
+ if(hasUnknown) html += '<p class="note">「未確認」は、経験値テーブルにまだ載っていないレベルです。</p>';
+ box.innerHTML = html;
+}
+
+function renderTable(){
+ var box = document.getElementById('ebTable');
+ if(!loaded){ box.innerHTML = '<div class="result-box warn">経験値テーブルを読み込めませんでした。</div>'; return; }
+ var html = '<table class="eb-exp-table"><thead><tr><th>レベル</th><th>次のレベルまで</th><th>Lv1からの合計</th></tr></thead><tbody>';
+ var sum = 0, known = true;
+ for(var lv=1;lv<=MAX_LEVEL;lv++){
+  var need = NEXT_EXP[lv];
+  var cumCell = known ? '<td>'+fmt(sum)+'</td>' : '<td class="eb-unknown">—</td>';
+  if(lv >= MAX_LEVEL){
+   html += '<tr><td>Lv'+lv+'</td><td class="eb-unknown">最大</td>'+cumCell+'</tr>';
+  } else if(need == null){
+   html += '<tr><td>Lv'+lv+'</td><td class="eb-unknown">未確認</td>'+cumCell+'</tr>';
+   known = false;
+  } else {
+   html += '<tr><td>Lv'+lv+'</td><td>'+fmt(need)+'</td>'+cumCell+'</tr>';
+   sum += need;
+  }
+ }
+ html += '</tbody></table><p class="note" style="margin-top:8px">「Lv1からの合計」は、Lv1からそのレベルになるまでに必要な経験値の合計です。</p>';
+ box.innerHTML = html;
+}
+
+async function load(){
+ try{
+  var res = await fetch('data/general_exp.csv', {cache:'no-cache'});
+  if(!res.ok) throw new Error(res.status);
+  var text = await res.text();
+  text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).slice(1).forEach(function(line){
+   var c = line.split(',').map(function(x){ return x.trim(); });
+   var lv = Number(c[0]), next = Number(c[1]);
+   if(lv>=1 && lv<MAX_LEVEL && next>0) NEXT_EXP[lv] = next;
+  });
+  loaded = true;
+ }catch(e){ loaded = false; }
+}
+
+buildSlots();
+restore();
+document.getElementById('panel-enbujo').addEventListener('input', function(ev){
+ if(ev.target.closest('#ebFacility, #ebSlots')){ save(); render(); }
+});
+document.getElementById('panel-enbujo').addEventListener('change', function(ev){
+ if(ev.target.closest('#ebFacility, #ebSlots')){ save(); render(); }
+});
+load().then(function(){ renderTable(); render(); });
 })();
 </script>
 </body>
