@@ -63,6 +63,15 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 .eb-exp-wrap input:disabled{background:#f3f3f0;color:var(--muted)}
 .eb-exp-wrap span{font-size:12px;color:var(--muted);white-space:nowrap}
 .eb-exp-wrap span.eb-over{color:var(--warn);font-weight:800}
+#ebSlotsHead{scroll-margin-top:72px}
+.eb-grid td.eb-again-cell{padding:5px 3px}
+.eb-again{width:100%;max-width:64px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:5px 2px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.eb-again:disabled{border-color:var(--line);color:var(--muted);cursor:default}
+.eb-notice{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 10px;padding:9px 12px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-size:13px;font-weight:700}
+.eb-notice button{border:1px solid var(--ok);background:#fff;color:var(--ok);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.eb-slot-row select.eb-flash,.eb-slot-row input.eb-flash{animation:eb-flash 1.4s ease}
+@keyframes eb-flash{0%,35%{background:#fff3cf;border-color:var(--gold)}100%{background:#fff;border-color:var(--line)}}
+@media (prefers-reduced-motion:reduce){.eb-slot-row select.eb-flash,.eb-slot-row input.eb-flash{animation:none}}
 .eb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
 .eb-grid{width:100%;border-collapse:collapse;font-size:12px}
 .eb-grid th,.eb-grid td{border:1px solid var(--line);padding:6px 2px;text-align:center;vertical-align:middle}
@@ -339,10 +348,11 @@ button,a,.tool-tab,.jb-row{touch-action:manipulation}
 </select>
 </div>
 
-<h3>訓練する武将</h3>
+<h3 id="ebSlotsHead">訓練する武将</h3>
 <div id="ebSlots"></div>
 <p class="note">今の経験値は、今のレベルになってからたまっている分です（横の数字は次のレベルに必要な量）。最初は、任務報酬を受け取った後の「Lv9・経験値2,050」にしてあります。</p>
 
+<div id="ebNotice"></div>
 <div id="ebResult"></div>
 </div>
 
@@ -1038,6 +1048,8 @@ var STORE_KEY = 'stada-tools-enbujo';
 
 var NEXT_EXP = {};           // level -> 次のレベルまでの経験値
 var loaded = false;
+var lastRun = null;          // 回数 -> [{no, lv, exp, unknown}]（「ここから」で入力欄に入れる値）
+var undoState = null;        // 「ここから」を押す前の入力（元に戻す用）
 
 function fmt(n){ return Number(n).toLocaleString('ja-JP'); }
 function man(n){ return (n/10000).toLocaleString('ja-JP') + '万'; }
@@ -1091,6 +1103,10 @@ function restore(){
  var s = null;
  try{ s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){}
  if(!s){ s = { facility:1, slots:[{lv:DEFAULT_LEVEL,exp:DEFAULT_EXP},{lv:DEFAULT_LEVEL,exp:DEFAULT_EXP},{lv:DEFAULT_LEVEL,exp:DEFAULT_EXP}] }; }
+ applyState(s);
+}
+
+function applyState(s){
  document.getElementById('ebFacility').value = String(FACILITY_EXP[s.facility]?s.facility:1);
  for(var i=1;i<=SLOT_COUNT;i++){
   var sl = (s.slots||[])[i-1] || {lv:null,exp:''};
@@ -1122,6 +1138,7 @@ function simulate(lv, exp, gain){
 
 function render(){
  var box = document.getElementById('ebResult');
+ lastRun = null;
  if(!loaded){ box.innerHTML = '<div class="result-box warn">経験値テーブルを読み込めませんでした。</div>'; return; }
  var s = readState();
  var members = [];
@@ -1143,8 +1160,11 @@ function render(){
 
  var rows = '';
  var hasUnknown = false;
+ var after = {};
+ for(var k=1;k<=MAX_TIMES;k++) after[k] = [];
  members.forEach(function(m){
   var res = simulate(m.lv, m.exp, gain);
+  res.forEach(function(r, idx){ after[idx+1].push({ no: m.no, lv: r.lv, exp: r.exp, unknown: r.unknown }); });
   rows += '<tr><th class="eb-rowhead">武将'+m.no+'<br/><small>今 Lv'+m.lv+'</small></th>';
   var prevLv = m.lv;
   res.forEach(function(r){
@@ -1154,15 +1174,26 @@ function render(){
    if(r.lv >= MAX_LEVEL){ cls += ' eb-max'; sub = '最大'; }
    else { sub = 'あと'+fmt(NEXT_EXP[r.lv] - r.exp); }
    if(r.lv > prevLv) cls += ' eb-up';
-   rows += '<td class="'+cls+'"><strong>Lv'+r.lv+'</strong><small>'+sub+'</small></td>';
+   var tip = r.lv >= MAX_LEVEL ? '' : ' title="経験値 '+fmt(r.exp)+'／'+fmt(NEXT_EXP[r.lv])+'"';
+   rows += '<td class="'+cls+'"'+tip+'><strong>Lv'+r.lv+'</strong><small>'+sub+'</small></td>';
    prevLv = r.lv;
   });
   rows += '</tr>';
  });
 
+ // 再訓練：その回数の訓練が終わった後のレベルと経験値を、入力欄に入れる
+ var again = '<tr><th class="eb-rowhead">再訓練</th>';
+ for(var t2=1;t2<=MAX_TIMES;t2++){
+  var list = after[t2];
+  var off = list.some(function(r){ return r.unknown; }) || list.every(function(r){ return r.lv >= MAX_LEVEL; });
+  again += '<td class="eb-again-cell"><button class="eb-again" data-times="'+t2+'" type="button"'+(off?' disabled':'')+' aria-label="'+t2+'回の訓練後から再訓練">ここから</button></td>';
+ }
+ again += '</tr>';
+ lastRun = after;
+
  var html = '<div class="result-box info">1回の獲得経験値 '+fmt(total)+' を '+members.length+'名で分けて、<strong>1名あたり '+fmt(gain)+'</strong></div>'
-  + '<div class="eb-scroll"><table class="eb-grid"><thead>'+head+'</thead><tbody>'+silver+stamina+rows+'</tbody></table></div>'
-  + '<p class="note" style="margin-top:8px">「あと」は次のレベルまでに足りない経験値です。体力は武将ごとに使います。</p>';
+  + '<div class="eb-scroll"><table class="eb-grid"><thead>'+head+'</thead><tbody>'+silver+stamina+rows+again+'</tbody></table></div>'
+  + '<p class="note" style="margin-top:8px">「あと」は次のレベルまでに足りない経験値です。体力は武将ごとに使います。<br/>体力が回復してからまた訓練するときは、「再訓練」の「ここから」を押すと、その回数の訓練が終わった後のレベルと経験値が入力欄に入ります。</p>';
  if(hasUnknown) html += '<p class="note">「未確認」は、経験値テーブルにまだ載っていないレベルです。</p>';
  box.innerHTML = html;
 }
@@ -1206,13 +1237,55 @@ async function load(){
  }catch(e){ loaded = false; }
 }
 
+function flash(el){
+ el.classList.remove('eb-flash');
+ void el.offsetWidth;
+ el.classList.add('eb-flash');
+}
+
+function clearNotice(){
+ undoState = null;
+ document.getElementById('ebNotice').innerHTML = '';
+}
+
+function trainAgain(times){
+ var list = lastRun && lastRun[times];
+ if(!list || !list.length) return;
+ undoState = readState();
+ list.forEach(function(r){
+  var sel = document.getElementById('ebLv'+r.no);
+  var input = document.getElementById('ebExp'+r.no);
+  sel.value = String(r.lv);
+  input.value = r.lv >= MAX_LEVEL ? '' : String(r.exp);
+  flash(sel); flash(input);
+ });
+ save(); updateNeeds(); render();
+ document.getElementById('ebNotice').innerHTML = '<div class="eb-notice" role="status"><span>'+times+'回の訓練が終わった後のレベルと経験値を入れました。</span>'
+  + '<button id="ebUndo" type="button">元に戻す</button></div>';
+ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.getElementById('ebSlotsHead').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+function undo(){
+ if(!undoState) return;
+ applyState(undoState);
+ for(var i=1;i<=SLOT_COUNT;i++){ flash(document.getElementById('ebLv'+i)); flash(document.getElementById('ebExp'+i)); }
+ clearNotice();
+ save(); updateNeeds(); render();
+}
+
 buildSlots();
 restore();
 document.getElementById('panel-enbujo').addEventListener('input', function(ev){
- if(ev.target.closest('#ebFacility, #ebSlots')){ save(); updateNeeds(); render(); }
+ if(ev.target.closest('#ebFacility, #ebSlots')){ clearNotice(); save(); updateNeeds(); render(); }
 });
 document.getElementById('panel-enbujo').addEventListener('change', function(ev){
- if(ev.target.closest('#ebFacility, #ebSlots')){ save(); updateNeeds(); render(); }
+ if(ev.target.closest('#ebFacility, #ebSlots')){ clearNotice(); save(); updateNeeds(); render(); }
+});
+document.getElementById('panel-enbujo').addEventListener('click', function(ev){
+ var b = ev.target.closest('.eb-again');
+ if(b && !b.disabled){ trainAgain(Number(b.dataset.times)); return; }
+ if(ev.target.closest('#ebUndo')) undo();
 });
 load().then(function(){ updateNeeds(); renderTable(); render(); });
 })();
