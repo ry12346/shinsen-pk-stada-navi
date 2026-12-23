@@ -14,6 +14,10 @@
 <meta content="https://ry12346.github.io/shinsen-pk-stada-navi/images/og-image.png" property="og:image"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
+<script>
+// route chosen by the reader: set before the first paint so other routes' text never flashes
+(function(){var r='prestige';try{var v=localStorage.getItem('stada-goal');if(/^(prestige|cost19|cost20)$/.test(v))r=v}catch(e){}document.documentElement.dataset.route=r})();
+</script>
 <style>
 :root{--paper:#f6f3ed;--surface:#fff;--ink:#202a30;--muted:#68747b;--navy:#1f3443;--navy2:#29495d;--gold:#b38a45;--gold-soft:#f1e8d7;--line:#dde2df;--warn:#9c443b;--warn-bg:#fff4f1;--ok:#3c6a56;--ok-bg:#eff7f3;--shadow:0 12px 30px rgba(24,39,48,.08);--radius:18px}
 *{box-sizing:border-box;min-width:0}
@@ -58,15 +62,6 @@ img{display:block;max-width:100%;height:auto}
 .hero-goal{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
 .last-updated{margin:4px 0 0;font-size:11px;color:#cfd9df}
 .hero-goal span{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);padding:7px 10px;border-radius:999px;font-size:11px}
-.overview{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
-.overview-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
-.overview h2{margin:0;font-size:18px}
-.overview p{margin:2px 0 0;color:var(--muted);font-size:12px}
-.overview-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.overview-step{text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:11px;background:#fafaf8;position:relative}
-.overview-step strong{font-size:12px;display:block;margin-top:5px;line-height:1.35}
-.overview-step small{font-size:9px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
-.overview-no{font-size:10px;font-weight:900;color:var(--gold)}
 .stage{margin-top:34px}
 .stage-kicker{font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:900;margin-bottom:6px}
 .stage-title-row{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;margin-bottom:16px}
@@ -157,7 +152,6 @@ th{background:#eef1ef}
 @media(max-width:1000px){
  .layout{grid-template-columns:1fr;padding:18px 12px calc(92px + env(safe-area-inset-bottom))}
  .sidebar{display:none}
- .overview-grid{grid-template-columns:repeat(2,1fr)}
  .stage-grid,.compare-grid,.decision-split,.end-grid{grid-template-columns:1fr}
  .principles>ul{grid-template-columns:1fr}
  .mobile-bottom{position:fixed;z-index:65;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:7px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -170,10 +164,6 @@ th{background:#eef1ef}
  .current-chip{display:none}
  .hero{border-radius:20px;padding:22px 17px}
  .hero h1{font-size:29px}
- .overview{padding:14px;border-radius:18px}
- .overview-grid{grid-template-columns:1fr 1fr;gap:7px}
- .overview-step{padding:10px}
- .overview-step small{display:none}
  .stage{margin-top:30px}
  .stage-title-row{grid-template-columns:42px 1fr;gap:10px}
  .stage-badge{width:42px;height:42px;border-radius:13px;font-size:17px}
@@ -188,7 +178,6 @@ th{background:#eef1ef}
 }
 @media(max-width:390px){
  .layout{padding-left:max(9px,env(safe-area-inset-left));padding-right:max(9px,env(safe-area-inset-right))}
- .overview-grid{grid-template-columns:1fr}
 }
 
 
@@ -208,9 +197,7 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 @media(max-width:650px){
  .flow-arrow:before{content:"↓"}
  .long-flow{grid-template-columns:1fr 1fr;gap:7px}.long-flow>.flow-step{min-height:0}
- .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-@media(max-width:390px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.overview-step strong{font-size:11px}}
 
 /* ===== 2026-12: wide PC layout =====
    1001px+ : step list | body.  1440px+ : step list | body | headings of the current step.
@@ -236,9 +223,6 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
  .hero{padding:34px 44px}
  .hero-content{max-width:none}
  .hero-objective-body p,.hero-objective-body li{font-size:14px}
- .overview{padding:22px 24px}
- .overview-step strong{font-size:13.5px}
- .overview-step small{font-size:11px}
  .journey-step strong{font-size:13px}
  .journey-step small{font-size:11px}
  .sidebar h2{font-size:11.5px}
@@ -287,6 +271,51 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
  .layout{grid-template-columns:250px minmax(0,1fr) 250px}
  .toc-rail{display:block;position:sticky;top:94px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding:2px 2px 12px}
 }
+/* ===== route: [data-for] is shown only on the listed routes ===== */
+html[data-route="prestige"] [data-for]:not([data-for~="prestige"]),html[data-route="cost19"] [data-for]:not([data-for~="cost19"]),html[data-route="cost20"] [data-for]:not([data-for~="cost20"]){display:none!important}
+.route-switch{display:flex;align-items:center;gap:7px;flex-shrink:0;font-size:11px;color:#cfd9df}
+.route-switch select{height:42px;border:1px solid #d9b06c;background:#29495d;color:#fff;border-radius:11px;padding:0 8px;font-size:13px;font-weight:800;cursor:pointer}
+.resume{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 16px;border-radius:12px;background:#f2d9a8;color:var(--navy);font-size:14px;font-weight:800;text-decoration:none}
+.resume[hidden]{display:none}
+.route-select{margin-top:26px}
+.route-select>h2{font-size:22px;line-height:1.3;margin:0 0 12px}
+.route-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.route-card{position:relative;display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer}
+.route-card:hover{border-color:#c4a56f}
+.route-card input{position:absolute;top:18px;right:16px;width:20px;height:20px;margin:0;accent-color:var(--navy);cursor:pointer}
+.route-card:has(input:checked){border-color:var(--navy);background:#f3f7f9}
+.route-card:has(input:focus-visible){outline:3px solid #d9b06c;outline-offset:2px}
+.route-card-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding-right:30px;font-size:19px;font-weight:900;line-height:1.35;color:var(--navy)}
+.route-card-name em{font-style:normal;font-size:12px;background:var(--gold-soft);color:#6f5220;border-radius:999px;padding:3px 10px}
+.route-card-goal{font-size:14px;line-height:1.7}
+.route-card-who{margin-top:auto;font-size:13px;line-height:1.6;color:#56636a}
+.route-card-who b{display:block;font-size:12px;color:var(--navy)}
+.todo{background:#fff;border:2px solid var(--navy);border-radius:18px;padding:16px 20px;margin-bottom:14px}
+.todo-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font-size:17px;line-height:1.4;color:var(--navy)}
+.todo-route{font-size:12px;font-weight:800;background:var(--navy);color:#fff;border-radius:999px;padding:3px 11px}
+.todo-route.common{background:#e8eceb;color:var(--navy)}
+.todo ul{margin:0;padding-left:20px}
+.todo li{font-size:15px;line-height:1.7;margin:5px 0}
+.todo li::marker{color:var(--gold)}
+.todo small{display:block;font-size:13px;line-height:1.6;color:#56636a}
+.ref-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ref-link{display:block;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 44px 15px 18px;text-decoration:none}
+.ref-link:hover{border-color:#c4a56f}
+.ref-link:after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:900}
+.ref-link strong{display:block;font-size:16px;color:var(--navy)}
+.ref-link span{display:block;font-size:13px;line-height:1.6;color:#56636a;margin-top:2px}
+.todo small a{display:inline-block;padding:8px 0}
+@media(max-width:1000px){.route-cards{grid-template-columns:1fr;gap:9px}}
+@media(max-width:650px){
+ .topbar .brand-text,.route-switch>span{display:none}
+ .brand{flex:0 0 auto}
+ .route-switch{flex:1}
+ .route-switch select{width:100%;font-size:16px}
+ .topbar-inner{gap:8px}
+ .route-card{padding:14px 15px;gap:5px}
+ .todo{padding:14px 15px}
+ .ref-links{grid-template-columns:1fr;gap:9px}
+}
 .toc-label{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:900}
 .toc-title{font-size:16px;font-weight:900;color:var(--navy);line-height:1.35;margin:3px 0 12px}
 .toc-list{display:grid;border-left:2px solid #dcdfda}
@@ -303,6 +332,7 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 <header class="topbar">
 <div class="topbar-inner">
 <div class="brand"><div class="brand-mark">S</div><div class="brand-text"><strong>PKシーズン スタダナビ</strong><small>48時間を、迷わず進める</small></div></div>
+<label class="route-switch"><span>ルート</span><select aria-label="ルートを変える" id="routeSwitch"><option value="prestige">威信・資源量</option><option value="cost19">コスト19</option><option value="cost20">コスト20</option></select></label>
 <div class="current-chip" id="currentChip">STEP 1 / 10　前シーズン準備</div>
 <a aria-label="時短スタダを開く" class="tools-link" href="jitan-stada.html">⏱</a>
 <a aria-label="ツール集を開く" class="tools-link" href="tools.html">🛠</a>
@@ -313,12 +343,12 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 <div class="layout">
 <aside class="sidebar">
 <h2>現在地 / 進行ナビ</h2>
-<nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズン準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、1軍の体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地挑戦</strong><small>レベル目安と土地難易度を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>Lv5土地挑戦</strong><small>Lv4の感触を見て、無理せずLv5へ</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>石を集め、徴発→報酬で上限突破</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">6</span><span><strong>天守7</strong><small>進行状況に合わせて3ルートから選ぶ</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">7</span><span><strong>1軍武将へ一部入替</strong><small>演武場育成とスタダ武将を組み合わせる</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地挑戦</strong><small>まず石Lv6を1か所だけ確保</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て兵舎との優先順位を判断</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前</strong><small>1軍武将へ移行・侍大将・外し忘れを確認</small></span></a></nav>
-<div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="#lv5">Lv5に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle7">天守7が遅れた<span>→</span></a><a class="quick-link" href="#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#lv6">Lv6に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#switch">1軍武将への入替<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div>
+<nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズン準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、1軍の体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地挑戦</strong><small>レベル目安と土地難易度を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>Lv5土地挑戦</strong><small>Lv4の感触を見て、無理せずLv5へ</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>石を集め、徴発→報酬で上限突破</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">6</span><span><strong>天守7</strong><small>進み具合に合わせて3パターンから選ぶ</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">7</span><span><strong>1軍武将へ一部入替</strong><small>演武場育成とスタダ武将を組み合わせる</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地挑戦</strong><small>まず石Lv6を1か所だけ確保</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て兵舎との優先順位を判断</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前</strong><small>1軍武将へ移行・外し忘れを確認</small></span></a></nav>
+<div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="formations.html#self-destruct">自爆部隊のやり方<span>→</span></a><a class="quick-link" href="formations.html#formations">スタダ編成例<span>→</span></a><a class="quick-link" href="#lv5">Lv5に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle7">天守7が遅れた<span>→</span></a><a class="quick-link" href="#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#lv6">Lv6に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#switch">1軍武将への入替<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div>
 </aside>
 <main class="main">
 <section class="hero">
-<div class="hero-content"><div class="eyebrow">PK SEASON START DASH GUIDE</div><h1>スタダナビゲーション</h1><p class="last-updated">最終更新: 2026-12-21</p><details class="hero-objective"><summary>スタダ（スタートダッシュ）の目標・目的</summary><div class="hero-objective-body"><p>スタダでは、48時間限定の各種恩恵を活用しながら、できるだけ効率よく土地・内政・武将育成を進めます。</p>
+<div class="hero-content"><div class="eyebrow">PK SEASON START DASH GUIDE</div><h1>スタダナビゲーション</h1><p class="last-updated">最終更新: 2026-12-24</p><a class="resume" hidden="" href="#prep" id="resume"></a><details class="hero-objective"><summary>スタダ（スタートダッシュ）の目標・目的</summary><div class="hero-objective-body"><p>スタダでは、48時間限定の各種恩恵を活用しながら、できるだけ効率よく土地・内政・武将育成を進めます。</p>
 <p>ひとつの大きな目標が、48時間以内の天守8到達です。</p>
 <p>ただし、手持ちの武将や戦法、予測できない兵損、確保できる時間などによって進行速度は大きく変わります。天守8に届かなければスタダ失敗、というわけではありません。</p>
 <p>大切なのは、無理な土地攻略で資源を失わず、その後の本命1軍へスムーズにつなげることです。</p>
@@ -329,10 +359,70 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </ul>
 </div></details></div>
 </section>
-<section class="overview"><div class="overview-head"><div><h2>全体の流れ</h2><p>いま自分がいる段階を選んでください。</p></div></div><div class="overview-grid"><a class="overview-step" href="#prep"><span class="overview-no">STEP 1</span><strong>前シーズン準備</strong><small>心得・勲功・編成・小判を準備</small></a><a class="overview-step" href="#start"><span class="overview-no">STEP 2</span><strong>開始直後</strong><small>戦法経験値を確保し、1軍の体力を温存</small></a><a class="overview-step" href="#lv4"><span class="overview-no">STEP 3</span><strong>Lv4土地挑戦</strong><small>レベル目安と土地難易度を確認</small></a><a class="overview-step" href="#lv5"><span class="overview-no">STEP 4</span><strong>Lv5土地挑戦</strong><small>Lv4の感触を見て、無理せずLv5へ</small></a><a class="overview-step" href="#castle6"><span class="overview-no">STEP 5</span><strong>天守6</strong><small>石を集め、徴発→報酬で上限突破</small></a><a class="overview-step" href="#castle7"><span class="overview-no">STEP 6</span><strong>天守7</strong><small>進行状況に合わせて3ルートから選ぶ</small></a><a class="overview-step" href="#switch"><span class="overview-no">STEP 7</span><strong>1軍武将へ一部入替</strong><small>演武場育成とスタダ武将を組み合わせる</small></a><a class="overview-step" href="#lv6"><span class="overview-no">STEP 8</span><strong>Lv6土地挑戦</strong><small>まず石Lv6を1か所だけ確保</small></a><a class="overview-step" href="#castle8"><span class="overview-no">STEP 9</span><strong>天守8</strong><small>兵損を見て兵舎との優先順位を判断</small></a><a class="overview-step" href="#finish"><span class="overview-no">STEP 10</span><strong>終了前</strong><small>1軍武将へ移行・侍大将・外し忘れを確認</small></a></div></section>
+<section class="route-select" id="route"><h2 id="routeHeading">どのルートで進めますか？</h2>
+<div aria-labelledby="routeHeading" class="route-cards" role="radiogroup">
+<label class="route-card"><input name="route" type="radio" value="prestige"/><span class="route-card-name">威信・資源量<em>迷ったらこれ</em></span><span class="route-card-goal">土地を多く取って侍大将（威信6000）を目指し、資源の収入を伸ばす。</span><span class="route-card-who"><b>こんな人に</b>1軍の最終編成がまだ決まっていない</span></label>
+<label class="route-card"><input name="route" type="radio" value="cost19"/><span class="route-card-name">コスト19</span><span class="route-card-goal">天守8のあと軍策所Lv2まで上げ、スタダ中にコスト19の編成を組む。</span><span class="route-card-who"><b>こんな人に</b>コスト19で組みたい編成がある（例：武田信玄・馬場信春・山本勘助）</span></label>
+<label class="route-card"><input name="route" type="radio" value="cost20"/><span class="route-card-name">コスト20</span><span class="route-card-goal">スタダ中は次の段階の編成まで進め、終了後にコスト20を完成させる。軍策所Lv3は1週間後が目安。</span><span class="route-card-who"><b>こんな人に</b>コスト20で組みたい編成がある（例：上杉謙信・柿崎景家・宇佐美定満）</span></label>
+</div>
+<details class="detail-card" id="keep9-or-council2"><summary>天守9を目指すか、軍策所2を目指すか</summary><div class="detail-body"><p>コスト19に魅力があるかどうかで、天守9を目指すか、軍策所Lv2を目指すか決めてください。</p>
+<p>特にそのコストで組める部隊が変わるわけでなければ、天守9を目指してください。</p>
+<p>天守9になると威信が300増えるので、役職が上がればさらに土地を取ることができるようになります。</p>
+</div></details>
+<details class="detail-card" data-for="prestige" id="samurai-general"><summary>侍大将の達成</summary><div class="detail-body">
+
+
+<div class="pair"><div class="pair-text"><p>スタダ成果として侍大将（威信6000）はわかりやすく、資源的なメリットも大きいです。</p><p>ただし、兵損の大きいLv6を無理に連打して達成しようとするのは本末転倒です。</p><p>下記で威信6000を達成するために取得しなければならない土地の数を計算します。</p></div><figure class="inline-image"><button aria-label="侍大将Lv1の達成効果を拡大" class="image-zoom" type="button"><img alt="侍大将Lv1の達成効果" height="376" loading="lazy" src="images/samurai-general-lv1-effect.webp" width="342"/></button></figure><div class="pair-text"><h3>侍大将のメリット</h3><ul>
+<li>資源産出量 +5,000/h</li>
+<li>土地枠 +10</li>
+<li>国衆進上隊列 +1</li>
+</ul></div></div>
+
+
+<h3>達成するための威信計算</h3>
+<h4>土地以外の合計：1,160</h4>
+<ul>
+<li>領主技能：360</li>
+<li>施設（天守8）：500</li>
+<li>任務：300</li>
+</ul>
+<h4>残りの4,840を土地で確保</h4>
+<p>土地枠は65ですが、本城9マス含むので、実質56です。</p>
+<p>全部Lv5土地なら：56 × 80 = 4,480で、360不足します。</p>
+<p>不足分をLv6土地に置き換えて、Lv6 ×18、 Lv5 ×38（検地含む）で威信6000、侍大将が達成可能です。</p>
+<p>Lv7土地を取った場合、Lv6土地を取る数を減らせます。</p>
+<p>また、支城を建設すると土地枠を4つ使いますが威信が400増えるため、Lv6土地を4個取得したことと同じになります。とはいえ、各資源10万ずつ、労力10を消費し、建設に5時間かかりますので、通常のプレイではまだ建設する必要はないでしょう。もし本城のまわりに人が多くて資源が取れない場合に検討してみてください。</p>
+</div></details>
+<details class="detail-card" id="tactic-loss"><summary>損失する戦法経験値</summary><div class="detail-body"><p>S戦法 Lv10を3つ装着している場合、戦法経験値は28,440を使用しています。</p>
+<p>スタダ期間が終了してしまえば、継承しようとも、初期化しようとも、忘却させたとしても、戦法経験値はもとの80%の22,752しか返ってきません。</p>
+<p>つまり、武将をスタダ期間外で入れ替える際には、1武将あたり約5,700の戦法経験値を失うことになります。スタダ期間中に1軍武将に随時入れ替えていくのは、そうした損失を避けつつ強度を上げるためです。</p>
+<h4>天守8達成で戦法経験値の損失なく移行可能な例</h4>
+<p>コスト15：前田利家、柴田勝家、お市</p>
+<p>コスト18：前田利家、柴田勝家、まつ</p>
+<div data-for="prestige cost20"><h4>スタダ期間には入れ替えが完了できず、戦法経験値の損失が1武将分となる例</h4>
+<p>コスト15：柿崎景家、本多正信、加藤嘉明</p>
+<p>コスト16：柿崎景家、宇佐美定満、加藤嘉明</p>
+<p>コスト20：上杉謙信、柿崎景家、宇佐美定満</p>
+</div>
+<div data-for="prestige cost19"><h4>軍策所2がスタダ期間中に作れたなら損失がなく、作れなければ損失が1武将分となる例</h4>
+<p>コスト14：武田信玄、里見義堯、加藤嘉明</p>
+<p>コスト16：武田信玄、馬場信春、加藤嘉明</p>
+<p>コスト19：武田信玄、馬場信春、山本勘助</p>
+</div>
+</div></details>
+</section>
 <section class="stage" data-stage="1" id="prep">
 <div class="stage-kicker">STEP 1 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">1</span><div><h2>前シーズン準備</h2><p>心得・勲功・編成・小判を準備</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3>
+<ul>
+<li>心得をためておく（開始と同時に、20個くらい残して戦法経験値に変換）</li>
+<li>最終編成・スタダ部隊・初動軍・自爆部隊の4つを決める</li>
+<li data-for="prestige">スタダ部隊は兵損の少なさを優先する。Lv5・Lv6土地を多く取るため</li>
+<li data-for="cost19">最終編成はコスト19で決め、そこへつながるスタダ部隊にする<small>例：武田信玄・里見義堯・加藤嘉明 → 里見義堯を馬場信春に → 加藤嘉明を山本勘助に</small></li>
+<li data-for="cost20">最終編成はコスト20で決め、そこへつながるスタダ部隊にする<small>例：柿崎景家・本多正信・加藤嘉明 → 本多正信を宇佐美定満に → 加藤嘉明を上杉謙信に</small></li>
+<li>小判は合計1600くらい用意する</li>
+</ul></section>
 <div class="stage-grid">
 <section class="content-card emphasis"><h3>シーズン終わりまでにやること</h3><h3>銀銭でガチャを回し、心得を貯めておく</h3>
 <p>星4武将の心得をできるだけ貯めておき、スタダの開始と同時に20個くらい残してすべて戦法経験値に変換します。</p>
@@ -378,504 +468,10 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 <p>スタダ部隊と同様に、コスト15で組んでおきますが、初動でLv3土地を攻略するためだけの部隊となります。</p>
 </section>
 </div>
-<section class="content-card emphasis" id="self-destruct"><h3>自爆部隊</h3><ul>
-<li>兵力を1だけ設定し、敵部隊よりも速度の高い武将を使って先に攻撃する部隊のことです。</li>
-<li>当然戦闘には負けますが、速度の速さを活かして1ターン目でわずかでもダメージを与えることで敵の兵力を削り、守備軍が回復する5分以内にスタダ部隊で戦闘を行います。</li>
-</ul>
-<p>スタダ部隊の兵損を抑えることが目的です。</p>
-<p>自爆部隊は負けても兵損が1であるため、リスクに対してリターンが大きい戦術です。</p>
-<p>PKシーズンのLv4土地、Lv5土地は安定しづらくなっていて、楽に勝てるときもあれば異様に兵損が出ることもあります。そのため初日のスタダ部隊では自爆部隊の併用を推奨しており、本来はすべての土地取得で自爆部隊を使いたいところです。少なくとも、その土地攻略が明らかに安定するまで、自爆部隊の併用を推奨します。</p>
-<p>ちなみに私は、初日のLv4土地、Lv5土地では自爆部隊をすべての土地で（速度で負けてない限り）使います。</p>
-<h4>自爆部隊の操作手順</h4>
-<p>他の人がアップされた操作動画を見てもらうほうが早いのですが、私も文字で説明してみます。</p>
-<p><a href="https://www.youtube.com/watch?v=vApx1S2o7XI" rel="noopener noreferrer" target="_blank">https://www.youtube.com/watch?v=vApx1S2o7XI</a></p>
-<ol>
-<li>今川義元、仙石権兵衛で自爆部隊を組むとします。</li>
-<li>兵力をそれぞれ1を設定し、戦法をつけてLv10まで上げ、占領に向かいます。</li>
-<li>潰走したら、戦報でどれだけ削れたか確認します。</li>
-<li>潰走した今川部隊が帰還したら、戦法を忘却し、戦法経験値を回収します。</li>
-<li>もしその守備軍の兵力が数百ほど削れていれば、守備軍が回復するまでの5分以内に、スタダ部隊に戦法を付け直して占領しに向かいます。</li>
-</ol>
-<h5>ポイント</h5>
-<p>Lv4土地で登場する守備軍の最大速度は92であるため、戦闘前の速度が92ポイントあれば100%先手を取れます。今川義元は無凸の場合、レベル8では速度が80までしか上がりません。</p>
-<p>この場合、以下の選択を迫られます。</p>
-<ul>
-<li>戦法に百戦錬磨／百錬成鋼をつけて速度を補強する</li>
-<li>星4で速度の速い武将や凸の進んでいる星5武将を使う</li>
-<li>速度が80以下の守備軍にのみ自爆部隊を使用する</li>
-</ul>
-<p>Lv5土地の守備軍の最大速度は仙石権兵衛軍の127ですが、次点が穴山信君軍の108です。</p>
-<p>凸の少ない自爆部隊の場合、仙石権兵衛や穴山信君を相手にするときは自爆運用を捨てることも考えます。</p>
-<h4>自爆部隊の編成例</h4>
-<p>最もダメージが出るのが荒木村重や混乱です。相手のチカラを借りてダメージを出すためです。</p>
-<p>荒木村重　百戦錬磨／百錬成鋼</p>
-<p>柿崎景家　越後先手組／伊賀忍者／母衣武者</p>
-<p>しかしながら荒木村重はレベル7時点の速度が38とかなり低いです。凸があれば、速度に振ってください。</p>
-<p>荒木村重に百戦錬磨を付けた場合、速度+42、百錬成鋼を付けた場合、速度+35。</p>
-<p>一部の守備軍に対しては、2武将目に以下の兵種戦法等を装備させて、速度をさらに上積みします。</p>
-<ul>
-<li>越後先手組：+24</li>
-<li>母衣武者：+20</li>
-<li>伊賀忍者：+10</li>
-</ul>
-<p>これで相手を上回り、先制攻撃が可能となります。</p>
-<p>後述する<a href="#land-difficulty">土地難易度一覧表</a>に、守備軍の最大速度を記載しています。最大速度とは、その守備軍で最も行動が速い武将の兵種の影響等を受けた戦闘中の速度です。</p>
-<h5>最大速度の例</h5>
-
-<div class="pair"><div class="pair-text"><p>Lv5土地の仙石権兵衛の速度は122です。</p></div><figure class="inline-image"><button aria-label="仙石権兵衛の速度122の画面を拡大" class="image-zoom" type="button"><img alt="仙石権兵衛の速度122の画面" height="443" loading="lazy" src="images/self-destruct-max-speed-example-1.webp" width="766"/></button></figure></div>
-
-<div class="pair"><div class="pair-text"><p>しかし、戦闘が始まると兵種の影響を受けて、速度が127に上がります。この場合、仙石権兵衛の部隊では、仙石権兵衛が最速の127であるため、最大速度：127と記載しています。</p></div><figure class="inline-image"><button aria-label="戦闘中に速度127へ上がる画面を拡大" class="image-zoom" type="button"><img alt="戦闘中に速度127へ上がる画面" height="405" loading="lazy" src="images/self-destruct-max-speed-example-2.webp" width="802"/></button></figure></div>
-<p>入るダメージは減りますが、単純に速度が速く、固有戦法の発動率が高い武将を使うのも手です。</p>
-<p>柴田勝家、仙石権兵衛などで、凸が進んでいればさらにおすすめです。</p>
-<p>付ける戦法は、ダメージが出やすい乗勝追撃／矢石飛行、混乱を付与する理非曲直です。</p>
-<p>凸が進んでいない場合、上述した百戦錬磨／百錬成鋼、速度の上がる兵種戦法も候補になります。</p>
-<p>その他、榊原康政、今川義元、柿崎景家、山県昌景が速度が速くておすすめです。</p>
-<p>凸があれば小島弥太郎も戦法発動率とダメージ率が高くて良いです。</p>
-<h4>自爆部隊の活用例</h4>
-
-
-
-
-
-<div class="pair"><div class="pair-text"><p>荒木村重の固有が発動すると、600近く削ることが可能です。</p><p>これは、本命部隊に約7%のバフが付与されたことと同じくらいの価値があります。</p><p>最も成功した例では、荒木村重の固有が発動し、他の戦法も発動することで、1200以上削っています。</p><p>これだけ削れると、どれだけ有利となるか、言うまでもありません。</p></div><figure class="inline-image"><button aria-label="荒木村重の固有と他の戦法が発動し1200以上削った例を拡大" class="image-zoom" type="button"><img alt="荒木村重の固有と他の戦法が発動し1200以上削った例" height="650" loading="lazy" src="images/self-destruct-best-example.webp" width="1010"/></button></figure></div>
-
-
-
-<div class="pair"><div class="pair-text"><p>速度で勝っているつもりが兵種の影響で負けていたり、速度が上回っていても戦法が発動せず、失敗することもあります。（与ダメがゼロ）</p><p>その場合、別の自爆編成に変更して再挑戦するか、重傷明けまで待って、再度自爆突撃します。</p><p>失敗しても損失が兵力1と手間だけなので、大したことではありません。</p></div><figure class="inline-image"><button aria-label="自爆部隊が失敗した例を拡大" class="image-zoom" type="button"><img alt="自爆部隊が失敗した例" height="655" loading="lazy" src="images/self-destruct-example-fail.webp" width="1032"/></button></figure></div>
-<h4>注意点</h4>
-<ul>
-<li>偵察した土地を見ると敵部隊の速度がわかりますので、自爆部隊に採用する武将の速度が遅い場合には属性ポイントを速度に振ります。</li>
-<li>自爆後にスタダ部隊への戦法および戦法ポイントを戻し忘れないようにしてください。</li>
-</ul>
-<h4>参考になる動画URL</h4>
-<ul>
-<li><a href="https://www.youtube.com/watch?v=vApx1S2o7XI" rel="noopener noreferrer" target="_blank">https://www.youtube.com/watch?v=vApx1S2o7XI</a></li>
-<li><a href="https://www.youtube.com/watch?v=2NDY6Eyx2js" rel="noopener noreferrer" target="_blank">https://www.youtube.com/watch?v=2NDY6Eyx2js</a></li>
-</ul>
-</section>
-<details class="detail-card"><summary>スタダ編成例を見る</summary><div class="detail-body"><h4>人気のスタダ編成</h4><p>この編成はスタダ人気の常連です。</p>
-<p>北条氏康の特性で、士気を高く維持できること、福島正則の安定したダメージが評価のポイントです。</p>
-<p>メインアタッカーが福島正則、サブアタッカー兼回復兼タンクが北条氏康、制御兼回復がお市というお手本通りの構成です。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>北条氏康</td>
-<td>回天転運</td>
-<td>草木皆兵</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>福島正則</td>
-<td>一力当先</td>
-<td>縦横馳突</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>お市</td>
-<td>気炎万丈</td>
-<td>会盟の陣</td>
-</tr>
-</tbody>
-</table></div>
-<p>これに似た編成として、お市を加藤嘉明に変更するパターンがあります。</p>
-<p>ただし、加藤嘉明はお市ほどは回復をさせられないことからサブアタッカーになり、</p>
-<p>メインアタッカーが福島正則、サブアタッカー兼制御が加藤嘉明、タンク・回復が北条氏康となります。</p>
-<p>気炎万丈はスタダ御用達の戦法で、千軍辟易は気炎万丈とのコンボが狙えます。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>北条氏康</td>
-<td>回天転運</td>
-<td>一行三昧</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>福島正則</td>
-<td>一力当先</td>
-<td>縦横馳突</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>加藤嘉明</td>
-<td>気炎万丈</td>
-<td>千軍辟易</td>
-</tr>
-</tbody>
-</table></div>
-<p>メインアタッカーを成田甲斐に変更するパターンもよく見られます。</p>
-<p>威風凛凛で被ダメがかなり減るので、気炎万丈よりも回復を持たせることが多いです。</p>
-<p>威風凛凛を持ってなくて、理非曲直などの突撃戦法に変更する場合は、北条氏康の戦法を回天転運と草木皆兵に変更し、お市の恵風和雨を気炎万丈にするなど、調整が必要です。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>北条氏康</td>
-<td>一行三昧</td>
-<td>荷駄崩し</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>成田甲斐</td>
-<td>乗勝追撃</td>
-<td>威風凛凛</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>お市</td>
-<td>恵風和雨</td>
-<td>会盟の陣</td>
-</tr>
-</tbody>
-</table></div>
-<p>武田信玄が1凸してる場合、信玄スタートも可能です。</p>
-<p>浦上宗景は5ターン目に信玄に混乱を入れてしまうので、それまでに早期決着したい編成です。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>武田信玄</td>
-<td>乱世の華／岐阜侍従</td>
-<td>百戦錬磨／百錬成鋼</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>里見義堯</td>
-<td>前後挟撃</td>
-<td>境目奮戦／戦意崩壊</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>浦上宗景</td>
-<td>気炎万丈</td>
-<td>回天転運／有備無患</td>
-</tr>
-</tbody>
-</table></div>
-<p>山本勘助が大将の編成もなかなか安定しています。威圧を付与することでダメージを抑えることができますし、馬場の回復力、電光石火とのシナジーにより、高耐久です。</p>
-<p>スタダ期間中にコスト19の武田信玄、山本勘助、馬場信春の編成を組むことが可能です。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>山本勘助</td>
-<td>荷駄崩し</td>
-<td>草木皆兵</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>馬場信春</td>
-<td>戮力同心</td>
-<td>僧兵</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>加藤嘉明</td>
-<td>電光石火</td>
-<td>千軍辟易</td>
-</tr>
-</tbody>
-</table></div>
-<h4>運営推奨のスタダ編成</h4>
-<p>前田夫婦隊は完成形がコスト18なのでスタダ期間中に組み上がります。</p>
-<p>ただレベル20の覚醒までは前田利家の火力が足りず、高凸じゃないとなかなかしんどいです。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th><th>→</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>前田利家</td>
-<td>一力当先<br/>矢石飛交</td>
-<td>縦横馳突<br/>千軍辟易</td>
-<td></td>
-<td>前田利家</td>
-<td>一力当先<br/>矢石飛交</td>
-<td>縦横馳突<br/>千軍辟易</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>柴田勝家</td>
-<td>千軍辟易<br/>矢石飛交</td>
-<td>勇猛無比<br/>槍弾正</td>
-<td></td>
-<td>柴田勝家</td>
-<td>勇猛無比<br/>槍弾正</td>
-<td>千軍辟易<br/>戦意崩壊</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>お市</td>
-<td>気炎万丈<br/>家中整序</td>
-<td>回天転運<br/>有備無患</td>
-<td></td>
-<td>お松</td>
-<td>気炎万丈<br/>家中整序</td>
-<td>回天転運<br/>有備無患</td>
-</tr>
-</tbody>
-</table></div>
-<p>伊達政宗がメインアタッカーの群雄編成です。</p>
-
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th><th>→</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>伊達政宗</td>
-<td>攻其不備<br/>岐阜侍従</td>
-<td>乱世の華<br/>竜騎兵</td>
-<td></td>
-<td>伊達政宗</td>
-<td>乱世の華<br/>岐阜侍従</td>
-<td>紅蓮の炎<br/>竜騎兵</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>千坂景親</td>
-<td>按甲休兵<br/>戮力同心</td>
-<td>堅忍不抜<br/>殿軍奮戦</td>
-<td></td>
-<td>龍造寺隆信</td>
-<td>立身の志<br/>殿軍奮戦</td>
-<td>堅忍不抜<br/>一念乱志</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>吉岡妙林</td>
-<td>百戦錬磨<br/>一触即発</td>
-<td>気炎万丈<br/>警戒周到</td>
-<td></td>
-<td>島津義久</td>
-<td>深慮遠謀<br/>有備無患</td>
-<td>回天転運<br/>甲州流軍学</td>
-</tr>
-</tbody>
-</table></div>
-<p>メインアタッカーが伊達政宗の編成です。</p>
-<p>サブアタッカーに加藤嘉明、タンク兼回復兼制御が本多正信です。</p>
-<p>兵種戦法の竜騎兵は対NPCではやや使いづらいので、攻其不備、岐阜侍従で代用することがあります。</p>
-<p>スタダでは早期決着を狙うことから、尻上がりにダメージの上がる文武両道はあまり選ばれません。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th><th>→</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>伊達政宗</td>
-<td>攻其不備<br/>岐阜侍従</td>
-<td>乱世の華<br/>竜騎兵</td>
-<td></td>
-<td>真田昌幸</td>
-<td>瞬速万変<br/>敵陣撹乱</td>
-<td>一行三昧<br/>一上一下</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>本多正信</td>
-<td>気炎万丈<br/>有備無患</td>
-<td>回天転運<br/>甲州流軍学</td>
-<td></td>
-<td>伊達政宗</td>
-<td>乱世の華<br/>岐阜侍従</td>
-<td>紅蓮の炎<br/>竜騎兵</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>加藤嘉明</td>
-<td>千軍辟易<br/>一触即発</td>
-<td>霹靂一撃<br/>所向無敵</td>
-<td></td>
-<td>本多正信</td>
-<td>会盟の陣</td>
-<td>回天転運<br/>帰還の凱歌</td>
-</tr>
-</tbody>
-</table></div>
-<p>福島正則と成田甲斐のダブルアタッカー編成です。</p>
-<p>最終編成では豊臣秀吉を使用する場合は豊臣秀吉が大将になります。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th><th>→</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>福島正則</td>
-<td>縦横馳突<br/>奮戦</td>
-<td>一力当先<br/>一刀両断</td>
-<td></td>
-<td>福島正則</td>
-<td>縦横馳突<br/>奮戦</td>
-<td>一力当先<br/>一刀両断</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>お市</td>
-<td>気炎万丈<br/>有備無患</td>
-<td>回天転運<br/>一触即発</td>
-<td></td>
-<td>豊臣秀吉<br/>お初</td>
-<td>気炎万丈<br/>敵陣撹乱</td>
-<td>伊賀忍者<br/>回天転運</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>成田甲斐</td>
-<td>乗勝追撃<br/>槍の鈴</td>
-<td>威風凛凛<br/>一刀両断</td>
-<td></td>
-<td>成田甲斐</td>
-<td>乗勝追撃<br/>一触即発</td>
-<td>威風凛凛<br/>一触即発</td>
-</tr>
-</tbody>
-</table></div>
-<p>柿崎景家スタートして上杉家のコスト20に繋げる編成です。</p>
-<p>長野業正だけでなく上杉謙信でもよく使われている編成です。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th><th>→</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>柿崎景家</td>
-<td>千軍辟易<br/>槍弾正</td>
-<td>勇猛無比<br/>所向無敵</td>
-<td></td>
-<td>柿崎景家</td>
-<td>一力当先<br/>矢石飛交</td>
-<td>縦横馳突<br/>千軍辟易</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>千坂景親</td>
-<td>按甲休兵<br/>休養</td>
-<td>死中求活<br/>血戦奮闘</td>
-<td></td>
-<td>宇佐美定満</td>
-<td>直言極諫<br/>大智不智</td>
-<td>荷駄崩し<br/>追い崩し</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>加藤嘉明</td>
-<td>気炎万丈<br/>家中整序</td>
-<td>回天転運<br/>有備無患</td>
-<td></td>
-<td>長野業正</td>
-<td>立身の志<br/>生死一顧</td>
-<td>戮力同心<br/>休養</td>
-</tr>
-</tbody>
-</table></div>
-<p>最終がコスト18の会盟編成です。</p>
-<p>運営によると、福島正則のレベル20までの戦法は乗勝追撃／槍の鈴が推奨となってます。</p>
-<p>レベル20以降は下記のとおりです。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>武将名</th><th>戦法1</th><th>戦法2</th><th>→</th><th>武将名</th><th>戦法1</th><th>戦法2</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>大将</td>
-<td>北条氏康</td>
-<td>回天転運<br/>有備無患</td>
-<td>一行三昧<br/>一上一下</td>
-<td></td>
-<td>伊達晴宗</td>
-<td>勇猛無比<br/>矢石飛交</td>
-<td>千軍辟易<br/>槍弾正</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>福島正則</td>
-<td>縦横馳突<br/>奮戦</td>
-<td>一力当先<br/>一刀両断</td>
-<td></td>
-<td>福島正則</td>
-<td>縦横馳突<br/>奮戦</td>
-<td>一力当先<br/>一刀両断</td>
-</tr>
-<tr>
-<td>副将</td>
-<td>お市</td>
-<td>会盟の陣</td>
-<td>気炎万丈<br/>甲州流軍学</td>
-<td></td>
-<td>本多正信</td>
-<td>会盟の陣</td>
-<td>回天転運<br/>有備無患</td>
-</tr>
-</tbody>
-</table></div>
-<p>スタダ編成は、手持ちの武将と戦法、そして1軍を何にしたいかによっても変わってきます。</p>
-<p>なかなか決められない方は、Discordの編成・悩み相談チャンネルで相談してください。</p>
-<p>下記はスタダに適した武将ですので参考にしてください。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr><th>役割</th><th>コスト</th><th>武将</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>アタッカー</td>
-<td>7</td>
-<td>柿崎景家、武田信玄、伊達政宗、佐竹義重</td>
-</tr>
-<tr>
-<td>アタッカー</td>
-<td>6</td>
-<td>成田甲斐、福島正則、柴田勝家、前田慶次、飯富虎昌、山本勘助、榊原康政、伊達晴宗、浅井長政</td>
-</tr>
-<tr>
-<td>アタッカー</td>
-<td>5</td>
-<td>小島弥太郎、森可成、十河一存</td>
-</tr>
-<tr>
-<td>サポーター</td>
-<td>6</td>
-<td>北条氏康、島津義久</td>
-</tr>
-<tr>
-<td>サポーター</td>
-<td>5</td>
-<td>千坂景親、毛利隆元、安宅冬康、本多正信、堀直政</td>
-</tr>
-<tr>
-<td>サポーター</td>
-<td>4</td>
-<td>里見義堯、浦上宗景</td>
-</tr>
-<tr>
-<td>サポーター</td>
-<td>3</td>
-<td>加藤嘉明、お市、吉岡妙林</td>
-</tr>
-</tbody>
-</table></div>
-</div></details>
+<div class="ref-links">
+<a class="ref-link" href="formations.html#self-destruct" id="self-destruct"><strong>自爆部隊</strong><span>兵力1の部隊で先に削り、スタダ部隊の兵損を抑える。操作手順・編成例・注意点</span></a>
+<a class="ref-link" href="formations.html#formations"><strong>スタダ編成例</strong><span>人気の編成、運営推奨の編成、スタダに適した武将</span></a>
+</div>
 <details class="detail-card"><summary>小判の使いどころと用意しておく量</summary><div class="detail-body"><p>スタダで使用する小判の優先順位と概算です。</p>
 <ol>
 <li>勲功商店での戦法経験値 小判500</li>
@@ -905,6 +501,13 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section><section class="stage" data-stage="2" id="start">
 <div class="stage-kicker">STEP 2 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">2</span><div><h2>開始直後</h2><p>戦法経験値を確保し、1軍の体力を温存</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route common">全ルート共通</span></h3>
+<ul>
+<li>勲功商店で戦法経験値17,500をすべて交換する</li>
+<li>どの戦法も最低Lv5まで上げ、その後は主力のダメージ戦法を優先する</li>
+<li>Lv3土地は初動軍で取り、スタダ部隊の体力を残す</li>
+<li>土地は石を多めに集める（木1：鉄1：石2：米0.5）</li>
+</ul></section>
 <section class="content-card"><h3>戦法経験値</h3><p>戦法レベルはダメージや発動率、回復量に直結しますので、レベルが低いほど兵損に繋がります。PKシーズンは土地守備軍が強いので、戦法レベルが低いと敗北の可能性も高くなります。</p>
 <p>序盤に戦法経験値を獲得する手段は以下の3つです。</p>
 <h4>勲功商店</h4>
@@ -980,13 +583,18 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section><section class="stage" data-stage="3" id="lv4">
 <div class="stage-kicker">STEP 3 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">3</span><div><h2>Lv4土地挑戦</h2><p>レベル目安と土地難易度を確認</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route common">全ルート共通</span></h3>
+<ul>
+<li>スタダ部隊がレベル8になったら、自爆部隊を使って挑戦する（使わないならレベル10）</li>
+<li>難易度の低い守備軍を選び、混乱・回避は避ける</li>
+</ul></section>
 <section class="content-card"><h3>Lv4土地挑戦の目安</h3>
 <p>難易度の低い敵を選び、自爆部隊を活用する場合：レベル8</p>
 <p>自爆部隊を使わず、スタダ部隊単独でクリアする場合：レベル10</p>
 </section>
 <section class="content-card" id="land-difficulty"><h3>土地難易度一覧</h3><p>公式が公開している難易度表を参考にします。</p>
 <p>相性を考慮した上で、できるだけ難易度の低い守備軍を狙って戦うようにしましょう。</p>
-<p>最大速度については、<a href="#self-destruct">自爆部隊の項</a>を参照してください。</p>
+<p>最大速度については、<a href="formations.html#max-speed">自爆部隊の項</a>を参照してください。</p>
 <figure class="inline-image"><button aria-label="土地難易度一覧を拡大" class="image-zoom" type="button"><img alt="土地難易度一覧" height="1569" loading="lazy" src="images/land-difficulty.webp" width="1699"/></button></figure>
 <p>まず、混乱・回避は大損害に繋がる恐れがあるので、できるだけ避け、その土地攻略に余裕が出てからにしましょう。</p>
 <p>また、ご自身のスタダ編成に応じて、福島正則であれば封撃を避ける、北条氏康であれば必中を避けるなど、相手を選んで戦うようにしましょう。</p>
@@ -995,6 +603,14 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section><section class="stage" data-stage="4" id="lv5">
 <div class="stage-kicker">STEP 4 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">4</span><div><h2>Lv5土地挑戦</h2><p>Lv4の感触を見て、無理せずLv5へ</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3>
+<ul>
+<li>自爆部隊を使ってレベル16〜18で挑戦する。戦法レベルが低い、または自爆部隊を使わないならレベル20</li>
+<li>石のLv5土地を優先する。近くになければ土地転換令で石に変える</li>
+<li>天守5になったら、任務で必要な施設だけ上げて石をためる</li>
+<li data-for="prestige">職人技能は2パターンから選ぶ。弁論だけLv3にすると威信が140多くなり、侍大将に届きやすい。ただし算術の値引きなどは使えない</li>
+<li data-for="cost19 cost20">職人技能は弁論→算術の順でLv2に上げる</li>
+</ul></section>
 <section class="content-card"><h3>Lv5土地挑戦の目安</h3>
 <p>部隊強度が高く、戦法レベル10で、難易度の低い敵を選び、自爆部隊を活用する場合：レベル16</p>
 <p>戦法レベル10で、難易度の低い敵を選び、自爆部隊を活用する場合：レベル18</p>
@@ -1060,6 +676,13 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section><section class="stage" data-stage="5" id="castle6">
 <div class="stage-kicker">STEP 5 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">5</span><div><h2>天守6</h2><p>石を集め、徴発→報酬で上限突破</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route common">全ルート共通</span></h3>
+<ul>
+<li>石を14〜15万まで徴発してから報酬を受け取り、19.2万で天守6に上げる</li>
+<li>20時の国衆進上2倍と第10章任務報酬の石は、天守7用に残す</li>
+<li>天守6になったら、盟約の品で資源産出量を上げる</li>
+<li>主力がレベル20を超えたら、土地をLv5に入れ替える</li>
+</ul></section>
 <section class="visual-card important"><div class="visual-title"><span>最重要</span><strong>上限突破の順番</strong></div><div class="flow flow-compact"><div class="flow-step"><span class="flow-num">1</span><div><p>石を徴発する</p>
 </div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>蔵上限付近まで石を貯める</p>
 </div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>評定報酬・任務報酬などを回収する</p>
@@ -1113,7 +736,15 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section>
 </section><section class="stage" data-stage="6" id="castle7">
 <div class="stage-kicker">STEP 6 / 10</div>
-<div class="stage-title-row"><span class="stage-badge">6</span><div><h2>天守7</h2><p>進行状況に合わせて3ルートから選ぶ</p></div></div>
+<div class="stage-title-row"><span class="stage-badge">6</span><div><h2>天守7</h2><p>進み具合に合わせて3パターンから選ぶ</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3>
+<ul>
+<li>石29.2万で天守7に上げる</li>
+<li>兵舎をLv3〜5まで上げる</li>
+<li data-for="prestige">演武場で2部隊目の武将を育て、Lv5土地で土地枠を埋める</li>
+<li data-for="cost19">演武場で、コスト19の編成に入る武将をレベル20まで育てる</li>
+<li data-for="cost20">演武場で、コスト20の編成に入る武将をレベル20まで育てる</li>
+</ul></section>
 <section class="content-card"><h3>第二目標は天守7に上げること</h3><p>天守7になると、土地枠が増え、国衆進上の隊列が+1されます。</p>
 <p>天守7に必要な石は29.2万ですので、徴発を駆使して貯めます。</p>
 <p>下記に3パターンのシナリオを記載しています。</p>
@@ -1186,6 +817,15 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section><section class="stage" data-stage="7" id="switch">
 <div class="stage-kicker">STEP 7 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">7</span><div><h2>1軍武将へ一部入替</h2><p>演武場育成とスタダ武将を組み合わせる</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3>
+<ul>
+<li>育てた武将とスタダ武将を混ぜて、Lv5土地を回る</li>
+<li data-for="prestige">2部隊分の体力を使い切り、土地枠をLv5で埋める</li>
+<li data-for="cost19">スタダ期間中に随時入れ替え、コスト16の編成まで進める</li>
+<li data-for="cost19">残りの1人は、軍策所Lv2ができたらすぐ入れ替えられるように育てておく</li>
+<li data-for="cost20">スタダ期間中に随時入れ替え、コスト16か17の編成まで進める</li>
+<li data-for="cost20">残りの武将は、終了後の部隊分割か1週間後の継承で入れ替える</li>
+</ul></section>
 <section class="visual-card"><div class="visual-title"><span>考え方</span><strong>1軍武将へ移行するとき</strong></div><div class="flow"><div class="flow-step"><span class="flow-num">1</span><div><p>演武場で1軍武将やコスト3武将をLv20まで育てる</p>
 </div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>スタダ武将と混ぜてLv5土地を周回する</p>
 </div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>部隊を入れ替えながら1軍武将へ移行する</p>
@@ -1270,6 +910,13 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section><section class="stage" data-stage="8" id="lv6">
 <div class="stage-kicker">STEP 8 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">8</span><div><h2>Lv6土地挑戦</h2><p>まず石Lv6を1か所だけ確保</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3>
+<ul>
+<li>レベル27〜28、兵舎Lv3〜5で挑戦する</li>
+<li>石のLv6を1か所取り、残りの土地枠はLv5で埋める</li>
+<li data-for="prestige">土地枠が埋まったら、兵損を見ながらLv5をLv6に替えていく<small>侍大将の目安は Lv6×18、Lv5×38。<a href="#samurai-general">計算を見る</a></small></li>
+<li data-for="cost19 cost20">Lv6を増やすより、天守8に使う資源を先にためる</li>
+</ul></section>
 <section class="decision-banner"><span>まず取るのは</span><strong>石Lv6 × 1か所</strong><small>その後は残りの土地枠をLv5で埋める</small></section>
 <section class="content-card"><h3>Lv6土地挑戦の目安</h3><p>Lv6土地を取るためには兵舎を上げる必要があります。</p>
 <p>上振れ下振れがありますが、大まかな目安は以下のとおりです。</p>
@@ -1287,6 +934,14 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </section><section class="stage" data-stage="9" id="castle8">
 <div class="stage-kicker">STEP 9 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">9</span><div><h2>天守8</h2><p>兵損を見て兵舎との優先順位を判断</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3>
+<ul>
+<li>石58.4万で天守8に上げる</li>
+<li>兵損が少なければ天守8、まだ多ければ兵舎を先に上げる</li>
+<li data-for="prestige">天守8で増える土地枠3つをLv5土地で埋め、次は天守9（威信+300）を目指す</li>
+<li data-for="cost19">天守8になったら軍策所を作り、Lv2（コスト19）を目指す</li>
+<li data-for="cost20">天守8になったら軍策所を作る。コスト19で組み替える部隊がなければ、軍策所Lv2より天守9を先にする</li>
+</ul></section>
 <div class="compare-grid">
 <section class="compare-card"><div class="compare-label">天守8を優先</div><ul>
 <li>役職が上がることで土地枠が+3されること</li>
@@ -1347,7 +1002,14 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </div></section>
 </section><section class="stage" data-stage="10" id="finish">
 <div class="stage-kicker">STEP 10 / 10</div>
-<div class="stage-title-row"><span class="stage-badge">10</span><div><h2>終了前</h2><p>1軍武将へ移行・侍大将・外し忘れを確認</p></div></div>
+<div class="stage-title-row"><span class="stage-badge">10</span><div><h2>終了前</h2><p>1軍武将へ移行・外し忘れを確認</p></div></div>
+<section class="todo"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3>
+<ul>
+<li data-for="prestige">威信6000に足りない分を土地で補う。兵損の大きいLv6を無理に連打しない<small><a href="#samurai-general">必要な土地の数を見る</a></small></li>
+<li data-for="cost19">軍策所Lv2ができたら、終了前にコスト19の編成へ入れ替える</li>
+<li data-for="cost20">次の段階の編成への入れ替えを、終了前に済ませる</li>
+<li>終了後に戦法を外すと、戦法経験値は80%しか戻らない<small><a href="#tactic-loss">損失の例を見る</a></small></li>
+</ul></section>
 <section class="check-card"><div class="visual-title"><span>48時間終了前</span><strong>最後の確認</strong></div><div class="checklist"><label><input data-check="end-0" type="checkbox"/><span>戦法のはずし忘れがないか</span></label><label><input data-check="end-1" type="checkbox"/><span>武将につけた兵士のはずし忘れがないか</span></label></div></section>
 <div class="end-grid">
 <details class="detail-card"><summary>Lv7土地攻略目安</summary><div class="detail-body"><p>部隊強度に大きく左右されますが、Lv33~34 + 兵舎Lv7~10あたりが目安です。</p>
@@ -1356,49 +1018,6 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 <details class="detail-card"><summary>Lv8土地攻略目安</summary><div class="detail-body"><p>部隊強度に大きく左右されますが、Lv36+ 兵舎Lv14あたりが目安です。</p>
 <p>イベントで小判がもらえるのでできるだけ早めに挑戦はしておきたいです。</p>
 <p>念のため2軍を待機させておくと、いざというとき安心です。</p>
-</div></details>
-<details class="detail-card"><summary>天守9を目指すか、軍策所2を目指すか</summary><div class="detail-body"><p>コスト19に魅力があるかどうかで、天守9を目指すか、軍策所Lv2を目指すか決めてください。</p>
-<p>特にそのコストで組める部隊が変わるわけでなければ、天守9を目指してください。</p>
-<p>天守9になると威信が300増えるので、役職が上がればさらに土地を取ることができるようになります。</p>
-</div></details>
-<details class="detail-card"><summary>侍大将の達成</summary><div class="detail-body">
-
-
-<div class="pair"><div class="pair-text"><p>スタダ成果として侍大将（威信6000）はわかりやすく、資源的なメリットも大きいです。</p><p>ただし、兵損の大きいLv6を無理に連打して達成しようとするのは本末転倒です。</p><p>下記で威信6000を達成するために取得しなければならない土地の数を計算します。</p></div><figure class="inline-image"><button aria-label="侍大将Lv1の達成効果を拡大" class="image-zoom" type="button"><img alt="侍大将Lv1の達成効果" height="376" loading="lazy" src="images/samurai-general-lv1-effect.webp" width="342"/></button></figure><div class="pair-text"><h3>侍大将のメリット</h3><ul>
-<li>資源産出量 +5,000/h</li>
-<li>土地枠 +10</li>
-<li>国衆進上隊列 +1</li>
-</ul></div></div>
-
-
-<h3>達成するための威信計算</h3>
-<h4>土地以外の合計：1,160</h4>
-<ul>
-<li>領主技能：360</li>
-<li>施設（天守8）：500</li>
-<li>任務：300</li>
-</ul>
-<h4>残りの4,840を土地で確保</h4>
-<p>土地枠は65ですが、本城9マス含むので、実質56です。</p>
-<p>全部Lv5土地なら：56 × 80 = 4,480で、360不足します。</p>
-<p>不足分をLv6土地に置き換えて、Lv6 ×18、 Lv5 ×38（検地含む）で威信6000、侍大将が達成可能です。</p>
-<p>Lv7土地を取った場合、Lv6土地を取る数を減らせます。</p>
-<p>また、支城を建設すると土地枠を4つ使いますが威信が400増えるため、Lv6土地を4個取得したことと同じになります。とはいえ、各資源10万ずつ、労力10を消費し、建設に5時間かかりますので、通常のプレイではまだ建設する必要はないでしょう。もし本城のまわりに人が多くて資源が取れない場合に検討してみてください。</p>
-</div></details>
-<details class="detail-card"><summary>損失する戦法経験値</summary><div class="detail-body"><p>S戦法 Lv10を3つ装着している場合、戦法経験値は28,440を使用しています。</p>
-<p>スタダ期間が終了してしまえば、継承しようとも、初期化しようとも、忘却させたとしても、戦法経験値はもとの80%の22,752しか返ってきません。</p>
-<p>つまり、武将をスタダ期間外で入れ替える際には、1武将あたり約5,700の戦法経験値を失うことになります。スタダ期間中に1軍武将に随時入れ替えていくのは、そうした損失を避けつつ強度を上げるためです。</p>
-<h4>天守8達成で戦法経験値の損失なく移行可能な例</h4>
-<p>コスト15：前田利家、柴田勝家、お市</p>
-<p>コスト18：前田利家、柴田勝家、まつ</p>
-<h4>スタダ期間には入れ替えが完了できず、戦法経験値の損失が1武将分となる例</h4>
-<p>コスト15：柿崎景家、本多正信、加藤嘉明</p>
-<p>コスト16：柿崎景家、宇佐美定満、加藤嘉明</p>
-<p>コスト20：上杉謙信、柿崎景家、宇佐美定満</p>
-<h4>軍策所2がスタダ期間中に作れたなら損失がなく、作れなければ損失が1武将分となる例</h4>
-<p>コスト14：武田信玄、里見義堯、加藤嘉明</p>
-<p>コスト16：武田信玄、馬場信春、加藤嘉明</p>
-<p>コスト19：武田信玄、馬場信春、山本勘助</p>
 </div></details>
 <details class="detail-card"><summary>兵損と銀銭育成</summary><div class="detail-body"><h3>商店で銀銭を購入するかどうか</h3>
 <p>商店で銀銭7,500を資源2.5万で購入できる場合、購入して演武場での銀銭育成するのか、それともその資源を使って徴兵し、土地取得で育成するべきか、比較して検討します。</p>
@@ -1428,7 +1047,7 @@ table thead th{text-align:center;vertical-align:middle;white-space:nowrap}
 </div>
 <div class="mobile-bottom"><a class="bottom-nav-link" href="#prep" id="prevStage">← 前の章へ</a><a class="bottom-nav-link center" href="#drawer" id="openMobileMenu">進行を見る</a><a class="bottom-nav-link" href="#start" id="nextStage">次の章へ →</a></div>
 <div class="drawer-backdrop" id="backdrop"></div>
-<section aria-modal="true" class="drawer" id="drawer" role="dialog"><div class="drawer-handle"></div><div class="drawer-head"><h2>進行ナビ</h2><a aria-label="閉じる" class="close-btn" href="#">×</a></div><nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズン準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、1軍の体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地挑戦</strong><small>レベル目安と土地難易度を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>Lv5土地挑戦</strong><small>Lv4の感触を見て、無理せずLv5へ</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>石を集め、徴発→報酬で上限突破</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">6</span><span><strong>天守7</strong><small>進行状況に合わせて3ルートから選ぶ</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">7</span><span><strong>1軍武将へ一部入替</strong><small>演武場育成とスタダ武将を組み合わせる</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地挑戦</strong><small>まず石Lv6を1か所だけ確保</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て兵舎との優先順位を判断</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前</strong><small>1軍武将へ移行・侍大将・外し忘れを確認</small></span></a></nav><div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="#lv5">Lv5に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle7">天守7が遅れた<span>→</span></a><a class="quick-link" href="#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#lv6">Lv6に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#switch">1軍武将への入替<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div></section>
+<section aria-modal="true" class="drawer" id="drawer" role="dialog"><div class="drawer-handle"></div><div class="drawer-head"><h2>進行ナビ</h2><a aria-label="閉じる" class="close-btn" href="#">×</a></div><nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズン準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、1軍の体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地挑戦</strong><small>レベル目安と土地難易度を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>Lv5土地挑戦</strong><small>Lv4の感触を見て、無理せずLv5へ</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>石を集め、徴発→報酬で上限突破</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">6</span><span><strong>天守7</strong><small>進み具合に合わせて3パターンから選ぶ</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">7</span><span><strong>1軍武将へ一部入替</strong><small>演武場育成とスタダ武将を組み合わせる</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地挑戦</strong><small>まず石Lv6を1か所だけ確保</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て兵舎との優先順位を判断</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前</strong><small>1軍武将へ移行・外し忘れを確認</small></span></a></nav><div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="formations.html#self-destruct">自爆部隊のやり方<span>→</span></a><a class="quick-link" href="formations.html#formations">スタダ編成例<span>→</span></a><a class="quick-link" href="#lv5">Lv5に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle7">天守7が遅れた<span>→</span></a><a class="quick-link" href="#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#lv6">Lv6に挑戦できる？<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#switch">1軍武将への入替<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div></section>
 <div class="lightbox" id="lightbox"><button aria-label="画像を閉じる" class="lightbox-close" id="lightboxClose">×</button><img alt="拡大画像" id="lightboxImg"/></div>
 <script>
 const stageKeys=['prep','start','lv4','lv5','castle6','castle7','switch','lv6','castle8','finish'];
@@ -1444,6 +1063,14 @@ function setCurrentByIndex(idx){
  if(prev){prev.href='#'+stageKeys[Math.max(0,idx-1)]; prev.style.opacity=idx===0?'.45':'1';}
  if(next){next.href='#'+stageKeys[Math.min(stageKeys.length-1,idx+1)]; next.style.opacity=idx===stageKeys.length-1?'.45':'1';}
  if(typeof buildToc==='function') buildToc(idx);
+ rememberStage(idx);
+}
+// remember the step after a short stay, so scrolling past other steps does not count
+var stayIdx=-1, stayTimer=0;
+function rememberStage(idx){
+ if(idx===stayIdx) return;
+ stayIdx=idx; clearTimeout(stayTimer);
+ if(idx>0) stayTimer=setTimeout(()=>{try{localStorage.setItem('stada-last-stage',stageKeys[idx])}catch(e){}},4000);
 }
 // While a menu link / prev-next scrolls the page smoothly, keep the chosen stage
 // highlighted instead of recomputing it from each intermediate scroll position
@@ -1530,6 +1157,41 @@ try{
   if(btn) selectRouteTab(btn);
  });
 }catch(e){}
+// goal route: the cards and the header select are two views of html[data-route]
+const root=document.documentElement, routeSwitch=document.getElementById('routeSwitch');
+const routeRadios=[...document.querySelectorAll('input[name="route"]')];
+function syncRoute(){
+ const r=root.dataset.route;
+ routeSwitch.value=r; routeRadios.forEach(i=>{i.checked=i.value===r});
+ const name=routeSwitch.selectedOptions[0].textContent;
+ document.querySelectorAll('.todo-route:not(.common)').forEach(e=>{e.textContent=name});
+}
+function setRoute(r){
+ if(r===root.dataset.route) return;
+ // keep what the reader is looking at in place: text above it changes height
+ const line=root.clientHeight*.3, blocks=[...document.querySelectorAll('.route-select>h2,.stage-title-row,.stage>*:not(.todo)')];
+ let ref=null; for(const b of blocks){const t=b.getBoundingClientRect(); if(t.height&&t.top<=line) ref=b;}
+ const before=ref&&ref.getBoundingClientRect().top;
+ root.dataset.route=r; syncRoute();
+ if(ref) window.scrollBy({top:ref.getBoundingClientRect().top-before,behavior:'instant'});
+ try{localStorage.setItem('stada-goal',r)}catch(e){}
+}
+routeSwitch.addEventListener('change',()=>setRoute(routeSwitch.value));
+routeRadios.forEach(i=>i.addEventListener('change',()=>{if(i.checked)setRoute(i.value)}));
+window.addEventListener('pageshow',syncRoute); syncRoute();
+// a link to a closed card opens it
+function openTarget(id){const el=id&&document.getElementById(id); if(el&&el.tagName==='DETAILS') el.open=true;}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(a) openTarget(a.getAttribute('href').slice(1))},true);
+openTarget(location.hash.slice(1));
+// "continue" link: the step where the reader last stayed for a few seconds
+(function(){
+ let saved=-1; try{saved=stageKeys.indexOf(localStorage.getItem('stada-last-stage'))}catch(e){}
+ const link=document.getElementById('resume');
+ if(link&&saved>0){link.href='#'+stageKeys[saved];link.textContent='前回の続きから：STEP '+(saved+1)+'　'+stageTitles[saved];link.hidden=false;
+  // a long way down: jump instead of scrolling past every step
+  link.addEventListener('click',e=>{e.preventDefault();const id=stageKeys[saved],el=document.getElementById(id);lockStage(saved,el);el.scrollIntoView({behavior:'instant',block:'start'});history.pushState(null,'','#'+id)});
+ }
+})();
 // lightbox
 const lb=document.getElementById('lightbox'),lbimg=document.getElementById('lightboxImg');
 document.querySelectorAll('.image-zoom').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');if(lb&&lbimg&&img){lbimg.src=img.src;lb.classList.add('open');document.body.style.overflow='hidden'}}));
@@ -1553,7 +1215,7 @@ var tocIdx=-1, tocItems=[], tocSeq=0, tocRaf=0;
 const tocWide=window.matchMedia('(min-width:1440px)');
 function tocEntries(stage){
  const out=[];
- stage.querySelectorAll('h3,h4,details.detail-card>summary,.visual-title strong,.route-picker').forEach(h=>{
+ stage.querySelectorAll('h3:not(.todo-title),h4,details.detail-card>summary,.visual-title strong,.route-picker').forEach(h=>{
   if(h.closest('.route-panel:not(.active)')) return;
   if(h.classList.contains('route-picker')){
    const t=h.querySelector('.route-tab.active'); if(!t) return;
