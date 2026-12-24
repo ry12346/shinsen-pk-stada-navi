@@ -338,7 +338,6 @@ table.fit td:first-child{min-width:4.2em}
 .drawer .quick-link{font-size:14px;padding:10px 3px}
 #self-destruct .long-flow>.flow-step{padding-right:14px}
 .pair>.pair-text>:last-child{margin-bottom:0}
-.note-callout{max-width:48em}
 .note-callout.attention-note{border-left-color:var(--warn);background:var(--warn-bg);padding-left:40px}
 .content-card .ref-link,.detail-body .ref-link,.stage>.ref-link{margin:12px 0}
 .ref-link{display:block}
@@ -374,6 +373,15 @@ html:has(dialog:modal){overflow:hidden}
 .tools-link{width:auto;padding:0 12px;font-size:13px;font-weight:800;line-height:1.25;text-align:center;white-space:nowrap}
 .tools-link:hover{background:rgba(255,255,255,.2)}
 @media(max-width:900px){.current-chip{display:none}}
+/* text uses the full width of the card; pictures go below it at full size */
+.content-card>p,.content-card>ul,.content-card>ol,.content-card>h5,.detail-body>p,.detail-body>ul,.detail-body>ol,.flow-note,.note-callout{max-width:none}
+.pair{display:block;margin:16px 0}
+.pair>figure.inline-image{margin:12px 0 0}
+dialog.lightbox{overflow:auto}
+dialog.lightbox[open]{align-items:flex-start}
+.lightbox img{max-height:none;margin:auto}
+.lightbox-close{position:fixed}
+@media(min-width:1001px){.task .detail-body p,.task .detail-body li,.task .detail-body td,.task .detail-body th{font-size:16px}}
 @media(max-width:650px){
  .brand{display:none}
  .topbar-inner{gap:7px}
@@ -471,79 +479,6 @@ summary.task-line:hover{background:#fbfbf9}
 <label class="route-card"><input name="route" type="radio" value="cost20"/><span class="route-card-name">コスト20</span><span class="route-card-goal">スタダ中は次の段階の編成まで進め、終了後にコスト20を完成させる。</span><span class="route-card-who"><b>こんな人に</b>コスト20で組みたい編成がある（例：上杉謙信・柿崎景家・宇佐美定満）</span></label>
 <label class="route-card"><input name="route" type="radio" value="siege"/><span class="route-card-name">兵器・攻城</span><span class="route-card-goal">2軍まではコスト19ルートと同じ流れで進め、3軍の兵器部隊を早めに作る。</span><span class="route-card-who"><b>こんな人に</b>兵器部隊で攻城に貢献したい</span></label>
 </div>
-<details class="detail-card" id="keep9-or-council2"><summary>天守9と軍策所Lv2、どちらを先にするか</summary><div class="detail-body">
-<p>コスト19で組みたい部隊があるなら軍策所Lv2、なければ天守9を目指します。</p>
-<p>天守9になると威信が300増えます。それで役職が上がれば、土地をさらに取れます。</p>
-</div></details>
-<details class="detail-card" data-for="prestige" id="samurai-general"><summary>侍大将（威信6000）に必要な土地</summary><div class="detail-body">
-<figure class="inline-image"><button aria-label="侍大将Lv1の達成効果を拡大" class="image-zoom" type="button"><img alt="侍大将Lv1の達成効果" height="376" loading="lazy" src="images/samurai-general-lv1-effect.webp" width="342"/></button></figure>
-<p>侍大将はスタダの成果としてわかりやすく、資源面のメリットも大きい目標です。ただし、兵損の大きいLv6土地を無理に連打してまで狙うものではありません。</p>
-<p>まず、土地以外で得られる威信を確認します。</p>
-<div class="table-scroll"><table class="fit">
-<thead><tr><th>項目</th><th>基本</th><th>上積みできた場合</th></tr></thead>
-<tbody>
-<tr><td>施設（天守8）</td><td>500</td><td>500</td></tr>
-<tr><td>職人技能</td><td>360（6つすべてLv2：60×6）</td><td>500（弁論Lv3、建築Lv2、ほかはLv1：400＋60＋10×4）</td></tr>
-<tr><td>任務・評定</td><td>300（初期値180＋評定40×3日）</td><td>320（初日に天守7へ上げた場合：180＋40＋50＋50）</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>1,160</strong></td><td><strong>1,320</strong></td></tr>
-</tbody></table></div>
-<p>残りを土地で確保します。土地枠は65ですが、本城が9マス使うため、実際に使えるのは56です。56枠すべてをLv5土地にしても4,480なので、足りない分をLv6土地に替えます。</p>
-<div class="table-scroll"><table class="fit">
-<thead><tr><th>上積み</th><th>土地で必要な威信</th><th>Lv6土地</th><th>Lv5土地（検地を含む）</th></tr></thead>
-<tbody>
-<tr><td>どちらもなし</td><td>4,840</td><td>18</td><td>38</td></tr>
-<tr><td>初日に天守7へ上げる</td><td>4,820</td><td>17</td><td>39</td></tr>
-<tr><td>職人技能を500まで上げる</td><td>4,700</td><td>11</td><td>45</td></tr>
-<tr><td>両方できた場合</td><td>4,680</td><td>10</td><td>46</td></tr>
-</tbody></table></div>
-<p><strong>両方できれば、Lv6土地は18から10まで減らせます。</strong></p>
-<p>あと少し足りないときは、幕舎技も使えます。</p>
-<div class="pills"><a class="pill" href="#barracks-trick"><b>技</b>幕舎技</a></div>
-<p>Lv7土地を取れば、必要なLv6土地は減ります。</p>
-<p>支城は土地枠を4つ使い、威信が400増えます。Lv6土地4つ分と同じです。ただし、各資源10万と労力10、建設に5時間が必要なので、通常は建てなくてかまいません。本城の周りに人が多く、土地が取れないときに検討してください。</p>
-</div></details>
-<details class="detail-card" data-for="siege" id="siege-plan"><summary>兵器・攻城ルートの部隊と施設</summary><div class="detail-body">
-<p>2軍の育成までは、ほかのルートと同じ流れです。そのあと、兵器部隊になる3軍を早めに作ります。</p>
-<div class="table-scroll"><table class="fit">
-<thead><tr><th>部隊</th><th>作り方</th></tr></thead>
-<tbody>
-<tr><td>1軍</td><td>コスト19で組む。戦法の入れ替えが少なく、銀銭を節約できる</td></tr>
-<tr><td>2軍</td><td>対人でも使う部隊にする</td></tr>
-<tr><td>3軍（兵器部隊）</td><td>星4武将を演武場でレベル20まで育てる</td></tr>
-</tbody></table></div>
-<p>軍営は「編成できる部隊数」、武家屋敷は「3人編成にできる部隊数」を増やす施設です。3軍を3人で編成するには、両方ともLv3が必要です。</p>
-<div class="table-scroll"><table class="fit">
-<thead><tr><th>順番</th><th>施設</th><th>必要な石</th><th>建設時間</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>軍営Lv3</td><td>0.96万</td><td>4時間</td></tr>
-<tr><td>1</td><td>武家屋敷Lv3</td><td>7.2万</td><td>8時間</td></tr>
-<tr><td>2</td><td>軍営Lv4</td><td>3.2万</td><td>8時間</td></tr>
-<tr><td>2</td><td>武家屋敷Lv4</td><td>19.2万</td><td>16時間</td></tr>
-</tbody></table></div>
-<p>武家屋敷Lv4は石を多く使います。天守8の石と重ならないように、上げる時期を決めてください。</p>
-</div></details>
-<details class="detail-card" id="tactic-loss"><summary>スタダ終了後に失う戦法経験値</summary><div class="detail-body">
-<p>S戦法をLv10で3つ付けた武将には、戦法経験値を28,440使っています。スタダが終わると、継承・初期化・忘却のどれを選んでも、戻るのは80%の22,752だけです。</p>
-<p>つまり、終了後に武将を入れ替えると、1人につき約5,700を失います。スタダ中に1軍武将へ入れ替えるのは、この損失を避けながら部隊を強くするためです。</p>
-<p><strong>損失なしで移行できる例（天守8を達成した場合）</strong></p>
-<ul>
-<li>コスト15：前田利家、柴田勝家、お市</li>
-<li>コスト18：前田利家、柴田勝家、まつ</li>
-</ul>
-<div data-for="prestige cost20"><p><strong>スタダ中に終わらず、1人分を失う例</strong></p>
-<ul>
-<li>コスト15：柿崎景家、本多正信、加藤嘉明</li>
-<li>コスト16：柿崎景家、宇佐美定満、加藤嘉明</li>
-<li>コスト20：上杉謙信、柿崎景家、宇佐美定満</li>
-</ul>
-</div>
-<div data-for="prestige cost19 siege"><p><strong>軍策所Lv2が間に合えば損失なし、間に合わなければ1人分を失う例</strong></p>
-<ul>
-<li>コスト14：武田信玄、里見義堯、加藤嘉明</li>
-<li>コスト16：武田信玄、馬場信春、加藤嘉明</li>
-<li>コスト19：武田信玄、馬場信春、山本勘助</li>
-</ul></div>
-</div></details>
 </section>
 <div class="ref-links"><a class="ref-link trick-link" href="#ref-table"><strong>早見表</strong><span>土地ごとの武将レベルと兵舎、天守に必要な石</span></a><a class="ref-link trick-link" href="#stamina-saving-tip"><strong>体力節約術</strong><span>序盤のLv3土地を初動軍に任せ、スタダ部隊の体力を残す</span></a><a class="ref-link trick-link" href="#self-destruct"><strong>自爆部隊</strong><span>兵力1の部隊で先に攻撃し、スタダ部隊の兵損を抑える</span></a><a class="ref-link trick-link" href="#barracks-trick"><strong>幕舎技</strong><span>幕舎を建てて土地枠を1つ空け、威信をあと100上積みする</span></a><a class="ref-link" href="qa.html"><strong>スタダQ&amp;A</strong><span>準備、戦法、土地と資源、困ったとき</span></a><a class="ref-link" href="formations.html"><strong>スタダ編成例</strong><span>人気の編成、運営推奨の編成、スタダに向いた武将</span></a></div>
 <section class="stage" data-stage="1" id="prep">
@@ -849,7 +784,26 @@ summary.task-line:hover{background:#fbfbf9}
 </div></details>
 <div class="task" data-for="cost19 siege" id="switch-t4"><p class="task-line">コスト16の編成まで進め、残り1人を軍策所Lv2に備えて育てる</p></div>
 <div class="task" data-for="cost20" id="switch-t5"><p class="task-line">コスト16か17の編成まで進める</p></div>
-<div class="task" data-for="siege" id="switch-t6"><p class="task-line">2軍の育成が進んだら、軍営Lv3と武家屋敷Lv3を早めに上げる</p><div class="pills"><a class="pill" href="#siege-plan">兵器・攻城ルートの部隊と施設</a></div></div>
+<details class="task" data-for="siege" id="siege-plan"><summary class="task-line">2軍の育成が進んだら、軍営Lv3と武家屋敷Lv3を早めに上げる</summary><div class="detail-body">
+<p>2軍の育成までは、ほかのルートと同じ流れです。そのあと、兵器部隊になる3軍を早めに作ります。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>部隊</th><th>作り方</th></tr></thead>
+<tbody>
+<tr><td>1軍</td><td>コスト19で組む。戦法の入れ替えが少なく、銀銭を節約できる</td></tr>
+<tr><td>2軍</td><td>対人でも使う部隊にする</td></tr>
+<tr><td>3軍（兵器部隊）</td><td>星4武将を演武場でレベル20まで育てる</td></tr>
+</tbody></table></div>
+<p>軍営は「編成できる部隊数」、武家屋敷は「3人編成にできる部隊数」を増やす施設です。3軍を3人で編成するには、両方ともLv3が必要です。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>順番</th><th>施設</th><th>必要な石</th><th>建設時間</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>軍営Lv3</td><td>0.96万</td><td>4時間</td></tr>
+<tr><td>1</td><td>武家屋敷Lv3</td><td>7.2万</td><td>8時間</td></tr>
+<tr><td>2</td><td>軍営Lv4</td><td>3.2万</td><td>8時間</td></tr>
+<tr><td>2</td><td>武家屋敷Lv4</td><td>19.2万</td><td>16時間</td></tr>
+</tbody></table></div>
+<p>武家屋敷Lv4は石を多く使います。天守8の石と重ならないように、上げる時期を決めてください。</p>
+</div></details>
 <div class="task" data-for="siege" id="switch-t7"><p class="task-line">3軍の星4武将を、演武場でレベル20まで育てる</p></div>
 </section>
 </section><section class="stage" data-stage="8" id="lv6">
@@ -937,9 +891,11 @@ summary.task-line:hover{background:#fbfbf9}
 </ul>
 </div>
 </div></details>
-<div class="task" data-for="prestige" id="castle8-t3"><p class="task-line">増えた土地枠3つをLv5土地で埋め、天守9を目指す</p></div>
-<div class="task" data-for="cost19 siege" id="castle8-t4"><p class="task-line">軍策所を建て、Lv2を目指す</p></div>
-<div class="task" data-for="cost20" id="castle8-t5"><p class="task-line">コスト19で組む部隊がなければ、軍策所Lv2より天守9を先にする</p></div>
+<details class="task" id="keep9-or-council2"><summary class="task-line">天守8のあとは、コスト19で組みたい部隊があれば軍策所Lv2、なければ天守9を目指す</summary><div class="detail-body">
+<p>天守9になると威信が300増えます。それで役職が上がれば、土地をさらに取れます。</p>
+</div></details>
+<div class="task" data-for="prestige" id="castle8-t4"><p class="task-line">増えた土地枠3つをLv5土地で埋める</p></div>
+<div class="task" data-for="cost19 siege" id="castle8-t5"><p class="task-line">軍策所を建て、Lv2を目指す</p></div>
 <div class="task" data-for="siege" id="castle8-t6"><p class="task-line">天守8に上げたら、軍営Lv4と武家屋敷Lv4も早めに上げる</p><div class="pills"><a class="pill" href="#siege-plan">兵器・攻城ルートの部隊と施設</a></div></div>
 <details class="task" id="castle8-t7"><summary class="task-line">兵舎が十分に上がったら、Lv7・Lv8土地に挑戦する</summary><div class="detail-body">
 <p><strong>Lv7土地：レベル33〜34＋兵舎Lv7〜10</strong><br/>急いで挑戦するメリットはほとんどありません。兵舎を十分に上げてから挑みましょう。</p>
@@ -949,12 +905,60 @@ summary.task-line:hover{background:#fbfbf9}
 </section><section class="stage" data-stage="10" id="finish">
 <div class="stage-kicker">STEP 10 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">10</span><div><h2>終了前の確認</h2><p>戦法と兵の外し忘れを確認</p></div></div>
-<section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3></div>
-<div class="task" id="finish-t1"><label class="task-line tick"><input data-check="end-0" type="checkbox"/><span>戦法の外し忘れがないか確認する（終了後は、戦法経験値が80%しか戻らない）</span></label><div class="pills"><a class="pill" href="#tactic-loss">スタダ終了後に失う戦法経験値</a></div></div>
+<section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3><button class="open-all" type="button">すべて開く</button></div>
+<div class="task" id="finish-t1"><label class="task-line tick"><input data-check="end-0" type="checkbox"/><span>戦法の外し忘れがないか確認する（終了後は、戦法経験値が80%しか戻らない）</span></label></div>
 <div class="task" id="finish-t2"><label class="task-line tick"><input data-check="end-1" type="checkbox"/><span>武将に付けた兵の戻し忘れがないか確認する</span></label></div>
-<div class="task" data-for="prestige" id="finish-t3"><p class="task-line">威信6000に足りない分を土地で補う（あと100ほどなら幕舎技も使える）</p><div class="pills"><a class="pill" href="#samurai-general">侍大将（威信6000）に必要な土地</a><a class="pill" href="#barracks-trick"><b>技</b>幕舎技</a></div></div>
-<div class="task" data-for="cost19 siege" id="finish-t4"><p class="task-line">軍策所Lv2ができたら、コスト19の編成に入れ替える</p></div>
-<div class="task" data-for="cost20" id="finish-t5"><p class="task-line">次の段階の編成への入れ替えを済ませる</p></div>
+<details class="task" id="tactic-loss"><summary class="task-line">武将の入れ替えは、終了前に済ませる（終了後は1人につき戦法経験値を約5,700失う）</summary><div class="detail-body">
+<p>S戦法をLv10で3つ付けた武将には、戦法経験値を28,440使っています。スタダが終わると、継承・初期化・忘却のどれを選んでも、戻るのは80%の22,752だけです。</p>
+<p>つまり、終了後に武将を入れ替えると、1人につき約5,700を失います。スタダ中に1軍武将へ入れ替えるのは、この損失を避けながら部隊を強くするためです。</p>
+<p><strong>損失なしで移行できる例（天守8を達成した場合）</strong></p>
+<ul>
+<li>コスト15：前田利家、柴田勝家、お市</li>
+<li>コスト18：前田利家、柴田勝家、まつ</li>
+</ul>
+<div data-for="prestige cost20"><p><strong>スタダ中に終わらず、1人分を失う例</strong></p>
+<ul>
+<li>コスト15：柿崎景家、本多正信、加藤嘉明</li>
+<li>コスト16：柿崎景家、宇佐美定満、加藤嘉明</li>
+<li>コスト20：上杉謙信、柿崎景家、宇佐美定満</li>
+</ul>
+</div>
+<div data-for="prestige cost19 siege"><p><strong>軍策所Lv2が間に合えば損失なし、間に合わなければ1人分を失う例</strong></p>
+<ul>
+<li>コスト14：武田信玄、里見義堯、加藤嘉明</li>
+<li>コスト16：武田信玄、馬場信春、加藤嘉明</li>
+<li>コスト19：武田信玄、馬場信春、山本勘助</li>
+</ul></div>
+</div></details>
+<details class="task" data-for="prestige" id="samurai-general"><summary class="task-line">威信6000に足りない分を土地で補い、侍大将になる（あと100ほどなら幕舎技も使える）</summary><div class="detail-body">
+<figure class="inline-image"><button aria-label="侍大将Lv1の達成効果を拡大" class="image-zoom" type="button"><img alt="侍大将Lv1の達成効果" height="376" loading="lazy" src="images/samurai-general-lv1-effect.webp" width="342"/></button></figure>
+<p>侍大将はスタダの成果としてわかりやすく、資源面のメリットも大きい目標です。ただし、兵損の大きいLv6土地を無理に連打してまで狙うものではありません。</p>
+<p>まず、土地以外で得られる威信を確認します。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>項目</th><th>基本</th><th>上積みできた場合</th></tr></thead>
+<tbody>
+<tr><td>施設（天守8）</td><td>500</td><td>500</td></tr>
+<tr><td>職人技能</td><td>360（6つすべてLv2：60×6）</td><td>500（弁論Lv3、建築Lv2、ほかはLv1：400＋60＋10×4）</td></tr>
+<tr><td>任務・評定</td><td>300（初期値180＋評定40×3日）</td><td>320（初日に天守7へ上げた場合：180＋40＋50＋50）</td></tr>
+<tr><td><strong>合計</strong></td><td><strong>1,160</strong></td><td><strong>1,320</strong></td></tr>
+</tbody></table></div>
+<p>残りを土地で確保します。土地枠は65ですが、本城が9マス使うため、実際に使えるのは56です。56枠すべてをLv5土地にしても4,480なので、足りない分をLv6土地に替えます。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>上積み</th><th>土地で必要な威信</th><th>Lv6土地</th><th>Lv5土地（検地を含む）</th></tr></thead>
+<tbody>
+<tr><td>どちらもなし</td><td>4,840</td><td>18</td><td>38</td></tr>
+<tr><td>初日に天守7へ上げる</td><td>4,820</td><td>17</td><td>39</td></tr>
+<tr><td>職人技能を500まで上げる</td><td>4,700</td><td>11</td><td>45</td></tr>
+<tr><td>両方できた場合</td><td>4,680</td><td>10</td><td>46</td></tr>
+</tbody></table></div>
+<p><strong>両方できれば、Lv6土地は18から10まで減らせます。</strong></p>
+<p>あと少し足りないときは、幕舎技も使えます。</p>
+<div class="pills"><a class="pill" href="#barracks-trick"><b>技</b>幕舎技</a></div>
+<p>Lv7土地を取れば、必要なLv6土地は減ります。</p>
+<p>支城は土地枠を4つ使い、威信が400増えます。Lv6土地4つ分と同じです。ただし、各資源10万と労力10、建設に5時間が必要なので、通常は建てなくてかまいません。本城の周りに人が多く、土地が取れないときに検討してください。</p>
+</div></details>
+<div class="task" data-for="cost19 siege" id="finish-t5"><p class="task-line">軍策所Lv2ができたら、コスト19の編成に入れ替える</p></div>
+<div class="task" data-for="cost20" id="finish-t6"><p class="task-line">次の段階の編成への入れ替えを済ませる</p></div>
 </section>
 </section>
 </main>
@@ -1294,17 +1298,18 @@ document.addEventListener('click',e=>{
  else if(el&&nav!=='reload'&&nav!=='back_forward'){openTarget(id);setTimeout(()=>el.scrollIntoView({behavior:'instant',block:'start'}),0)}
 })();
 // task explanations: remembered for coming back from another page
-const openables=[...document.querySelectorAll('details.task,.route-select details.detail-card')];
-function syncOpenAll(stage){const b=stage&&stage.querySelector('.open-all');if(b)b.textContent=[...stage.querySelectorAll('details.task')].some(d=>!d.open&&d.getClientRects().length)?'すべて開く':'すべて閉じる'}
+const openables=[...document.querySelectorAll('details.task')];
+function syncOpenAll(stage){const b=stage&&stage.querySelector('.open-all');if(b)b.textContent=[...stage.querySelectorAll('details.task[open]')].some(d=>d.getClientRects().length)?'すべて閉じる':'すべて開く'}
 openables.forEach(d=>d.addEventListener('toggle',e=>{
  if(e.target!==d) return;
  try{sessionStorage.setItem('stada-open',JSON.stringify(openables.filter(x=>x.open).map(x=>x.id)))}catch(e){}
  syncOpenAll(d.closest('.stage'));
 }));
 document.querySelectorAll('.open-all').forEach(b=>b.addEventListener('click',()=>{
- const l=[...b.closest('.stage').querySelectorAll('details.task')].filter(d=>d.getClientRects().length), open=l.some(d=>!d.open);
+ const l=[...b.closest('.stage').querySelectorAll('details.task')].filter(d=>d.getClientRects().length), open=!l.some(d=>d.open);
  l.forEach(d=>{d.open=open});
 }));
+window.addEventListener('pageshow',()=>document.querySelectorAll('.stage').forEach(syncOpenAll));
 // the task's title stays on screen while its explanation is read: closing it returns to that task
 document.querySelectorAll('summary.task-line').forEach(s=>s.addEventListener('click',()=>{
  const d=s.parentElement; if(d.open&&d.getBoundingClientRect().top<64) setTimeout(()=>d.scrollIntoView({behavior:'instant',block:'start'}),0);
