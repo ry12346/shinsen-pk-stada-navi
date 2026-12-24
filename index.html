@@ -354,7 +354,7 @@ table.fit td:first-child{min-width:4.2em}
 .trick-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 16px 10px;border-bottom:1px solid var(--line);scrollbar-width:none;flex-shrink:0}
 .trick-tabs a{flex:0 0 auto;display:flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:800;color:var(--navy);text-decoration:none}
 .trick-tabs a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.trick-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(28px + env(safe-area-inset-bottom));outline:0;container-type:inline-size}
+.trick-body{flex:1;scroll-padding-top:20px;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(28px + env(safe-area-inset-bottom));outline:0;container-type:inline-size}
 .trick p,.trick li{font-size:15px}
 .trick h3{font-size:18px;line-height:1.45;margin:28px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
 .trick h4{font-size:15.5px;margin:22px 0 8px}
@@ -1171,19 +1171,24 @@ html:has(dialog:modal){overflow:hidden}
 <h3>仕組み</h3>
 <ul>
 <li>土地に幕舎を建て始めると、その土地は土地枠に数えられず、枠が1つ空く</li>
-<li>その土地の威信は、幕舎が完成するまで変わらない</li>
+<li>その土地の威信は、幕舎が完成するまで変わらず、完成すると0になる</li>
+<li>完成後に威信が6000を下回っても、役職は侍大将のまま下がらない</li>
 </ul>
-<p>空いた枠でLv6土地を取れば、威信100をそのまま上積みできます。</p>
+<p>つまり、完成までの3時間のうちに空いた枠でLv6土地を取れば、威信を100上積みして侍大将になれます。</p>
 <h3>手順（威信5900で土地枠が埋まっている例）</h3>
-<div class="long-flow flow"><div class="flow-step"><span class="flow-num">1</span><div><p>職人技能の建築をLv2にしておく</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>取得済みの土地で、幕舎の建設を始める</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>完成する前に、空いた枠でLv6土地を1つ取る</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">4</span><div><p>威信6000で侍大将になる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">5</span><div><p>増えた土地枠で、さらに土地を取る</p></div></div></div>
+<div class="long-flow flow"><div class="flow-step"><span class="flow-num">1</span><div><p>職人技能の建築をLv2にしておく</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>取得済みの土地で、幕舎の建設を始める</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>3時間以内に、空いた枠でLv6土地を1つ取る</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">4</span><div><p>威信6000で侍大将になる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">5</span><div><p>増えた土地枠で、さらに土地を取る</p></div></div></div>
 <h3>使いどころ</h3>
 <p>ふつうに威信を100上げるには、Lv5土地を5つLv6土地に替えるか、翌日の土地枠を待つ必要があります。</p>
-<p>幕舎の建設には労力と資源がかかります。それでも、早く侍大将になれば次の恩恵で取り戻せる見込みです。</p>
-<ul>
-<li>資源産出量+5,000/h</li>
-<li>土地枠+10</li>
-<li>国衆進上の隊列+1</li>
-</ul>
+<h3>かかる費用と元が取れる目安</h3>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>費用</th><th>量</th><th>資源に直すと</th></tr></thead>
+<tbody>
+<tr><td>木・鉄・石</td><td>5,000・5,000・10,000</td><td>2万</td></tr>
+<tr><td>労力</td><td>8</td><td>約5.5万</td></tr>
+<tr><td><strong>合計</strong></td><td></td><td><strong>約7.5万</strong></td></tr>
+</tbody></table></div>
+<p>労力は、徴発に使った場合の資源に直しています。Lv6土地の徴発は、労力6で41,400です（徴発+15%の盟約の品を付けた場合）。</p>
+<p>侍大将の資源産出量+5,000/hだけでも、<strong>約15時間で元が取れます</strong>。土地枠+10と国衆進上の隊列+1も加わるので、実際にはもっと早く取り戻せます。</p>
 </article>
 </div></dialog>
 <dialog class="lightbox" id="lightbox"><button aria-label="画像を閉じる" class="lightbox-close" id="lightboxClose">×</button><img alt="拡大画像" id="lightboxImg"/></dialog>
