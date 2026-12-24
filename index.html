@@ -553,8 +553,15 @@ summary.task-line:hover{background:#fbfbf9}
 <p>石が2つあれば2つとも選びます。鍛造素材や普請書は、等級が高くても選びません。</p>
 <div class="pills"><a class="pill" href="qa.html#council"><b>Q&amp;A</b>評定では何を選ぶ？</a></div>
 </div></details>
-<details class="task" data-for="prestige" id="craft-skills"><summary class="task-line">職人技能は、弁論をLv3まで一気に上げ、そのあと建築をLv2にする</summary><div class="detail-body">
-<p>職人技能は天守5で解放されます。鍛冶だけは天守8からなので、今は気にしなくて大丈夫です。</p>
+<details class="task" id="lv5-t3"><summary class="task-line">職人技能は、弁論 → 算術 → 武芸 → 建築 → 茶道の順にLv2へ上げる</summary><div class="detail-body">
+<div class="pair"><div class="pair-text"><p>職人技能は天守5で解放されます。鍛冶だけは天守8からなので、今は気にしなくて大丈夫です。</p><p>Lv2の威信は1つにつき60で、6つすべて上げると360です。早い段階から威信が増えていきます。</p><ul>
+<li>弁論Lv2：国衆進上で督促ができ、資源が2倍になる</li>
+<li>算術Lv2：値引き交渉ができる</li>
+</ul><p>算術をLv2にしたら、値引き交渉を限界まで進めます。気力を使わないので、デメリットはありません。</p></div><figure class="inline-image"><button aria-label="値引き交渉の画面を拡大" class="image-zoom" type="button"><img alt="値引き交渉の画面" height="371" loading="lazy" src="images/price-negotiation-screen.webp" width="1046"/></button></figure></div>
+<figure class="inline-image"><button aria-label="職人技能の画面を拡大" class="image-zoom" type="button"><img alt="職人技能の画面" height="333" loading="lazy" src="images/lord-skills-screen.webp" width="542"/></button></figure>
+</div></details>
+<details class="task" data-for="prestige" id="craft-skills"><summary class="task-line">応用：弁論だけをLv3まで一気に上げると、威信が140多くなる</summary><div class="detail-body">
+<p>慣れている人向けの上げ方です。迷ったら、上の「すべてLv2」で進めてください。</p>
 <p>ほかの技能はLv1で止め、弁論だけを先にLv3まで上げます。そのあと、幕舎を建てられるように建築をLv2にします。</p>
 <p><strong>弁論Lv3 → 建築Lv2</strong>（ほかはLv1のまま）</p>
 <ul>
@@ -567,14 +574,7 @@ summary.task-line:hover{background:#fbfbf9}
 <li>算術の値引きと、武芸による一揆の討伐ができない</li>
 <li>職人技能を使った評定も限られる（予備兵の評定は弁論で可能）</li>
 </ul>
-<p>役職昇進に届かないときは、すべてLv2にする上げ方に切り替えます。弁論 → 算術 → 武芸 → 建築 → 茶道の順に上げ、合計は360です。</p>
-</div></details>
-<details class="task" data-for="cost19" id="lv5-t4"><summary class="task-line">職人技能は、弁論 → 算術 → 武芸 → 建築 → 茶道の順にLv2へ上げる</summary><div class="detail-body">
-<div class="pair"><div class="pair-text"><p>職人技能は天守5で解放されます。鍛冶だけは天守8からなので、今は気にしなくて大丈夫です。</p><p>Lv2の威信は1つにつき60で、6つすべて上げると360です。早い段階から威信が増えていきます。</p><ul>
-<li>弁論Lv2：国衆進上で督促ができ、資源が2倍になる</li>
-<li>算術Lv2：値引き交渉ができる</li>
-</ul><p>算術をLv2にしたら、値引き交渉を限界まで進めます。気力を使わないので、デメリットはありません。</p></div><figure class="inline-image"><button aria-label="値引き交渉の画面を拡大" class="image-zoom" type="button"><img alt="値引き交渉の画面" height="371" loading="lazy" src="images/price-negotiation-screen.webp" width="1046"/></button></figure></div>
-<figure class="inline-image"><button aria-label="職人技能の画面を拡大" class="image-zoom" type="button"><img alt="職人技能の画面" height="333" loading="lazy" src="images/lord-skills-screen.webp" width="542"/></button></figure>
+<p>役職昇進に届かないときは、すべてLv2にする上げ方に切り替えます。</p>
 </div></details>
 <details class="task" id="lv5-t5"><summary class="task-line">レベル16〜18から、自爆部隊を使ってLv5土地に挑戦する</summary><div class="detail-body">
 <p>理想は、難易度の低い守備軍がいる石のLv5土地です。近くになければほかの資源のLv5土地を取り、勲功商店の土地転換令で石に変えます。変換には1時間かかります。</p>
@@ -959,6 +959,7 @@ summary.task-line:hover{background:#fbfbf9}
 <tr><td>両方できた場合</td><td>4,680</td><td>10</td><td>46</td></tr>
 </tbody></table></div>
 <p><strong>両方できれば、Lv6土地は18から10まで減らせます。</strong></p>
+<div class="pills"><a class="pill" href="#craft-skills">職人技能の応用（弁論Lv3）</a></div>
 <p>あと少し足りないときは、幕舎技も使えます。</p>
 <div class="pills"><a class="pill" href="#barracks-trick"><b>技</b>幕舎技</a></div>
 <p>Lv7土地を取れば、必要なLv6土地は減ります。</p>
