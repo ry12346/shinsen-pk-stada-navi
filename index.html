@@ -370,6 +370,18 @@ dialog.lightbox:not([open]){display:none}
 dialog.lightbox[open]{display:flex}
 dialog.lightbox::backdrop{background:rgba(0,0,0,.4)}
 html:has(dialog:modal){overflow:hidden}
+.page-links{display:flex;gap:8px;flex-shrink:0}
+.tools-link{width:auto;padding:0 12px;font-size:13px;font-weight:800;line-height:1.25;text-align:center;white-space:nowrap}
+.tools-link:hover{background:rgba(255,255,255,.2)}
+@media(max-width:900px){.current-chip{display:none}}
+@media(max-width:650px){
+ .brand{display:none}
+ .topbar-inner{gap:7px}
+ .page-links{gap:5px}
+ .tools-link{padding:0 6px;font-size:12px;white-space:normal;word-break:keep-all}
+ .tools-link:nth-child(2){width:48px}
+ .menu-btn{flex-shrink:0}
+}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .pill{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border:1px solid #d9c08d;border-radius:21px;background:#fffdf8;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--navy);text-decoration:none}
 .pill:hover{border-color:var(--gold);background:#fbf5e9}
@@ -431,8 +443,7 @@ summary.task-line:hover{background:#fbfbf9}
 <div class="brand"><div class="brand-mark">S</div><div class="brand-text"><strong>PKシーズン スタダナビ</strong><small>48時間を、迷わず進める</small></div></div>
 <label class="route-switch"><span>ルート</span><select aria-label="ルートを変える" id="routeSwitch"><option value="prestige">威信・資源量</option><option value="cost19">コスト19</option><option value="cost20">コスト20</option><option value="siege">兵器・攻城</option></select></label>
 <div class="current-chip" id="currentChip">STEP 1 / 10　前シーズンの準備</div>
-<a aria-label="時短スタダを開く" class="tools-link" href="jitan-stada.html">⏱</a>
-<a aria-label="ツール集を開く" class="tools-link" href="tools.html">🛠</a>
+<nav aria-label="ほかのページ" class="page-links"><a class="tools-link" href="qa.html">Q&amp;A</a><a class="tools-link" href="jitan-stada.html">時短<wbr/>スタダ</a><a class="tools-link" href="tools.html">ツール集</a></nav>
 <button aria-label="進行ナビを開く" class="menu-btn" id="openMenu">☰</button>
 </div>
 <div class="progress"><i id="progressBar"></i></div>
