@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#1f3443" name="theme-color"/>
+<title>スタダQ&amp;A</title>
+<meta content="PKシーズンのスタダの準備、戦法、土地と資源、困ったときの対処をQ&amp;Aでまとめています。" name="description"/>
+<style>
+:root{--paper:#f6f3ed;--ink:#202a30;--navy:#1f3443;--navy2:#29495d;--gold:#b38a45;--line:#dde2df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--navy2);overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(31,52,67,.97);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 2px 14px rgba(0,0,0,.15)}
+.topbar-inner{max-width:1080px;margin:auto;height:60px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.back-link{color:#fff;text-decoration:none;font-size:14px;white-space:nowrap;padding:10px 0}
+.topbar-title{font-weight:900;font-size:15px}
+.layout{max-width:1080px;margin:auto;padding:22px 14px 80px}
+h1{font-size:clamp(25px,5vw,34px);line-height:1.3;margin:4px 0 14px;color:var(--navy)}
+.page-toc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.page-toc div,.content-card{background:#fff;border:1px solid var(--line);border-radius:18px}
+.page-toc div{padding:14px 18px}
+.page-toc a{display:block;padding:5px 0;font-size:14px;text-decoration:none}
+.page-toc a:hover{text-decoration:underline}
+.page-toc a:first-child{font-weight:900;font-size:16px}
+.content-card{padding:22px 26px;margin-bottom:16px;container-type:inline-size}
+h2{font-size:24px;line-height:1.35;margin:0 0 12px;color:var(--navy)}
+h3{font-size:18px;line-height:1.45;margin:34px 0 10px;padding-left:10px;border-left:3px solid var(--gold)}
+h4{font-size:15.5px;margin:22px 0 8px}
+p,li{font-size:15px}
+p,ul,ol{max-width:48em}
+ul,ol{padding-left:22px}
+.inline-image{margin:12px 0}
+.image-zoom{display:inline-block;max-width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.image-zoom img{border:1px solid var(--line);border-radius:14px}
+.table-scroll{overflow-x:auto;margin:12px 0 26px}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{border:1px solid #dfe4e1;padding:8px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+th{background:#eef1ef;text-align:center;white-space:nowrap}
+.page-nav{text-align:center;margin-top:20px}
+.page-nav a{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 18px;font-weight:800;font-size:14px;text-decoration:none}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:92vh;object-fit:contain}
+.lightbox-close{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:22px;cursor:pointer}
+@container (min-width:760px){
+ .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:0 30px;align-items:start;grid-auto-flow:row dense;margin:16px 0}
+ .pair>.pair-text{grid-column:1}
+ .pair>.pair-text>:first-child{margin-top:0}
+ .pair>figure.inline-image{grid-column:2;grid-row:1 / span 2;margin:5px 0 0}
+}
+@media(max-width:650px){
+ .page-toc{grid-template-columns:1fr;gap:9px}
+ .content-card{padding:17px 15px}
+}
+.fit{min-width:0}
+.fit th{white-space:normal}
+.qa-group{margin-bottom:26px}
+.qa-group h2{font-size:20px;margin:0 0 10px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:9px}
+.qa>summary{position:relative;cursor:pointer;list-style:none;padding:15px 48px 15px 46px;font-size:15.5px;line-height:1.6;font-weight:800;border-radius:16px}
+.qa>summary::-webkit-details-marker{display:none}
+.qa>summary:before{content:"Q";position:absolute;left:18px;font-weight:900;color:var(--gold)}
+.qa>summary:after{content:"＋";position:absolute;right:17px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--gold)}
+.qa>summary:hover{background:#fbfbf9}
+.qa[open]>summary:after{content:"−"}
+.qa-body{padding:2px 18px 18px;border-top:1px solid var(--line);container-type:inline-size}
+@media(min-width:1001px){.qa-body{padding:6px 46px 24px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="back-link" href="index.html">&larr; ガイドへ</a><div class="topbar-title">スタダQ&amp;A</div></div></header>
+<main class="layout">
+<h1>スタダQ&amp;A</h1>
+<section class="qa-group"><h2>準備</h2>
+<details class="qa" id="kokoroe"><summary>心得はどうためる？</summary><div class="qa-body">
+<p>銀銭でガチャを回し、星4武将の心得をできるだけためます。スタダが始まったら、20個ほど残してすべて戦法経験値に変えます。</p>
+</div></details>
+<details class="qa" id="merit-points"><summary>勲功ポイントはどう稼ぐ？</summary><div class="qa-body">
+<div class="pair"><div class="pair-text"><p>勲功ポイントは、中間評定と最終評定で決まります。</p></div><figure class="inline-image"><button aria-label="シーズン中間評定報酬を拡大" class="image-zoom" type="button"><img alt="シーズン中間評定報酬" height="541" loading="lazy" src="images/season-mid-evaluation-reward.webp" width="1071"/></button></figure></div>
+<p>中間評定では、貢献ポイントに応じて決まります。最終評定では、次の5項目の合計で決まります。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>守備軍撃破数</td><td>攻城で駐城部隊を撃破した数</td></tr>
+<tr><td>耐久度削減量</td><td>敵建物の耐久度を減らした量</td></tr>
+<tr><td>戦場撃破数</td><td>戦功</td></tr>
+<tr><td>土地占領数</td><td>占領した敵プレイヤーの土地数</td></tr>
+<tr><td>シーズン実績</td><td>シーズン実績ポイント</td></tr>
+</tbody></table></div>
+<div class="pair"><div class="pair-text"><p>シーズン実績には、1日では終わらないものがあります。「海商取引を累計20回実行」「武芸技を30個習得」「対戦を通して銅銭を累計15000獲得」など、銅銭や気力を使うものは早めに少しずつ進めてください。</p></div><figure class="inline-image"><button aria-label="シーズン実績一覧を拡大" class="image-zoom" type="button"><img alt="シーズン実績一覧" height="646" loading="lazy" src="images/season-achievements-list.webp" width="1053"/></button></figure></div>
+</div></details>
+<details class="qa" id="main-squad"><summary>スタダ部隊はどう組む？</summary><div class="qa-body">
+<p>PKシーズンのスタダは兵損が大きくなりがちです。次の3点を重視して組みます。</p>
+<ul>
+<li>兵損を減らせる</li>
+<li>安定してダメージを出せる</li>
+<li>早く決着をつけられる</li>
+</ul>
+<p>そのため、発動率の高い戦法や通常攻撃が主体の編成が向いています。本願寺顕如や松永久秀のような尻上がり型は、あまり使われません。</p>
+<p>基本は、メインアタッカー、サブアタッカー、支援役（タンク・制御・回復）の3人です。サブアタッカーは支援役も兼ねます。</p>
+<p>コスト3では、お市と加藤嘉明が定番です。お市は回復と制御、加藤嘉明はサブアタッカーを担います。</p>
+<ul>
+<li>メインアタッカー＋加藤嘉明＋支援役</li>
+<li>メインアタッカー＋サブアタッカー＋お市</li>
+</ul>
+<p>具体的な編成は<a href="formations.html">スタダ編成例</a>を参照してください。</p>
+</div></details>
+<details class="qa" id="basics"><summary>スタダ中に意識することは？</summary><div class="qa-body">
+<p><strong>資源をあふれさせない</strong><br/>すべての資源を使い切りながら回すのが理想です。蔵の上限に触れるのは、天守を上げるために上限を超える数秒だけにします。</p>
+<p><strong>体力をあふれさせない</strong><br/>体力100のまま放置すると、その分の経験値を捨てることになります。あふれそうなら、余裕のある土地を掃討するか、次に取る土地の近くへ行軍して士気を回復させます。</p>
+<p><strong>無理をしない</strong><br/>PKシーズンの守備軍は強力です。「厳しいかな」と感じたら立ち止まりましょう。兵損が増えると資源も徴兵時間も足りなくなり、掃討も行軍もできなくなります。</p>
+</div></details>
+</section>
+<section class="qa-group"><h2>戦法</h2>
+<details class="qa" id="tactic-exp"><summary>戦法経験値はどう集める？</summary><div class="qa-body">
+<div class="pair"><div class="pair-text"><p>戦法レベルは、ダメージ・発動率・回復量に直結します。低いままだと兵損が増え、負けやすくなります。集める方法は4つです。</p><p><strong>1. 勲功商店（必須）</strong></p></div><figure class="inline-image"><button aria-label="勲功商店の戦法経験値を拡大" class="image-zoom" type="button"><img alt="勲功商店の戦法経験値" height="311" loading="lazy" src="images/merit-shop-tactic-exp.webp" width="447"/></button></figure></div>
+<ul>
+<li>勲功ポイント150 → 戦法経験値7,500</li>
+<li>小判500 → 戦法経験値10,000</li>
+</ul>
+<p>合計17,500を、無課金でも必ず交換してください。これがないと、スタダはかなり厳しくなります。</p>
+<p><strong>2. 心得変換</strong><br/>前シーズンにためた心得を変換します。小判を使うと、獲得量が2倍になります。</p>
+<p><strong>3. ガチャ</strong><br/>心得変換でも足りなければ、ガチャで補います。銀銭のガチャでもたまります。</p>
+<p><strong>4. 市場</strong><br/>市場が解放されると、小判で買えます。割引のときは忘れずに買いましょう。</p>
+</div></details>
+<details class="qa" id="tactic-order"><summary>戦法はどの順番で上げる？</summary><div class="qa-body">
+<p>すべての戦法をLv5まで上げてから、主力のダメージ戦法を優先します。決まった正解はないので、次の例を参考にしてください。</p>
+<p><strong>例：柿崎景家</strong></p>
+<p>優先順位は「固有戦法 ＞ 乗勝追撃 ＝ 前後挟撃」です。</p>
+<ul>
+<li>固有戦法（越後二天）：発動率が高く、最もダメージを期待できる</li>
+<li>乗勝追撃：発動率は低いが、ダメージが高い</li>
+<li>前後挟撃：発動すると、通常攻撃と突撃戦法の機会が増える</li>
+</ul>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>武将レベル</th><th>固有戦法</th><th>第二戦法</th><th>第三戦法</th></tr></thead>
+<tbody>
+<tr><td>5（開始時）</td><td>越後二天 Lv8</td><td>前後挟撃 Lv8</td><td>－</td></tr>
+<tr><td>20以降</td><td>越後二天 Lv8</td><td>乗勝追撃 Lv6</td><td>前後挟撃 Lv6</td></tr>
+</tbody></table></div>
+</div></details>
+</section>
+<section class="qa-group"><h2>土地と資源</h2>
+<details class="qa" id="scouting"><summary>土地はどう偵察する？</summary><div class="qa-body">
+<ol>
+<li>主城に近い順に、Lv3土地を偵察する</li>
+<li>人足で足場を取り、Lv3土地へ進めるようにする</li>
+<li>Lv3土地が終わったらLv4土地を偵察し、狙い目の守備軍に標記を付ける</li>
+</ol>
+</div></details>
+<details class="qa" id="land-resource-ratio"><summary>石はどれくらい集める？</summary><div class="qa-body">
+<div class="pair"><div class="pair-text"><p>土地は、次の比率を目安に集めます。厳密に守る必要はありません。</p><p><strong>木：鉄：石：米 ＝ 1：1：2：0.5</strong></p></div><figure class="inline-image"><button aria-label="土地ごとの資源産出量の例を拡大" class="image-zoom" type="button"><img alt="土地ごとの資源産出量の例" height="25" loading="lazy" src="images/land-resource-yield-example.webp" width="519"/></button></figure></div>
+<div class="pair"><div class="pair-text"><p>石の土地が少ない場合は、<strong>1：1：1.5：0.5</strong>ほどになります。</p><p>米の土地は、6章任務（基本資源量2500超え）などの達成に必要な分だけにします。</p></div><figure class="inline-image"><button aria-label="基本資源産出量2500の任務を拡大" class="image-zoom" type="button"><img alt="基本資源産出量2500の任務" height="124" loading="lazy" src="images/mission-base-resource-2500.webp" width="557"/></button></figure></div>
+<div class="pair"><div class="pair-text"><p>足りない米は、勲功商店で補います。勲功ポイント140で17.5万と割安です。一気に買わず、安いものから必要な分だけ買ってください。</p></div><figure class="inline-image"><button aria-label="勲功商店の兵糧を拡大" class="image-zoom" type="button"><img alt="勲功商店の兵糧" height="366" loading="lazy" src="images/merit-shop-provisions.webp" width="676"/></button></figure></div>
+</div></details>
+<details class="qa" id="council"><summary>評定では何を選ぶ？</summary><div class="qa-body">
+<div class="pair"><div class="pair-text"><p>評定では、石を必ず選びます。石が2つあれば2つとも選び、残りも木や鉄などの資源にします。鍛造素材や普請書は、等級が高くても選びません。</p><p><strong>評定の例1</strong><br/>「城下の整備」は、報酬が普請書なので選びません。追加報酬の小判がもらえ、建築の技能も上がりますが、ここでは資源を優先します。鉄・木・米・石の4つで執行します。</p></div><figure class="inline-image"><button aria-label="評定の例1を拡大" class="image-zoom" type="button"><img alt="評定の例1" height="627" loading="lazy" src="images/council-example-1.webp" width="1171"/></button></figure></div>
+<div class="pair"><div class="pair-text"><p><strong>評定の例2</strong><br/>「鉄塊の鍛造」が2つありますが、報酬は片方が鉄、もう片方が鍛造素材です。石・鉄・米・木の4つを選びます。</p></div><figure class="inline-image"><button aria-label="評定の例2を拡大" class="image-zoom" type="button"><img alt="評定の例2" height="626" loading="lazy" src="images/council-example-2.webp" width="1193"/></button></figure></div>
+</div></details>
+<details class="qa" id="why-castle6"><summary>天守6を急ぐのはなぜ？</summary><div class="qa-body">
+<p>天守6で役職が上がると、次の恩恵があります。</p>
+<ul>
+<li>勢力親交が解放され、「物資調達の証」や「徴発促進策」を取れる</li>
+<li>基本資源産出量が増える</li>
+<li>国衆進上の2枠目が使える</li>
+</ul>
+</div></details>
+<details class="qa" id="silver-training"><summary>演武場と戦闘、どちらで育てるのが得？</summary><div class="qa-body">
+<p>商店で銀銭7,500を資源2.5万で買えるとき、演武場で育てるか、その資源で徴兵して戦うかの比較です。</p>
+<ul>
+<li>資源10万 → 銀銭3万 → 演武場で経験値8万</li>
+<li>資源10万 → 徴兵で約2,500人</li>
+</ul>
+<p>つまり、<strong>経験値8万を得るまでの兵損（死）が2,500以下なら戦闘、超えるなら演武場</strong>が得です。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>土地</th><th>1戦の経験値</th><th>経験値8万に必要な戦闘</th><th>おすすめ</th></tr></thead>
+<tbody>
+<tr><td>Lv4</td><td>1.5万</td><td>約6回</td><td>演武場。戦法が1つしかない状態では事故が起きやすい</td></tr>
+<tr><td>Lv5</td><td>4.5万〜6万</td><td>約1.5〜2回</td><td>レベル20以上なら掃討</td></tr>
+</tbody></table></div>
+<p><strong>レベル20までは演武場、その後はLv5土地</strong>で育てるのがおすすめです。</p>
+</div></details>
+</section>
+<section class="qa-group"><h2>困ったとき</h2>
+<details class="qa" id="levy-shortage"><summary>徴兵が間に合わないときは？</summary><div class="qa-body">
+<ul>
+<li>章任務で求められる施設だけを上げる</li>
+<li>米が足りなければ、勲功商店で買う</li>
+<li>木や鉄が足りなくても、まだ徴発しない</li>
+<li>自爆部隊で兵損を減らす（Lv6土地は守備軍が速くて強いため、使うのは主にLv4・Lv5土地）</li>
+<li>章任務の報酬で、予備兵を少し補充する</li>
+</ul>
+<p>それでも厳しければ、行軍して士気を回復させてから占領します。体力は使いますが、徴兵が間に合わなければ、体力だけ余っていても意味がありません。</p>
+</div></details>
+<details class="qa" id="lv5-failure"><summary>Lv5土地で負けたときは？</summary><div class="qa-body">
+<div class="pair"><div class="pair-text"><p>次は、失敗から立て直した例です。</p><p>竜騎兵を使うため兵種が鉄砲に固定され、不利兵種で挑戦。完凸だったのでレベル15で急いだものの、敗北しました。</p></div><figure class="inline-image"><button aria-label="不利兵種でレベル15で挑戦し敗北した例を拡大" class="image-zoom" type="button"><img alt="不利兵種でレベル15で挑戦し敗北した例" height="737" loading="lazy" src="images/lv5-challenge-fail-example.webp" width="1318"/></button></figure></div>
+<div class="pair"><div class="pair-text"><p>その後レベル18まで育て、自爆部隊で削ってから有利兵種の相手に挑戦。千軍辟易の上振れもあり、兵損（死）349で取得できました。</p></div><figure class="inline-image"><button aria-label="レベル18・自爆部隊活用で兵損死349で取得した例を拡大" class="image-zoom" type="button"><img alt="レベル18・自爆部隊活用で兵損死349で取得した例" height="666" loading="lazy" src="images/lv5-challenge-success-example.webp" width="1036"/></button></figure></div>
+</div></details>
+<details class="qa" id="falling-behind"><summary>進みが遅れたときは？</summary><div class="qa-body">
+<p><strong>遅れはシーズン中に取り戻せます。</strong><br/>2日間のスタダで遅れを取り戻すのは難しくても、シーズンは約60日あり、まだ1日しかたっていません。50m走でいえば、相手が2m、自分が1mの地点にいるようなものです。</p>
+<p>うまくいかなかった点は、2か月後のスタダに向けてメモしておきましょう。</p>
+</div></details>
+</section>
+<div class="page-nav"><a href="index.html">&larr; スタダナビゲーションへ戻る</a></div>
+</main>
+<div class="lightbox" id="lightbox"><button aria-label="画像を閉じる" class="lightbox-close" type="button">×</button><img alt="拡大画像"/></div>
+<script>
+const lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');
+document.querySelectorAll('.image-zoom').forEach(b=>b.addEventListener('click',()=>{lbImg.src=b.querySelector('img').src;lb.classList.add('open')}));
+lb.addEventListener('click',e=>{if(e.target!==lbImg)lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+// open the question the link points to
+function openHash(){const d=document.getElementById(location.hash.slice(1));if(d&&d.classList.contains('qa')){d.open=true;d.scrollIntoView({block:'start'})}}
+window.addEventListener('hashchange',openHash); openHash();
+// opened from the guide: go back to the place that was being read
+if(document.referrer.startsWith(location.origin)&&/\/(index\.html)?([?#].*)?$/.test(document.referrer)&&history.length>1)
+ document.querySelectorAll('a[href="index.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.back()}));
+</script>
+</body>
+</html>
