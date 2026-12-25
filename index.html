@@ -416,11 +416,12 @@ summary.task-line:hover{background:#fbfbf9}
  .trick-head{padding:18px 24px 8px}
  .trick-tabs{padding:2px 24px 12px}
  .trick-body{padding:20px 24px 40px}
- html.trick-open .layout{margin-right:540px;max-width:1140px}
+ /* same left edge as when closed, and no wider than the text was */
+ html.trick-open .layout{margin-left:max(0px,calc((100% - 1680px)/2));margin-right:540px;max-width:1398px}
  html.trick-open .toc-rail{display:none}
 }
 @media(min-width:1001px) and (max-width:1439px){html.trick-open .layout{grid-template-columns:minmax(0,1fr)}html.trick-open .sidebar{display:none}}
-@media(min-width:1440px){html.trick-open .layout{grid-template-columns:230px minmax(0,1fr)}}
+@media(min-width:1440px){html.trick-open .layout{grid-template-columns:250px minmax(0,1fr)}}
 </style>
 </head>
 <body id="top">
