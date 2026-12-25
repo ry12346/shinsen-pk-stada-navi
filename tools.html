@@ -379,7 +379,9 @@ document.querySelectorAll('.tool-tab').forEach(btn=>btn.addEventListener('click'
 }));
 (function(){
  try{
-  const last = localStorage.getItem('stada-tools-lasttab');
+  // tools.html#panel-enbujo のように、開くツールを指定できる
+  const m = location.hash.match(/^#panel-([a-z]+)$/);
+  const last = m ? m[1] : localStorage.getItem('stada-tools-lasttab');
   if(last){ const b = document.querySelector('.tool-tab[data-tool="'+last+'"]'); if(b) b.click(); }
  }catch(e){}
 })();
