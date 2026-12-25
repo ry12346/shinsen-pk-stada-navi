@@ -390,6 +390,9 @@ dialog.lightbox[open]{align-items:flex-start}
  .tools-link:nth-child(2){width:48px}
  .menu-btn{flex-shrink:0}
 }
+.tech-box{margin:18px 0;padding:16px;border:1px solid #d9c08d;border-radius:18px;background:#fbf5e9}
+.tech-box h2{font-size:18px;line-height:1.4;margin:0 0 12px;color:var(--navy)}
+.tech-box .ref-links{margin:0}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .pill{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border:1px solid #d9c08d;border-radius:21px;background:#fffdf8;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--navy);text-decoration:none}
 .pill:hover{border-color:var(--gold);background:#fbf5e9}
@@ -459,12 +462,12 @@ summary.task-line:hover{background:#fbfbf9}
 <div class="layout">
 <aside class="sidebar">
 <h2>現在地 / 進行ナビ</h2>
-<nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズンの準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地に挑戦</strong><small>目安のレベルと守備軍を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>天守5・Lv5土地に挑戦</strong><small>石をためながら、Lv5土地へ進む</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>徴発のあと、報酬で上限を超える</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">6</span><span><strong>天守7</strong><small>進み具合に合わせて3パターンから選ぶ</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">7</span><span><strong>1軍武将へ入れ替える</strong><small>育てた武将とスタダ武将を混ぜる</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地に挑戦</strong><small>まず石のLv6土地を1か所だけ取る</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て、兵舎との順番を決める</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前の確認</strong><small>戦法と兵の外し忘れを確認</small></span></a></nav>
-<div class="sidebar-help"><h2>技・早見表</h2><a class="quick-link" href="#ref-table">早見表<span>→</span></a><a class="quick-link" href="#stamina-saving-tip">体力節約術<span>→</span></a><a class="quick-link" href="#self-destruct">自爆部隊<span>→</span></a><a class="quick-link" href="#barracks-trick">幕舎技<span>→</span></a><a class="quick-link" href="formations.html">スタダ編成例<span>→</span></a><a class="quick-link" href="qa.html">スタダQ&amp;A<span>→</span></a></div><div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="qa.html#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#multi-squads">複数部隊で資源が切れそう<span>→</span></a><a class="quick-link" href="#route-late">天守7が遅れた<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div>
+<nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズンの準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地に挑戦</strong><small>目安のレベルと守備軍を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>天守5・Lv5土地に挑戦</strong><small>石をためながら、Lv5土地へ進む</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>徴発のあと、報酬で上限を超える</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">6</span><span><strong>1軍武将へ入れ替える</strong><small>育てた武将とスタダ武将を混ぜる</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">7</span><span><strong>天守7</strong><small>進み具合に合わせて3パターンから選ぶ</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地に挑戦</strong><small>まず石のLv6土地を1か所だけ取る</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て、兵舎との順番を決める</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前の確認</strong><small>戦法と兵の外し忘れを確認</small></span></a></nav>
+<div class="sidebar-help"><h2>技・早見表</h2><a class="quick-link" href="#ref-table">早見表<span>→</span></a><a class="quick-link" href="#stamina-saving-tip">体力節約術<span>→</span></a><a class="quick-link" href="#resource-ratio">資源配分<span>→</span></a><a class="quick-link" href="#storage-overflow">蔵の上限突破<span>→</span></a><a class="quick-link" href="#tribute-saving">国衆進上の残し方<span>→</span></a><a class="quick-link" href="#council-saving">評定報酬の残し方<span>→</span></a><a class="quick-link" href="#self-destruct">自爆部隊<span>→</span></a><a class="quick-link" href="#barracks-trick">幕舎技<span>→</span></a><a class="quick-link" href="formations.html">スタダ編成例<span>→</span></a><a class="quick-link" href="qa.html">スタダQ&amp;A<span>→</span></a></div><div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="qa.html#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#multi-squads">複数部隊で資源が切れそう<span>→</span></a><a class="quick-link" href="#route-late">天守7が遅れた<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div>
 </aside>
 <main class="main">
 <section class="hero">
-<div class="hero-content"><div class="eyebrow">PK SEASON START DASH GUIDE</div><h1>スタダナビゲーション</h1><p class="last-updated">最終更新: 2026-12-24</p><a class="resume" hidden="" href="#prep" id="resume"></a><details class="hero-objective"><summary>スタダ（スタートダッシュ）の目標</summary><div class="hero-objective-body"><p>スタダ（スタートダッシュ）では、48時間限定の恩恵を使って、土地・内政・武将育成を効率よく進めます。大きな目標は、48時間以内の天守8到達です。</p>
+<div class="hero-content"><div class="eyebrow">PK SEASON START DASH GUIDE</div><h1>スタダナビゲーション</h1><p class="last-updated">最終更新: 2026-12-25</p><a class="resume" hidden="" href="#prep" id="resume"></a><details class="hero-objective"><summary>スタダ（スタートダッシュ）の目標</summary><div class="hero-objective-body"><p>スタダ（スタートダッシュ）では、48時間限定の恩恵を使って、土地・内政・武将育成を効率よく進めます。大きな目標は、48時間以内の天守8到達です。</p>
 <p>ただし、進み具合は手持ちの武将や戦法、兵損、使える時間で大きく変わります。天守8に届かなくても失敗ではありません。大切なのは、無理な土地攻略で資源を失わず、本命の1軍へスムーズにつなげることです。</p>
 <p>余裕があれば、次の目標も狙います。</p>
 <ul>
@@ -478,11 +481,12 @@ summary.task-line:hover{background:#fbfbf9}
 <label class="route-card"><input name="route" type="radio" value="cost19"/><span class="route-card-name">1軍（コスト19）に絞って育てる</span><span class="route-card-goal">天守8のあと軍策所をLv2に上げ、スタダ中に1軍をコスト19で完成させる。</span><span class="route-card-who"><b>こんな人に</b>コスト19で組みたい編成が決まっている（例：武田信玄・馬場信春・山本勘助）</span></label>
 </div>
 </section>
-<div class="ref-links"><a class="ref-link trick-link" href="#stamina-saving-tip"><strong>体力節約術</strong><span>序盤のLv3土地を初動軍に任せ、スタダ部隊の体力を残す</span></a><a class="ref-link trick-link" href="#barracks-trick"><strong>幕舎技</strong><span>幕舎を建てて土地枠を1つ空け、威信をあと100上積みする</span></a><a class="ref-link" href="qa.html"><strong>スタダQ&amp;A</strong><span>準備、戦法、土地と資源、困ったとき</span></a><a class="ref-link" href="formations.html"><strong>スタダ編成例</strong><span>人気の編成、運営推奨の編成、スタダに向いた武将</span></a></div>
+<section class="tech-box"><h2>駆使するテクニック</h2><div class="ref-links"><a class="ref-link trick-link" href="#stamina-saving-tip"><strong>体力節約術</strong><span>序盤のLv3土地を初動軍に任せ、スタダ部隊の体力を残す</span></a><a class="ref-link trick-link" href="#resource-ratio"><strong>資源配分</strong><span>木：鉄：石：米＝1：1：2：0.5を目安に集める</span></a><a class="ref-link trick-link" href="#storage-overflow"><strong>蔵の上限突破</strong><span>先に徴発し、あとから報酬を受け取って天守を上げる</span></a><a class="ref-link trick-link" href="#tribute-saving"><strong>国衆進上の残し方</strong><span>20時の国衆進上の石を、天守7まで残す</span></a><a class="ref-link trick-link" href="#council-saving"><strong>評定報酬の残し方</strong><span>受け取らなければ、翌日0時にメールで届く</span></a></div></section>
+<div class="ref-links"><a class="ref-link" href="qa.html"><strong>スタダQ&amp;A</strong><span>準備、戦法、土地と資源、困ったとき</span></a><a class="ref-link" href="formations.html"><strong>スタダ編成例</strong><span>人気の編成、運営推奨の編成、スタダに向いた武将</span></a></div>
 <section class="stage" data-stage="1" id="prep">
 <div class="stage-kicker">STEP 1 / 10</div>
 <div class="stage-title-row"><span class="stage-badge">1</span><div><h2>前シーズンの準備</h2><p>心得・勲功・編成・小判を準備</p></div></div>
-<section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3><button class="open-all" type="button">すべて開く</button></div>
+<section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route common">両ルート共通</span></h3><button class="open-all" type="button">すべて開く</button></div>
 <div class="task" id="prep-t1"><p class="task-line">心得と勲功ポイントをためる</p><div class="pills"><a class="pill" href="qa.html#kokoroe"><b>Q&amp;A</b>心得はどうためる？</a><a class="pill" href="qa.html#merit-points"><b>Q&amp;A</b>勲功ポイントはどう稼ぐ？</a></div></div>
 <details class="task" id="prep-t2"><summary class="task-line">最終編成・スタダ部隊・初動軍・自爆部隊を決める</summary><div class="detail-body">
 <div class="table-scroll"><table class="fit">
@@ -493,27 +497,20 @@ summary.task-line:hover{background:#fbfbf9}
 <tr><td>初動軍</td><td>序盤のLv3土地だけを取る部隊</td></tr>
 <tr><td>自爆部隊</td><td>兵力1で先に攻撃し、守備軍を削る部隊</td></tr>
 </tbody></table></div>
-<p>初動軍は、コスト15で組みます。</p>
+<p>先に最終編成を決め、そこへつながるスタダ部隊を選びます。コスト19やコスト20で組みたい編成があるときも同じです。初動軍は、コスト15で組みます。</p>
 <div class="pills"><a class="pill" href="qa.html#main-squad"><b>Q&amp;A</b>スタダ部隊はどう組む？</a><a class="pill" href="formations.html">スタダ編成例</a><a class="pill" href="#stamina-saving-tip"><b>技</b>体力節約術</a><a class="pill" href="#self-destruct"><b>技</b>自爆部隊</a></div>
 </div></details>
-<div class="task" data-for="cost19" id="prep-t3"><p class="task-line">コスト19の最終編成を先に決め、そこへつながるスタダ部隊を選ぶ</p></div>
-<div class="task" data-for="prestige" id="prep-t4"><p class="task-line">コスト20で組むなら、そこへつながるスタダ部隊を選ぶ</p></div>
-<div class="task" data-for="prestige" id="prep-t5"><p class="task-line">兵器部隊を作るなら、3軍で使う星4武将も決めておく</p></div>
-<details class="task" id="koban"><summary class="task-line">小判を1,600ほど用意する</summary><div class="detail-body">
+<details class="task" id="koban"><summary class="task-line">小判を3,000ほど用意する</summary><div class="detail-body">
 <div class="table-scroll"><table class="fit">
 <thead><tr><th>優先順位</th><th>使い道</th><th>目安</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>勲功商店の戦法経験値</td><td>500</td></tr>
 <tr><td>2</td><td>蔵Lv3〜12、天守4〜8、兵舎10回分の即時完了（20×25回）</td><td>約500</td></tr>
 <tr><td>3</td><td>労力の購入（200×3日分）</td><td>600</td></tr>
-<tr><td></td><td><strong>合計</strong></td><td><strong>約1,600</strong></td></tr>
+<tr><td>4</td><td>心得変換（戦法経験値が2倍になる）</td><td>残り（約1,400）</td></tr>
+<tr><td></td><td><strong>合計</strong></td><td><strong>約3,000</strong></td></tr>
 </tbody></table></div>
-<p>次の2つは、必要に応じて使います。</p>
-<ul>
-<li>資源・建設系施設の即時完了：その施設のせいで先に進めないとき</li>
-<li>心得変換の倍化：戦法経験値に余裕を持たせたいとき</li>
-</ul>
-<p>完成まで30分以上かかる施設は、小判での即時完了を検討してください。</p>
+<p>資源・建設系施設の即時完了は、その施設のせいで先に進めないときに使います。完成まで30分以上かかる施設は、小判での即時完了を検討してください。</p>
 </div></details>
 </section>
 </section><section class="stage" data-stage="2" id="start">
@@ -521,11 +518,9 @@ summary.task-line:hover{background:#fbfbf9}
 <div class="stage-title-row"><span class="stage-badge">2</span><div><h2>開始直後</h2><p>戦法経験値を確保し、体力を温存</p></div></div>
 <section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route common">両ルート共通</span></h3></div>
 <div class="task" id="start-t1"><p class="task-line">勲功商店の戦法経験値17,500を、すべて交換する（勲功ポイント150と小判500）</p><div class="pills"><a class="pill" href="qa.html#tactic-exp"><b>Q&amp;A</b>戦法経験値はどう集める？</a></div></div>
-<div class="task" id="start-t2"><p class="task-line">戦法をすべてLv5まで上げ、その後は主力のダメージ戦法を優先する</p><div class="pills"><a class="pill" href="qa.html#tactic-order"><b>Q&amp;A</b>戦法はどの順番で上げる？</a></div></div>
-<div class="task" id="start-t3"><p class="task-line">主城に近い順にLv3土地を偵察し、人足で足場を取る</p><div class="pills"><a class="pill" href="qa.html#scouting"><b>Q&amp;A</b>土地はどう偵察する？</a></div></div>
-<div class="task" id="start-t4"><p class="task-line">最初のLv3土地1つだけをスタダ部隊で取り、残りは初動軍に任せる</p><div class="pills"><a class="pill" href="#stamina-saving-tip"><b>技</b>体力節約術</a></div></div>
-<div class="task" id="start-t5"><p class="task-line">石を多めに集める（木：鉄：石：米＝1：1：2：0.5）</p><div class="pills"><a class="pill" href="qa.html#land-resource-ratio"><b>Q&amp;A</b>石はどれくらい集める？</a></div></div>
-<div class="task" id="start-t6"><p class="task-line">採石場だけは、最速でLv5まで上げてよい</p></div>
+<div class="task" id="start-t2"><p class="task-line">主城に近い順にLv3土地を偵察し、人足で足場を取る</p><div class="pills"><a class="pill" href="qa.html#scouting"><b>Q&amp;A</b>土地はどう偵察する？</a></div></div>
+<div class="task" id="start-t3"><p class="task-line">最初のLv3土地1つだけをスタダ部隊で取り、残りは初動軍に任せる</p><div class="pills"><a class="pill" href="#stamina-saving-tip"><b>技</b>体力節約術</a></div></div>
+<div class="task" id="start-t4"><p class="task-line">採石場だけは、最速でLv5まで上げてよい</p></div>
 </section>
 </section><section class="stage" data-stage="3" id="lv4">
 <div class="stage-kicker">STEP 3 / 10</div>
@@ -582,7 +577,15 @@ summary.task-line:hover{background:#fbfbf9}
 <p><strong>戦法レベルが低い、または部隊が弱い場合</strong><br/>レベル20で覚醒するまでは、Lv4土地を取り続けます。3つ目の戦法と装備を整えてから挑戦します。レベル20でも、初めて戦う守備軍には自爆部隊を使いましょう。</p>
 <div class="pills"><a class="pill" href="#land-difficulty">土地難易度一覧</a><a class="pill" href="#self-destruct"><b>技</b>自爆部隊</a><a class="pill" href="qa.html#lv5-failure"><b>Q&amp;A</b>Lv5土地で負けたときは？</a></div>
 </div></details>
-<div class="task" id="lv5-t6"><p class="task-line">徴兵が間に合わないときは、自爆部隊で兵損を減らし、木や鉄はまだ徴発しない</p><div class="pills"><a class="pill" href="qa.html#levy-shortage"><b>Q&amp;A</b>徴兵が間に合わないときは？</a></div></div>
+<details class="task" id="lv5-t6"><summary class="task-line">兵損の具合を見て、徴兵が間に合わなくなる前に調整する</summary><div class="detail-body">
+<p>間に合わなくなってからでは遅いので、兵損が増えてきた時点で手を打ちます。</p>
+<ul>
+<li>自爆部隊を使い、難易度の低い守備軍を選ぶ</li>
+<li>それでも兵損が多ければ、いったんLv4土地に戻る</li>
+<li>木や鉄は、まだ徴発しない</li>
+</ul>
+<div class="pills"><a class="pill" href="#self-destruct"><b>技</b>自爆部隊</a><a class="pill" href="qa.html#levy-shortage"><b>Q&amp;A</b>徴兵が間に合わないときは？</a></div>
+</div></details>
 </section>
 </section><section class="stage" data-stage="5" id="castle6">
 <div class="stage-kicker">STEP 5 / 10</div>
@@ -598,7 +601,7 @@ summary.task-line:hover{background:#fbfbf9}
 </tbody></table></div>
 <div class="note-callout attention-note"><p><strong>注意：先に徴発し、あとから報酬を受け取る</strong><br/>報酬は蔵の上限を超えて受け取れますが、徴発は上限で止まります。</p></div>
 <p>先に報酬を受け取ってしまったら、蔵を上げてから徴発し、14時の国衆進上も使って天守6に上げます。</p>
-<p>評定の報酬で石が余ったら、受け取らずに残しておきます。日付をまたぐとメールで届き、必要なときに取り出せます。これはスタダ中ずっと使える方法です。</p>
+<div class="pills"><a class="pill" href="#storage-overflow"><b>技</b>蔵の上限突破</a><a class="pill" href="#council-saving"><b>技</b>評定報酬の残し方</a></div>
 <h4>徴発する土地</h4>
 <p><strong>Lv5土地を取れる場合</strong><br/>1回の徴発で石2.4万が手に入ります。蔵はLv6のままで大丈夫です。</p>
 <p><strong>石のLv5土地が遠い、または守備軍が強い場合</strong><br/>難易度の低い別のLv5土地を取り、土地転換令で石に変えてから徴発します。</p>
@@ -614,76 +617,16 @@ summary.task-line:hover{background:#fbfbf9}
 </ol>
 <p>好物が足りなければ、嫌物以外で補います。この時点では国衆に気力を使わず、銅銭で上げてください。</p>
 </div></details>
-<details class="task" id="castle6-t3"><summary class="task-line">20時の国衆進上と10章任務の石は、天守7まで残す</summary><div class="detail-body">
-<p>国衆進上は、役職を上げてから行います。2つ目の隊列が使えるようになります。</p>
-<div class="table-scroll"><table class="fit">
-<thead><tr><th>報酬</th><th>使い方</th></tr></thead>
-<tbody>
-<tr><td>14時の国衆進上</td><td>督促せず、任務の施設や徴兵に使う</td></tr>
-<tr><td>9章任務の報酬</td><td>同じく、任務の施設や徴兵に使う</td></tr>
-<tr><td>20時の国衆進上</td><td>督促で石を2倍にし、天守7まで残す</td></tr>
-<tr><td>10章任務の石</td><td>天守7まで残す</td></tr>
-</tbody></table></div>
-<p>国衆進上では、石をもらえるものを優先します。</p>
-</div></details>
+<div class="task" id="castle6-t3"><p class="task-line">20時の国衆進上と10章任務の石は、天守7まで残す</p><div class="pills"><a class="pill" href="#tribute-saving"><b>技</b>国衆進上の残し方</a></div></div>
 <details class="task" id="castle6-t4"><summary class="task-line">主力がレベル20を超えたら、土地をLv5に入れ替える</summary><div class="detail-body">
 <p>Lv5土地での兵損を見て、続けるか、Lv4土地に戻るかを決めます。</p>
 <p>主力がレベル20を超えたら、すべての土地をLv5に入れ替えます。漢方薬（体力回復アイテム）も使って、全力で回しましょう。</p>
 <p>近くにLv5土地がなくなったら、Lv4土地を検地してLv5に上げます。<strong>この検地に労力はかかりません。</strong></p>
 </div></details>
 </section>
-</section><section class="stage" data-stage="6" id="castle7">
+</section><section class="stage" data-stage="6" id="switch">
 <div class="stage-kicker">STEP 6 / 10</div>
-<div class="stage-title-row"><span class="stage-badge">6</span><div><h2>天守7</h2><p>進み具合に合わせて3パターンから選ぶ</p></div></div>
-<section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route common">両ルート共通</span></h3><button class="open-all" type="button">すべて開く</button></div>
-<details class="task" id="castle7-t1"><summary class="task-line">石29.2万で天守7に上げる（進み具合に合わせて3パターン）</summary><div class="detail-body">
-<p>天守7になると土地枠が増え、国衆進上の隊列も1つ増えます。</p>
-<div aria-label="天守7に上げる時期" class="route-picker" role="tablist">
-<button aria-selected="true" class="route-tab active" data-route="route-night" role="tab" type="button">初日の夜</button>
-<button aria-selected="false" class="route-tab" data-route="route-morning" role="tab" type="button">2日目の朝</button>
-<button aria-selected="false" class="route-tab" data-route="route-late" role="tab" type="button">2日目の朝も難しい</button>
-</div>
-<div class="route-panel active" id="route-night" role="tabpanel">
-<p>Lv5土地をレベル16で取り、その後も周回できている場合に狙えます。</p>
-<ol>
-<li>蔵をLv8に上げ、石を24〜25万まで徴発する（労力が足りなければ、200小判で買う）</li>
-<li>20時の国衆進上2倍と、10章任務の報酬で上限を超え、天守7に上げる</li>
-</ol>
-<div class="note-callout"><p>報酬は、合計で足りるかを確認してから受け取ってください。少しでも足りないと、蔵をLv9に上げてため直すことになります。</p></div>
-<p><strong>天守8までの流れ</strong></p>
-<div class="long-flow flow"><div class="flow-step"><span class="flow-num">1</span><div><p>演武場で、1軍武将とコスト3の武将を育てる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>翌朝、育った武将とスタダ武将を混ぜ、土地枠をLv5土地と検地済みのLv4土地だけにする</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>兵舎をLv3〜5に上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">4</span><div><p>Lv6の石土地を1つ取る（別の資源なら、土地転換令で石に変える）</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">5</span><div><p>蔵をLv12に上げ、労力を買ってLv6の石を徴発する</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">6</span><div><p>天守8に上げる</p></div></div></div>
-</div>
-<div class="route-panel" id="route-morning" role="tabpanel">
-<p>天守6のときに土地転換で時間を使っても、その後が順調なら狙えます。前夜のうちに蔵をLv9に上げ、石をためておきます。</p>
-<p><strong>天守8までの流れ</strong></p>
-<div class="long-flow flow"><div class="flow-step"><span class="flow-num">1</span><div><p>朝、天守7に上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>演武場で、1軍武将とコスト3の武将を育てる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>スタダ部隊で、土地枠をLv5土地と検地済みのLv4土地だけにする</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">4</span><div><p>蔵をLv12に上げ、残りの資源と10章任務の報酬で兵舎を上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">5</span><div><p>演武場で育てた武将の体力が回復したら、スタダ部隊と混ぜてLv5土地を取り続ける</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">6</span><div><p>兵舎がLv3〜5になったら、Lv6の石土地を取る（別の資源なら、土地転換令で石に変える）</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">7</span><div><p>武家屋敷をLv2に上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">8</span><div><p>20時ごろに兵舎を止め、天守8の資源と3日目の攻城に使う徴兵分を確認する</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">9</span><div><p>寝る前に、余った兵を兵器部隊に積む</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">10</span><div><p>3日目の朝以降、足りない資源を徴発し、上限を超えて天守8に上げる</p></div></div></div>
-<div class="note-callout"><p>徴兵しすぎても、積んだ兵を戻せば資源がメールで届きます。</p></div>
-</div>
-<div class="route-panel" id="route-late" role="tabpanel">
-<p>操作ミスやトラブル、時間不足で、思いどおりに進まないこともあります。基本に戻って、1つずつ進めましょう。</p>
-<ul>
-<li>資源と体力をあふれさせない</li>
-<li>偵察して、難易度の低い守備軍に有利兵種で挑む</li>
-<li>章任務で求められる施設だけを上げる</li>
-</ul>
-<p>威信が上がると、イベントで小判がもらえます。勲功商店や市場で戦法経験値に換えましょう。足りない資源は、労力を買って徴発します。</p>
-<p>まず蔵Lv9、次に天守7、そのあと兵舎を上げてLv6土地、という順番で進めてください。</p>
-<div class="pills"><a class="pill" href="qa.html#falling-behind"><b>Q&amp;A</b>進みが遅れたときは？</a></div>
-</div>
-</div></details>
-<details class="task" id="castle7-t2"><summary class="task-line">演武場Lv1を建て、次に使う武将をレベル20まで育てる</summary><div class="detail-body">
-<ul>
-<li>1軍予定で、まだ編成に入っていない武将2人</li>
-<li>コスト3の武将（星5：お市、加藤嘉明、吉岡妙林／星4：小山田茂誠、甘粕景継など）</li>
-</ul>
-<p>武将訓練を夜間に回すと、時間を無駄なく使えます。</p>
-<div class="pills"><a class="pill" href="qa.html#silver-training"><b>Q&amp;A</b>演武場と戦闘、どちらで育てるのが得？</a></div>
-</div></details>
-<div class="task" id="castle7-t3"><p class="task-line">Lv5土地で土地枠を埋め、兵舎をLv3〜5に上げる</p></div>
-</section>
-</section><section class="stage" data-stage="7" id="switch">
-<div class="stage-kicker">STEP 7 / 10</div>
-<div class="stage-title-row"><span class="stage-badge">7</span><div><h2>1軍武将へ入れ替える</h2><p>育てた武将とスタダ武将を混ぜる</p></div></div>
+<div class="stage-title-row"><span class="stage-badge">6</span><div><h2>1軍武将へ入れ替える</h2><p>育てた武将とスタダ武将を混ぜる</p></div></div>
 <section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route"></span></h3><button class="open-all" type="button">すべて開く</button></div>
 <details class="task" id="switch-t1"><summary class="task-line">育てた武将とスタダ武将を混ぜ、Lv5土地を回る</summary><div class="detail-body">
 <p>入れ替え方は3つあります。</p>
@@ -792,26 +735,56 @@ summary.task-line:hover{background:#fbfbf9}
 </tbody></table></div>
 <p>コスト20には軍策所Lv3が必要です。スタダ中は土地と資源を優先しましょう。</p>
 </div></details>
-<details class="task" data-for="prestige" id="siege-plan"><summary class="task-line">兵器部隊を作るなら、2軍の育成後に軍営Lv3と武家屋敷Lv3を上げる</summary><div class="detail-body">
-<p>2軍の育成が進んだら、兵器部隊になる3軍を早めに作ります。</p>
-<div class="table-scroll"><table class="fit">
-<thead><tr><th>部隊</th><th>作り方</th></tr></thead>
-<tbody>
-<tr><td>1軍</td><td>コスト19で組む。戦法の入れ替えが少なく、銀銭を節約できる</td></tr>
-<tr><td>2軍</td><td>対人でも使う部隊にする</td></tr>
-<tr><td>3軍（兵器部隊）</td><td>星4武将を演武場でレベル20まで育てる</td></tr>
-</tbody></table></div>
-<p>軍営は「編成できる部隊数」、武家屋敷は「3人編成にできる部隊数」を増やす施設です。3軍を3人で編成するには、両方ともLv3が必要です。</p>
-<div class="table-scroll"><table class="fit">
-<thead><tr><th>順番</th><th>施設</th><th>必要な石</th><th>建設時間</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>軍営Lv3</td><td>0.96万</td><td>4時間</td></tr>
-<tr><td>1</td><td>武家屋敷Lv3</td><td>7.2万</td><td>8時間</td></tr>
-<tr><td>2</td><td>軍営Lv4</td><td>3.2万</td><td>8時間</td></tr>
-<tr><td>2</td><td>武家屋敷Lv4</td><td>19.2万</td><td>16時間</td></tr>
-</tbody></table></div>
-<p>武家屋敷Lv4は石を多く使います。天守8の石と重ならないように、上げる時期を決めてください。</p>
+</section>
+</section><section class="stage" data-stage="7" id="castle7">
+<div class="stage-kicker">STEP 7 / 10</div>
+<div class="stage-title-row"><span class="stage-badge">7</span><div><h2>天守7</h2><p>進み具合に合わせて3パターンから選ぶ</p></div></div>
+<section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること<span class="todo-route common">両ルート共通</span></h3><button class="open-all" type="button">すべて開く</button></div>
+<details class="task" id="castle7-t1"><summary class="task-line">石29.2万で天守7に上げる（進み具合に合わせて3パターン）</summary><div class="detail-body">
+<p>天守7になると土地枠が増え、国衆進上の隊列も1つ増えます。</p>
+<div aria-label="天守7に上げる時期" class="route-picker" role="tablist">
+<button aria-selected="true" class="route-tab active" data-route="route-night" role="tab" type="button">初日の夜</button>
+<button aria-selected="false" class="route-tab" data-route="route-morning" role="tab" type="button">2日目の朝</button>
+<button aria-selected="false" class="route-tab" data-route="route-late" role="tab" type="button">2日目の朝も難しい</button>
+</div>
+<div class="route-panel active" id="route-night" role="tabpanel">
+<p>Lv5土地をレベル16で取り、その後も周回できている場合に狙えます。</p>
+<ol>
+<li>蔵をLv8に上げ、石を24〜25万まで徴発する（労力が足りなければ、200小判で買う）</li>
+<li>20時の国衆進上2倍と、10章任務の報酬で上限を超え、天守7に上げる</li>
+</ol>
+<div class="note-callout"><p>報酬は、合計で足りるかを確認してから受け取ってください。少しでも足りないと、蔵をLv9に上げてため直すことになります。</p></div>
+<div class="pills"><a class="pill" href="#storage-overflow"><b>技</b>蔵の上限突破</a></div>
+<p><strong>天守8までの流れ</strong></p>
+<div class="long-flow flow"><div class="flow-step"><span class="flow-num">1</span><div><p>演武場で、1軍武将とコスト3の武将を育てる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>翌朝、育った武将とスタダ武将を混ぜ、土地枠をLv5土地と検地済みのLv4土地だけにする</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>兵舎をLv3〜5に上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">4</span><div><p>Lv6の石土地を1つ取る（別の資源なら、土地転換令で石に変える）</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">5</span><div><p>蔵をLv12に上げ、労力を買ってLv6の石を徴発する</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">6</span><div><p>天守8に上げる</p></div></div></div>
+</div>
+<div class="route-panel" id="route-morning" role="tabpanel">
+<p>天守6のときに土地転換で時間を使っても、その後が順調なら狙えます。前夜のうちに蔵をLv9に上げ、石をためておきます。</p>
+<p><strong>天守8までの流れ</strong></p>
+<div class="long-flow flow"><div class="flow-step"><span class="flow-num">1</span><div><p>朝、天守7に上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">2</span><div><p>演武場で、1軍武将とコスト3の武将を育てる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">3</span><div><p>スタダ部隊で、土地枠をLv5土地と検地済みのLv4土地だけにする</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">4</span><div><p>蔵をLv12に上げ、残りの資源と10章任務の報酬で兵舎を上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">5</span><div><p>演武場で育てた武将の体力が回復したら、スタダ部隊と混ぜてLv5土地を取り続ける</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">6</span><div><p>兵舎がLv3〜5になったら、Lv6の石土地を取る（別の資源なら、土地転換令で石に変える）</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">7</span><div><p>武家屋敷をLv2に上げる</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">8</span><div><p>20時ごろに兵舎を止め、天守8の資源と3日目の攻城に使う徴兵分を確認する</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">9</span><div><p>寝る前に、余った兵を兵器部隊に積む</p></div></div><div aria-hidden="true" class="flow-arrow"></div><div class="flow-step"><span class="flow-num">10</span><div><p>3日目の朝以降、足りない資源を徴発し、上限を超えて天守8に上げる</p></div></div></div>
+<div class="note-callout"><p>徴兵しすぎても、積んだ兵を戻せば資源がメールで届きます。</p></div>
+</div>
+<div class="route-panel" id="route-late" role="tabpanel">
+<p>操作ミスやトラブル、時間不足で、思いどおりに進まないこともあります。基本に戻って、1つずつ進めましょう。</p>
+<ul>
+<li>資源と体力をあふれさせない</li>
+<li>偵察して、難易度の低い守備軍に有利兵種で挑む</li>
+<li>章任務で求められる施設だけを上げる</li>
+</ul>
+<p>威信が上がると、イベントで小判がもらえます。勲功商店や市場で戦法経験値に換えましょう。足りない資源は、労力を買って徴発します。</p>
+<p>まず蔵Lv9、次に天守7、そのあと兵舎を上げてLv6土地、という順番で進めてください。</p>
+<div class="pills"><a class="pill" href="qa.html#falling-behind"><b>Q&amp;A</b>進みが遅れたときは？</a></div>
+</div>
 </div></details>
+<details class="task" id="castle7-t2"><summary class="task-line">演武場Lv1を建て、次に使う武将をレベル20まで育てる</summary><div class="detail-body">
+<ul>
+<li>1軍予定で、まだ編成に入っていない武将2人</li>
+<li>コスト3の武将（星5：お市、加藤嘉明、吉岡妙林／星4：小山田茂誠、甘粕景継など）</li>
+</ul>
+<p>武将訓練を夜間に回すと、時間を無駄なく使えます。</p>
+<div class="pills"><a class="pill" href="qa.html#silver-training"><b>Q&amp;A</b>演武場と戦闘、どちらで育てるのが得？</a></div>
+</div></details>
+<div class="task" id="castle7-t3"><p class="task-line">Lv5土地で土地枠を埋め、兵舎をLv3〜5に上げる</p></div>
 </section>
 </section><section class="stage" data-stage="8" id="lv6">
 <div class="stage-kicker">STEP 8 / 10</div>
@@ -903,11 +876,7 @@ summary.task-line:hover{background:#fbfbf9}
 </div></details>
 <div class="task" data-for="prestige" id="castle8-t4"><p class="task-line">増えた土地枠3つをLv5土地で埋める</p></div>
 <div class="task" data-for="cost19" id="castle8-t5"><p class="task-line">軍策所を建て、Lv2を目指す</p></div>
-<div class="task" data-for="prestige" id="castle8-t6"><p class="task-line">兵器部隊を作るなら、天守8のあとに軍営Lv4と武家屋敷Lv4も早めに上げる</p><div class="pills"><a class="pill" href="#siege-plan">兵器部隊の作り方と施設</a></div></div>
-<details class="task" id="castle8-t7"><summary class="task-line">兵舎が十分に上がったら、Lv7・Lv8土地に挑戦する</summary><div class="detail-body">
-<p><strong>Lv7土地：レベル33〜34＋兵舎Lv7〜10</strong><br/>急いで挑戦するメリットはほとんどありません。兵舎を十分に上げてから挑みましょう。</p>
-<p><strong>Lv8土地：レベル36以上＋兵舎Lv14</strong><br/>イベントで小判がもらえるので、できるだけ早めに挑戦したい土地です。念のため、2軍を待機させておくと安心です。</p>
-</div></details>
+<div class="task" data-for="prestige" id="castle8-t6"><p class="task-line">威信6000まであと100ほどなら、幕舎技で侍大将になる</p><div class="pills"><a class="pill" href="#barracks-trick"><b>技</b>幕舎技</a></div></div>
 </section>
 </section><section class="stage" data-stage="10" id="finish">
 <div class="stage-kicker">STEP 10 / 10</div>
@@ -937,7 +906,7 @@ summary.task-line:hover{background:#fbfbf9}
 <li>コスト19：武田信玄、馬場信春、山本勘助</li>
 </ul>
 </div></details>
-<details class="task" data-for="prestige" id="samurai-general"><summary class="task-line">威信6000に足りない分を土地で補い、侍大将になる（あと100ほどなら幕舎技も使える）</summary><div class="detail-body">
+<details class="task" data-for="prestige" id="samurai-general"><summary class="task-line">威信6000に足りない分を土地で補い、侍大将になる</summary><div class="detail-body">
 <figure class="inline-image"><button aria-label="侍大将Lv1の達成効果を拡大" class="image-zoom" type="button"><img alt="侍大将Lv1の達成効果" height="376" loading="lazy" src="images/samurai-general-lv1-effect.webp" width="342"/></button></figure>
 <p>侍大将はスタダの成果としてわかりやすく、資源面のメリットも大きい目標です。ただし、兵損の大きいLv6土地を無理に連打してまで狙うものではありません。</p>
 <p>まず、土地以外で得られる威信を確認します。</p>
@@ -973,9 +942,9 @@ summary.task-line:hover{background:#fbfbf9}
 </div>
 <div class="mobile-bottom"><a class="bottom-nav-link" href="#prep" id="prevStage">← 前の章へ</a><a class="bottom-nav-link center" href="#drawer" id="openMobileMenu">進行・技を見る</a><a class="bottom-nav-link" href="#start" id="nextStage">次の章へ →</a></div>
 <div class="drawer-backdrop" id="backdrop"></div>
-<section aria-modal="true" class="drawer" id="drawer" role="dialog"><div class="drawer-handle"></div><div class="drawer-head"><h2>進行ナビ</h2><a aria-label="閉じる" class="close-btn" href="#">×</a></div><div class="drawer-tricks"><a href="#ref-table">早見表</a><a href="#stamina-saving-tip">体力節約術</a><a href="#self-destruct">自爆部隊</a><a href="#barracks-trick">幕舎技</a><a href="formations.html">スタダ編成例</a><a href="qa.html">スタダQ&amp;A</a></div><nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズンの準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地に挑戦</strong><small>目安のレベルと守備軍を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>天守5・Lv5土地に挑戦</strong><small>石をためながら、Lv5土地へ進む</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>徴発のあと、報酬で上限を超える</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">6</span><span><strong>天守7</strong><small>進み具合に合わせて3パターンから選ぶ</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">7</span><span><strong>1軍武将へ入れ替える</strong><small>育てた武将とスタダ武将を混ぜる</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地に挑戦</strong><small>まず石のLv6土地を1か所だけ取る</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て、兵舎との順番を決める</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前の確認</strong><small>戦法と兵の外し忘れを確認</small></span></a></nav><div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="qa.html#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#multi-squads">複数部隊で資源が切れそう<span>→</span></a><a class="quick-link" href="#route-late">天守7が遅れた<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div></section>
+<section aria-modal="true" class="drawer" id="drawer" role="dialog"><div class="drawer-handle"></div><div class="drawer-head"><h2>進行ナビ</h2><a aria-label="閉じる" class="close-btn" href="#">×</a></div><div class="drawer-tricks"><a href="#ref-table">早見表</a><a href="#stamina-saving-tip">体力節約術</a><a href="#resource-ratio">資源配分</a><a href="#storage-overflow">蔵の上限突破</a><a href="#tribute-saving">国衆進上の残し方</a><a href="#council-saving">評定報酬の残し方</a><a href="#self-destruct">自爆部隊</a><a href="#barracks-trick">幕舎技</a><a href="formations.html">スタダ編成例</a><a href="qa.html">スタダQ&amp;A</a></div><nav class="journey"><a class="journey-step" data-stage-link="prep" href="#prep"><span class="journey-num">1</span><span><strong>前シーズンの準備</strong><small>心得・勲功・編成・小判を準備</small></span></a><a class="journey-step" data-stage-link="start" href="#start"><span class="journey-num">2</span><span><strong>開始直後</strong><small>戦法経験値を確保し、体力を温存</small></span></a><a class="journey-step" data-stage-link="lv4" href="#lv4"><span class="journey-num">3</span><span><strong>Lv4土地に挑戦</strong><small>目安のレベルと守備軍を確認</small></span></a><a class="journey-step" data-stage-link="lv5" href="#lv5"><span class="journey-num">4</span><span><strong>天守5・Lv5土地に挑戦</strong><small>石をためながら、Lv5土地へ進む</small></span></a><a class="journey-step" data-stage-link="castle6" href="#castle6"><span class="journey-num">5</span><span><strong>天守6</strong><small>徴発のあと、報酬で上限を超える</small></span></a><a class="journey-step" data-stage-link="switch" href="#switch"><span class="journey-num">6</span><span><strong>1軍武将へ入れ替える</strong><small>育てた武将とスタダ武将を混ぜる</small></span></a><a class="journey-step" data-stage-link="castle7" href="#castle7"><span class="journey-num">7</span><span><strong>天守7</strong><small>進み具合に合わせて3パターンから選ぶ</small></span></a><a class="journey-step" data-stage-link="lv6" href="#lv6"><span class="journey-num">8</span><span><strong>Lv6土地に挑戦</strong><small>まず石のLv6土地を1か所だけ取る</small></span></a><a class="journey-step" data-stage-link="castle8" href="#castle8"><span class="journey-num">9</span><span><strong>天守8</strong><small>兵損を見て、兵舎との順番を決める</small></span></a><a class="journey-step" data-stage-link="finish" href="#finish"><span class="journey-num">10</span><span><strong>終了前の確認</strong><small>戦法と兵の外し忘れを確認</small></span></a></nav><div class="sidebar-help"><h2>困ったとき</h2><a class="quick-link" href="qa.html#levy-shortage">徴兵が足りない<span>→</span></a><a class="quick-link" href="#multi-squads">複数部隊で資源が切れそう<span>→</span></a><a class="quick-link" href="#route-late">天守7が遅れた<span>→</span></a><a class="quick-link" href="#castle8">天守8か兵舎か<span>→</span></a><a class="quick-link" href="#finish">終了前チェック<span>→</span></a></div></section>
 <dialog aria-labelledby="trickTitle" class="trick-panel" id="trickPanel"><div class="trick-head"><h2 id="trickTitle"></h2><button aria-label="閉じる" class="close-btn" id="trickClose" type="button">×</button></div>
-<div class="trick-tabs"><a href="#ref-table">早見表</a><a href="#stamina-saving-tip">体力節約術</a><a href="#self-destruct">自爆部隊</a><a href="#barracks-trick">幕舎技</a></div>
+<div class="trick-tabs"><a href="#ref-table">早見表</a><a href="#stamina-saving-tip">体力節約術</a><a href="#resource-ratio">資源配分</a><a href="#storage-overflow">蔵の上限突破</a><a href="#tribute-saving">国衆進上の残し方</a><a href="#council-saving">評定報酬の残し方</a><a href="#self-destruct">自爆部隊</a><a href="#barracks-trick">幕舎技</a></div>
 <div class="trick-body" id="trickBody" tabindex="-1">
 <article class="trick" data-title="早見表" hidden="" id="ref-table">
 <h3>土地攻略の目安</h3>
@@ -1009,6 +978,40 @@ summary.task-line:hover{background:#fbfbf9}
 <p><strong>初動軍でLv4土地を取らない</strong><br/>兵損が増え、その後の徴兵が間に合わなくなるおそれがあります。</p>
 <p><strong>初動軍がレベル10にならないとき</strong><br/>大将だけを倒す「大将抜き」で勝つと、獲得経験値が少なくなります。これが続くと、10個取って体力を使い切ってもレベル9で止まることがあります。数分〜10数分で体力が回復するので、11個目のLv3土地を取ってください。</p>
 <p><strong>スタダ部隊がレベル8にならないとき</strong><br/>5章任務まで終わっているか確認します。終わっていれば、スタダ部隊でLv3土地を1つ取ってください。</p>
+</article>
+<article class="trick" data-title="資源配分" hidden="" id="resource-ratio">
+<p>土地は、石を多めに集めます。次の比率が目安です。</p>
+<p><strong>木：鉄：石：米 ＝ 1：1：2：0.5</strong></p>
+<p>石の土地が少ない場合は、<strong>1：1：1.5：0.5</strong>ほどになります。</p>
+<p>米の土地は、章任務の達成に必要な分だけにします。</p>
+<div class="pills"><a class="pill" href="qa.html#land-resource-ratio"><b>Q&amp;A</b>石はどれくらい集める？</a></div>
+</article>
+<article class="trick" data-title="蔵の上限突破" hidden="" id="storage-overflow">
+<p>徴発は蔵の上限で止まりますが、報酬は上限を超えて受け取れます。先に徴発でため、あとから報酬を受け取ると、蔵を上げすぎずに天守を上げられます。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>天守</th><th>先に徴発でためる石</th><th>あとから受け取る報酬</th></tr></thead>
+<tbody>
+<tr><td>天守6（19.2万）</td><td>14〜15万</td><td>8章任務、評定</td></tr>
+<tr><td>天守7（29.2万）</td><td>24〜25万（蔵Lv8）</td><td>20時の国衆進上、10章任務</td></tr>
+<tr><td>天守8（58.4万）</td><td>56万（蔵Lv12）</td><td>直前の国衆進上、2日目の評定</td></tr>
+</tbody></table></div>
+<p>受け取る前に、合計で足りるかを確認してください。</p>
+</article>
+<article class="trick" data-title="国衆進上の残し方" hidden="" id="tribute-saving">
+<p>国衆進上は、役職を上げてから行います。2つ目の隊列が使えるようになります。</p>
+<div class="table-scroll"><table class="fit">
+<thead><tr><th>報酬</th><th>使い方</th></tr></thead>
+<tbody>
+<tr><td>14時の国衆進上</td><td>督促せず、任務の施設や徴兵に使う</td></tr>
+<tr><td>9章任務の報酬</td><td>同じく、任務の施設や徴兵に使う</td></tr>
+<tr><td>20時の国衆進上</td><td>督促で石を2倍にし、天守7まで残す</td></tr>
+<tr><td>10章任務の石</td><td>天守7まで残す</td></tr>
+</tbody></table></div>
+<p>国衆進上では、石をもらえるものを優先します。</p>
+</article>
+<article class="trick" data-title="評定報酬の残し方" hidden="" id="council-saving">
+<p>評定の報酬は、その日に受け取らなくても、翌日0時にメールで届きます。メールに置いておけば、必要なときに取り出せます。</p>
+<p>石がすぐに必要でなければ、受け取らずに残し、天守を上げるときに使います。スタダ中ずっと使える方法です。</p>
 </article>
 <article class="trick" data-title="自爆部隊" hidden="" id="self-destruct">
 <p>兵力1の部隊で先に攻撃し、守備軍を削る戦術です。部隊は負けますが、守備軍の兵力が回復する5分以内にスタダ部隊で攻めれば、兵損を抑えられます。失うのは兵力1だけなので、リスクに対して効果の大きい方法です。</p>
@@ -1099,7 +1102,7 @@ summary.task-line:hover{background:#fbfbf9}
 <dialog class="lightbox" id="lightbox"><button aria-label="画像を閉じる" class="lightbox-close" id="lightboxClose">×</button><img alt="拡大画像" id="lightboxImg"/></dialog>
 <script>
 const stageKeys=['prep','start','lv4','lv5','castle6','castle7','switch','lv6','castle8','finish'];
-const stageTitles=['前シーズンの準備','開始直後','Lv4土地に挑戦','天守5・Lv5土地に挑戦','天守6','天守7','1軍武将へ入れ替える','Lv6土地に挑戦','天守8','終了前の確認'];
+const stageTitles=['前シーズンの準備','開始直後','Lv4土地に挑戦','天守5・Lv5土地に挑戦','天守6','1軍武将へ入れ替える','天守7','Lv6土地に挑戦','天守8','終了前の確認'];
 let currentIndex=0;
 const chip=document.getElementById('currentChip'), bar=document.getElementById('progressBar');
 const prev=document.getElementById('prevStage'), next=document.getElementById('nextStage');
@@ -1258,6 +1261,7 @@ function showTrick(id){
   }
  }
  if(trickPanel.matches(':modal')) history.replaceState({trick:art.id},'');
+ const tab=trickPanel.querySelector('.trick-tabs a.active'), bar=tab.parentElement; bar.scrollLeft+=tab.getBoundingClientRect().left-bar.getBoundingClientRect().left-(bar.clientWidth-tab.offsetWidth)/2;
  trickBody.scrollTop=target===art?0:target.getBoundingClientRect().top-trickBody.getBoundingClientRect().top+trickBody.scrollTop-12;
  trickBody.focus({preventScroll:true});
 }
