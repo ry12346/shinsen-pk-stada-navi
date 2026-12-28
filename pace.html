@@ -141,10 +141,10 @@ const part=h=>PARTS.filter(([from])=>h>=from).pop()[1];
 const say=m=>{const h=Math.floor(m%DAY/60);return Math.floor(m/DAY)+1+'日目 '+part(h)+h+':'+String(m%60).padStart(2,'0')};
 const BONUS_END=48*60; // the opening bonus lasts 48 hours
 
-// every record: newest season first, then whoever reached 威信1万 first
+// every record: newest season first, then whoever became 侍大将 first (威信1万 comes well after the start dash)
 const ALL=[...names].reverse().flatMap(s=>RECORDS.filter(r=>r.season===s)
  .map(r=>({key:s+' '+r.name,season:s,name:r.name,at:Object.fromEntries(STONES.filter(([k])=>r[k]).map(([k])=>[k,at(r[k],s)]))}))
- .sort((a,b)=>(a.at.p10k??Infinity)-(b.at.p10k??Infinity)));
+ .sort((a,b)=>(a.at.samurai??Infinity)-(b.at.samurai??Infinity)));
 let season=names[names.length-1];
 let typed='';
 // the chosen players, in the order they were chosen; the first three of the newest season to begin with
@@ -177,7 +177,7 @@ function list(){
  $('sheet').classList.toggle('many',ALL.length>12);
  const hit=all.filter(c=>plain(c.name).includes(word));
  document.querySelectorAll('#seasons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.season===season));
- $('who').innerHTML=hit.map(c=>'<button data-key="'+esc(c.key)+'" type="button"><i aria-hidden="true">✓</i><strong>'+esc(c.name)+'</strong><small>'+(season==='all'?c.season+'　':'')+('p10k' in c.at?'威信1万 '+dayName(c.at.p10k):'')+'</small></button>').join('')||'<p class="none">見つかりません。</p>';
+ $('who').innerHTML=hit.map(c=>'<button data-key="'+esc(c.key)+'" type="button"><i aria-hidden="true">✓</i><strong>'+esc(c.name)+'</strong><small>'+(season==='all'?c.season+'　':'')+('samurai' in c.at?'侍大将 '+say(c.at.samurai):'')+'</small></button>').join('')||'<p class="none">見つかりません。</p>';
  $('who').scrollTop=0;
 }
 function toggle(k){picked=picked.includes(k)?picked.filter(x=>x!==k):[...picked,k];
