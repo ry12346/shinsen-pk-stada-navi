@@ -50,7 +50,10 @@ h2{font-size:20px}
 .sheet-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
 .sheet-top h2{margin:0;font-size:18px}
 .shut{width:44px;height:44px;margin-right:-10px;border:0;background:none;font-size:24px;line-height:1;color:#5d6970;cursor:pointer}
-.find{display:block;width:100%;height:44px;margin:10px 0 0;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:16px;background:#fff;color:var(--ink)}
+.sift{display:flex;gap:8px;margin:10px 0 0}
+.sift>*{height:44px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.find{flex:1;min-width:0;padding:8px 12px}
+.sort{flex:none;padding:0 8px}
 .who{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px}
 .who button{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;border:0;border-bottom:1px solid #edf0ee;background:none;padding:6px 0;text-align:left;color:var(--ink);cursor:pointer}
 .who i{flex:none;width:24px;height:24px;border:2px solid #b9c4be;border-radius:7px;font-style:normal;font-size:15px;font-weight:900;line-height:20px;text-align:center;color:transparent}
@@ -112,7 +115,7 @@ html:has(dialog:modal){overflow:hidden}
 <dialog aria-labelledby="sheetTitle" class="sheet" id="sheet">
 <div class="sheet-head"><div class="sheet-top"><h2 id="sheetTitle">比べる人を選ぶ</h2><button aria-label="閉じる" class="shut" id="shut" type="button">×</button></div>
 <div class="views" id="seasons"></div>
-<input aria-label="名前で探す" autocomplete="off" class="find" id="find" placeholder="名前で探す" type="search"/></div>
+<div class="sift"><input aria-label="名前で探す" autocomplete="off" class="find" id="find" placeholder="名前で探す" type="search"/><select aria-label="並び順" class="sort" id="sort"></select></div></div>
 <div class="who" id="who"></div>
 <div class="sheet-foot"><button id="done" type="button"></button></div>
 </dialog>
@@ -141,13 +144,17 @@ const part=h=>PARTS.filter(([from])=>h>=from).pop()[1];
 const say=m=>{const h=Math.floor(m%DAY/60);return Math.floor(m/DAY)+1+'日目 '+part(h)+h+':'+String(m%60).padStart(2,'0')};
 const BONUS_END=48*60; // the opening bonus lasts 48 hours
 
-// every record: newest season first, then whoever became 侍大将 first (威信1万 comes well after the start dash)
+// every record: newest season first, then whoever became 侍大将 first. The list can be put in order of any milestone
 const ALL=[...names].reverse().flatMap(s=>RECORDS.filter(r=>r.season===s)
  .map(r=>({key:s+' '+r.name,season:s,name:r.name,at:Object.fromEntries(STONES.filter(([k])=>r[k]).map(([k])=>[k,at(r[k],s)]))}))
  .sort((a,b)=>(a.at.samurai??Infinity)-(b.at.samurai??Infinity)));
 let season=names[names.length-1];
+const SORT_KEY='stada-pace-sort';
+let sort='samurai';
+const faster=(a,b)=>(a.at[sort]??1e9)-(b.at[sort]??1e9); // used for the list and for the columns of the table
+try{const v=localStorage.getItem(SORT_KEY);if(STONES.some(([k])=>k===v))sort=v}catch(e){}
 let typed='';
-// the chosen players, in the order they were chosen; the first three of the newest season to begin with
+// the chosen players; the first three of the newest season to begin with
 const PICK_KEY='stada-pace-pick';
 let picked=[];
 try{picked=JSON.parse(localStorage.getItem(PICK_KEY))||[];localStorage.removeItem('stada-pace-mine')}catch(e){}
@@ -157,7 +164,7 @@ const VIEWS=['part','day','stone'], VIEW_KEY='stada-pace-view';
 let view=VIEWS[0];
 try{const v=localStorage.getItem(VIEW_KEY);if(VIEWS.includes(v))view=v}catch(e){}
 function draw(){
- const cols=picked.map(k=>ALL.find(c=>c.key===k)), sides=view==='part'?2:1;
+ const cols=picked.map(k=>ALL.find(c=>c.key===k)).sort(faster), sides=view==='part'?2:1;
  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
  document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',picked.includes(b.dataset.key)));
  $('done').textContent=cols.length?cols.length+'人を並べて見る':'閉じる';
@@ -175,9 +182,9 @@ const plain=t=>t.normalize('NFKC').toLowerCase();
 function list(){
  const all=ALL.filter(c=>season==='all'||c.season===season), word=plain($('find').value.trim());
  $('sheet').classList.toggle('many',ALL.length>12);
- const hit=all.filter(c=>plain(c.name).includes(word));
+ const hit=all.filter(c=>plain(c.name).includes(word)).sort(faster), label=STONES.find(([k])=>k===sort)[1];
  document.querySelectorAll('#seasons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.season===season));
- $('who').innerHTML=hit.map(c=>'<button data-key="'+esc(c.key)+'" type="button"><i aria-hidden="true">✓</i><strong>'+esc(c.name)+'</strong><small>'+(season==='all'?c.season+'　':'')+('samurai' in c.at?'侍大将 '+say(c.at.samurai):'')+'</small></button>').join('')||'<p class="none">見つかりません。</p>';
+ $('who').innerHTML=hit.map(c=>'<button data-key="'+esc(c.key)+'" type="button"><i aria-hidden="true">✓</i><strong>'+esc(c.name)+'</strong><small>'+(season==='all'?c.season+'　':'')+label+' '+(sort in c.at?say(c.at[sort]):'—')+'</small></button>').join('')||'<p class="none">見つかりません。</p>';
  $('who').scrollTop=0;
 }
 function toggle(k){picked=picked.includes(k)?picked.filter(x=>x!==k):[...picked,k];
@@ -222,6 +229,9 @@ $('shut').addEventListener('click',()=>$('sheet').close());
 $('done').addEventListener('click',()=>$('sheet').close());
 // starting to type looks through every season; a season can still be chosen afterwards
 $('find').addEventListener('input',()=>{const w=$('find').value.trim();if(w&&!typed)season='all';typed=w;list();draw()});
+$('sort').innerHTML=STONES.map(([k,n])=>'<option value="'+k+'">'+n+'が早い順</option>').join('');
+$('sort').value=sort;
+$('sort').addEventListener('change',()=>{sort=$('sort').value;try{localStorage.setItem(SORT_KEY,sort)}catch(e){} list();draw()});
 $('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.key)});
 $('pace').addEventListener('click',e=>{const b=e.target.closest('.drop');if(b)toggle(b.dataset.key)});
 $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.view;
