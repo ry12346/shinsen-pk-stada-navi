@@ -632,9 +632,9 @@ summary.task-line:hover{background:#fbfbf9}
 <details class="task" id="castle7-t1"><summary class="task-line">石29.2万で天守7に上げる（進み具合に合わせて3パターン）</summary><div class="detail-body">
 <p>天守7になると土地枠が増え、役職が上がるため国衆進上の隊列も1つ増えます。</p>
 <div aria-label="天守7に上げる時期" class="route-picker" role="tablist">
-<button aria-selected="true" class="route-tab active" data-route="route-night" role="tab" type="button">初日の夜</button>
-<button aria-selected="false" class="route-tab" data-route="route-morning" role="tab" type="button">2日目の朝</button>
-<button aria-selected="false" class="route-tab" data-route="route-late" role="tab" type="button">2日目の朝も難しい</button>
+<button aria-selected="true" class="route-tab active" data-route="route-night" role="tab" type="button">パターン1：初日の夜</button>
+<button aria-selected="false" class="route-tab" data-route="route-morning" role="tab" type="button">パターン2：2日目の朝</button>
+<button aria-selected="false" class="route-tab" data-route="route-late" role="tab" type="button">パターン3：2日目の朝も難しい</button>
 </div>
 <div class="route-panel active" id="route-night" role="tabpanel">
 <p>Lv5土地をレベル16で取り、その後も周回できている場合に狙えます。</p>
@@ -687,26 +687,27 @@ summary.task-line:hover{background:#fbfbf9}
 <div class="stage-title-row"><span class="stage-badge">7</span><div><h2>1軍武将へ入れ替える</h2><p>育てた武将とスタダ武将を混ぜる</p></div></div>
 <section class="todo"><div class="todo-head"><h3 class="todo-title">このSTEPでやること</h3><button class="open-all" type="button">すべて開く</button></div>
 <details class="task" id="switch-t1"><summary class="task-line">育てた武将とスタダ武将を混ぜ、Lv5土地を占領し続ける</summary><div class="detail-body">
-<p>入れ替え方は3つあります。</p>
+<p>入れ替え方は、時期によって3パターンあります。</p>
 <div class="table-scroll"><table class="fit">
-<thead><tr><th>時期</th><th>方法</th><th>主なメリット</th></tr></thead>
+<thead><tr><th>パターン</th><th>方法</th><th>主なメリット</th></tr></thead>
 <tbody>
-<tr><td>スタダ中</td><td>2部隊を切り替えながら育てる</td><td>Lv5土地を取り続けながら、1軍を育てられる。威信を最大化できる。</td></tr>
-<tr><td>スタダ終了後</td><td>1軍部隊に育てたい武将を混ぜる</td><td>銀銭を使わず、兵損も抑えられる</td></tr>
-<tr><td>1週間後</td><td>武将継承用巻物を使う</td><td>スタダに不向きな武将の育成を省ける</td></tr>
+<tr><td><strong>パターン1</strong><br/>スタダ中</td><td>2部隊を切り替えながら育てる</td><td>Lv5土地を取り続けながら、1軍を育てられる。威信を最大化できる。</td></tr>
+<tr><td><strong>パターン2</strong><br/>スタダ終了後</td><td>1軍部隊に育てたい武将を混ぜる</td><td>銀銭を使わず、兵損も抑えられる</td></tr>
+<tr><td><strong>パターン3</strong><br/>1週間後</td><td>武将継承用巻物を使う</td><td>スタダに不向きな武将の育成を省ける</td></tr>
 </tbody></table></div>
-<div aria-label="入れ替える時期" class="route-picker" role="tablist">
-<button aria-selected="true" class="route-tab active" data-route="switch-route1" role="tab" type="button">スタダ中</button>
-<button aria-selected="false" class="route-tab" data-route="switch-route2" role="tab" type="button">スタダ終了後</button>
-<button aria-selected="false" class="route-tab" data-route="switch-route3" role="tab" type="button">1週間後</button>
+<p>見たいパターンを選んでください。</p>
+<div aria-label="入れ替えのパターン" class="route-picker" role="tablist">
+<button aria-selected="true" class="route-tab active" data-route="switch-route1" role="tab" type="button">パターン1：スタダ中</button>
+<button aria-selected="false" class="route-tab" data-route="switch-route2" role="tab" type="button">パターン2：スタダ終了後</button>
+<button aria-selected="false" class="route-tab" data-route="switch-route3" role="tab" type="button">パターン3：1週間後</button>
 </div>
 <div class="route-panel active" id="switch-route1" role="tabpanel">
-<p>天守7で兵舎が上がってくると、2部隊目を使えるようになります。同時に動かすのではなく、兵を戻しながら1部隊ずつ切り替えます。</p>
+<p><strong>パターン1：スタダ中に、2部隊を切り替えながら育てる</strong><br/>天守7で兵舎が上がってくると、2部隊目を使えるようになります。同時に動かすのではなく、兵を戻しながら1部隊ずつ切り替えます。</p>
 <ul>
 <li>2部隊分の体力で、Lv5土地を取り続けられる</li>
 <li>1軍武将のレベルを効率よく上げられる</li>
 </ul>
-<details class="detail-card compact-detail"><summary>最終編成が立花誾千代、立花道雪、北条氏康のパターン</summary><div class="detail-body">
+<details class="detail-card compact-detail"><summary>編成例：最終編成が立花誾千代、立花道雪、北条氏康</summary><div class="detail-body">
 <div class="table-scroll"><table class="fit">
 <thead><tr><th>段階</th><th>編成</th></tr></thead>
 <tbody>
@@ -735,7 +736,7 @@ summary.task-line:hover{background:#fbfbf9}
 <p>2部隊目に戦法経験値を全て移してLv5土地を取り続けます。</p>
 <p>これで「Lv5土地は余裕だが、Lv6土地は周回できない」時期を、育成と土地埋めに使えます。</p>
 </div></details>
-<details class="detail-card compact-detail"><summary>最終編成が伊達政宗、島津義久、三好実休のパターン</summary><div class="detail-body">
+<details class="detail-card compact-detail"><summary>編成例：最終編成が伊達政宗、島津義久、三好実休</summary><div class="detail-body">
 <div class="table-scroll"><table class="fit">
 <thead><tr><th>段階</th><th>編成</th></tr></thead>
 <tbody>
@@ -755,7 +756,7 @@ summary.task-line:hover{background:#fbfbf9}
 <p>3日目の朝、徴発を駆使して軍策所Lv2に上げられたら、最終編成に移行します。<br/>初日の演武場で三好と島津を育成してしまうと、どちらかの編成にダメージが不足してしまいます。これはダメージが伊達政宗に大きく依存した最終編成だからです。</p>
 <p>そのため、柿崎景家を一度挟んでLv5土地乱獲を実施しながら島津のレベリングを行い、三好実休は演武場を活用して足並みを揃えさせるということになります。</p>
 </div></details>
-<details class="detail-card compact-detail"><summary>最終編成が明智光秀、真田昌幸、帰蝶のパターン</summary><div class="detail-body">
+<details class="detail-card compact-detail"><summary>編成例：最終編成が明智光秀、真田昌幸、帰蝶</summary><div class="detail-body">
 <div class="table-scroll"><table class="fit">
 <thead><tr><th>段階</th><th>編成</th></tr></thead>
 <tbody>
@@ -774,7 +775,7 @@ summary.task-line:hover{background:#fbfbf9}
 </div></details>
 </div>
 <div class="route-panel" id="switch-route2" role="tabpanel">
-<p>立花誾千代・立花道雪・北条氏康のパターンで進め、次の2部隊ができているとします。</p>
+<p><strong>パターン2：スタダ終了後に、1軍部隊に育てたい武将を混ぜる</strong><br/>パターン1の立花誾千代・立花道雪・北条氏康の例で進め、次の2部隊ができているとします。</p>
 <ul>
 <li>立花道雪、北条氏康、お市</li>
 <li>立花誾千代、福島正則、加藤嘉明</li>
@@ -787,7 +788,7 @@ summary.task-line:hover{background:#fbfbf9}
 </ul>
 </div>
 <div class="route-panel" id="switch-route3" role="tabpanel">
-<p>方法2で豊臣秀吉をある程度育てておき、1週間後に次の継承を行います。</p>
+<p><strong>パターン3：1週間後に、武将継承用巻物を使う</strong><br/>パターン2で豊臣秀吉をある程度育てておき、1週間後に次の継承を行います。</p>
 <ul>
 <li>お市 → 黒田官兵衛</li>
 <li>加藤嘉明 → ねね</li>
