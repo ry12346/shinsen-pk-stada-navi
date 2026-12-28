@@ -41,8 +41,8 @@ h2{font-size:20px}
 .head h2{margin:0}
 .open{min-height:44px;border:0;border-radius:22px;background:var(--gold);color:#201600;padding:6px 18px;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
 /* the list of players: a sheet from the bottom on phones, a window in the middle on wider screens */
-.sheet{width:min(480px,100%);max-width:none;height:fit-content;min-height:min(442px,88vh);max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);overflow:hidden}
-/* with a search box the height stays the same while the list gets shorter */
+.sheet{width:min(480px,100%);max-width:none;height:min(560px,88vh);height:min(560px,88dvh);max-height:none;margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);overflow:hidden}
+/* taller once there are many players; the height never follows the search, so nothing jumps while typing */
 .sheet.many{height:min(700px,88vh);height:min(700px,88dvh)}
 .sheet[open]{display:flex;flex-direction:column}
 .sheet::backdrop{background:rgba(20,30,38,.55)}
@@ -51,7 +51,6 @@ h2{font-size:20px}
 .sheet-top h2{margin:0;font-size:18px}
 .shut{width:44px;height:44px;margin-right:-10px;border:0;background:none;font-size:24px;line-height:1;color:#5d6970;cursor:pointer}
 .find{display:block;width:100%;height:44px;margin:10px 0 0;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:16px;background:#fff;color:var(--ink)}
-.find[hidden]{display:none}
 .who{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px}
 .who button{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;border:0;border-bottom:1px solid #edf0ee;background:none;padding:6px 0;text-align:left;color:var(--ink);cursor:pointer}
 .who i{flex:none;width:24px;height:24px;border:2px solid #b9c4be;border-radius:7px;font-style:normal;font-size:15px;font-weight:900;line-height:20px;text-align:center;color:transparent}
@@ -113,7 +112,7 @@ html:has(dialog:modal){overflow:hidden}
 <dialog aria-labelledby="sheetTitle" class="sheet" id="sheet">
 <div class="sheet-head"><div class="sheet-top"><h2 id="sheetTitle">比べる人を選ぶ</h2><button aria-label="閉じる" class="shut" id="shut" type="button">×</button></div>
 <div class="views" id="seasons"></div>
-<input aria-label="名前で探す" autocomplete="off" class="find" hidden id="find" placeholder="名前で探す" type="search"/></div>
+<input aria-label="名前で探す" autocomplete="off" class="find" id="find" placeholder="名前で探す" type="search"/></div>
 <div class="who" id="who"></div>
 <div class="sheet-foot"><button id="done" type="button"></button></div>
 </dialog>
@@ -147,6 +146,7 @@ const ALL=[...names].reverse().flatMap(s=>RECORDS.filter(r=>r.season===s)
  .map(r=>({key:s+' '+r.name,season:s,name:r.name,at:Object.fromEntries(STONES.filter(([k])=>r[k]).map(([k])=>[k,at(r[k],s)]))}))
  .sort((a,b)=>(a.at.p10k??Infinity)-(b.at.p10k??Infinity)));
 let season=names[names.length-1];
+let typed='';
 // the chosen players, in the order they were chosen; the first three of the newest season to begin with
 const PICK_KEY='stada-pace-pick';
 let picked=[];
@@ -170,11 +170,10 @@ function draw(){
   +'</colgroup><thead><tr><td class="corner" colspan="'+sides+'"></td>'+cols.map(c=>'<th scope="col"><button aria-label="'+esc(c.key)+'を外す" class="drop" data-key="'+esc(c.key)+'" type="button"><small>'+c.season+'</small>'+esc(c.name)+'<i aria-hidden="true">×</i></button></th>').join('')
   +'</tr></thead><tbody>'+(view==='stone'?byStone(cols):byDay(cols,view==='part'))+'</tbody>';
 }
-// the names to choose from; the search box appears once there are too many to look through
+// the names to choose from
 const plain=t=>t.normalize('NFKC').toLowerCase();
 function list(){
  const all=ALL.filter(c=>season==='all'||c.season===season), word=plain($('find').value.trim());
- $('find').hidden=ALL.length<=12;
  $('sheet').classList.toggle('many',ALL.length>12);
  const hit=all.filter(c=>plain(c.name).includes(word));
  document.querySelectorAll('#seasons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.season===season));
@@ -213,7 +212,7 @@ function byStone(cols){
 $('seasons').innerHTML=[...names].reverse().map(s=>'<button data-season="'+s+'" type="button">'+s+'</button>').join('')+'<button data-season="all" type="button">すべて</button>';
 $('seasons').addEventListener('click',e=>{const b=e.target.closest('button');if(b){season=b.dataset.season;list();draw()}});
 // the page behind keeps its width while the list is open, so nothing shifts sideways when the scroll bar goes
-$('open').addEventListener('click',()=>{document.body.style.paddingRight=innerWidth-document.documentElement.clientWidth+'px';$('sheet').showModal();history.pushState({who:1},'')});
+$('open').addEventListener('click',()=>{$('find').value=typed='';list();draw();document.body.style.paddingRight=innerWidth-document.documentElement.clientWidth+'px';$('sheet').showModal();history.pushState({who:1},'')});
 // the phone's back button closes the list instead of leaving the page
 addEventListener('popstate',()=>{if($('sheet').open)$('sheet').close()});
 if(history.state&&history.state.who)history.replaceState(null,'');
@@ -221,7 +220,8 @@ $('sheet').addEventListener('close',()=>{document.body.style.paddingRight='';if(
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
 $('shut').addEventListener('click',()=>$('sheet').close());
 $('done').addEventListener('click',()=>$('sheet').close());
-$('find').addEventListener('input',()=>{list();draw()});
+// starting to type looks through every season; a season can still be chosen afterwards
+$('find').addEventListener('input',()=>{const w=$('find').value.trim();if(w&&!typed)season='all';typed=w;list();draw()});
 $('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.key)});
 $('pace').addEventListener('click',e=>{const b=e.target.closest('.drop');if(b)toggle(b.dataset.key)});
 $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.view;
