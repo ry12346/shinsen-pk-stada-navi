@@ -37,14 +37,32 @@ h2{font-size:20px}
 /* three views of the same records: by part of the day (default), by day (short) and by milestone */
 .ctl{display:grid;grid-template-columns:64px minmax(0,460px);align-items:center;margin:0 0 10px;font-size:13px;font-weight:800}
 .views{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px}
-/* players to choose from: about three and a half rows, then it scrolls */
-.find{display:block;width:100%;max-width:524px;height:44px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:16px;background:#fff;color:var(--ink)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.head h2{margin:0}
+.open{min-height:44px;border:0;border-radius:22px;background:var(--gold);color:#201600;padding:6px 18px;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+/* the list of players: a sheet from the bottom on phones, a window in the middle on wider screens */
+.sheet{width:min(480px,100%);max-width:none;height:fit-content;min-height:min(442px,88vh);max-height:88vh;max-height:88dvh;margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);overflow:hidden}
+/* with a search box the height stays the same while the list gets shorter */
+.sheet.many{height:min(700px,88vh);height:min(700px,88dvh)}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet::backdrop{background:rgba(20,30,38,.55)}
+.sheet-head{padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.sheet-top h2{margin:0;font-size:18px}
+.shut{width:44px;height:44px;margin-right:-10px;border:0;background:none;font-size:24px;line-height:1;color:#5d6970;cursor:pointer}
+.find{display:block;width:100%;height:44px;margin:10px 0 0;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:16px;background:#fff;color:var(--ink)}
 .find[hidden]{display:none}
-.who{display:flex;flex-wrap:wrap;gap:7px;max-height:166px;overflow-y:auto}
-.find:not([hidden])+.who{height:166px;align-content:flex-start}
-.who button{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
-.who button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.who small{font-size:12px;font-weight:400;margin-right:5px}
+.who{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px}
+.who button{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;border:0;border-bottom:1px solid #edf0ee;background:none;padding:6px 0;text-align:left;color:var(--ink);cursor:pointer}
+.who i{flex:none;width:24px;height:24px;border:2px solid #b9c4be;border-radius:7px;font-style:normal;font-size:15px;font-weight:900;line-height:20px;text-align:center;color:transparent}
+.who [aria-pressed=true] i{background:var(--navy);border-color:var(--navy);color:#fff}
+.who strong{flex:1;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.who small{flex:none;font-size:12px;color:#5d6970}
+.who .none{padding:18px 0}
+.sheet-foot{padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sheet-foot button{display:block;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+@media(max-width:560px){.sheet{margin:auto 0 0;border-radius:18px 18px 0 0}}
+html:has(dialog:modal){overflow:hidden}
 .none{margin:0;font-size:14px;color:#5d6970}
 .views button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer}
 .views button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -85,18 +103,20 @@ h2{font-size:20px}
 <main class="layout">
 <h1>スタダの記録</h1>
 <p class="lead">それぞれの節目に、いつ届いたかの記録です。シーズンが始まった日を1日目としています。</p>
-<section class="content-card"><h2>比べる人を選ぶ</h2>
-<div class="ctl"><span>シーズン</span><div class="views" id="seasons"></div></div>
-<input aria-label="名前で探す" autocomplete="off" class="find" hidden id="find" placeholder="名前で探す" type="search"/>
-<div class="who" id="who"></div>
-</section>
-<section class="content-card"><h2>いつ届いたか</h2>
+<section class="content-card"><div class="head"><h2>いつ届いたか</h2><button class="open" id="open" type="button">＋ 人を選ぶ</button></div>
 <div class="ctl"><span>見方</span><div class="views" id="views"><button data-view="part" type="button">時間帯ごと</button><button data-view="day" type="button">日ごと</button><button data-view="stone" type="button">節目ごと</button></div></div>
-<p class="none" hidden id="none">名前を選ぶと、ここに並びます。</p>
+<p class="none" hidden id="none">「人を選ぶ」で選んだ人が、ここに並びます。</p>
 <div class="table-scroll" tabindex="0"><table class="pace" id="pace"></table></div>
 </section>
 <div class="page-nav"><a href="index.html">&larr; スタダナビゲーションへ戻る</a></div>
 </main>
+<dialog aria-labelledby="sheetTitle" class="sheet" id="sheet">
+<div class="sheet-head"><div class="sheet-top"><h2 id="sheetTitle">比べる人を選ぶ</h2><button aria-label="閉じる" class="shut" id="shut" type="button">×</button></div>
+<div class="views" id="seasons"></div>
+<input aria-label="名前で探す" autocomplete="off" class="find" hidden id="find" placeholder="名前で探す" type="search"/></div>
+<div class="who" id="who"></div>
+<div class="sheet-foot"><button id="done" type="button"></button></div>
+</dialog>
 <script>
 // All times are game times (JST) written as they appear in the game; they are compared as plain numbers, so the reader's time zone does not matter.
 const SEASONS={PK1:'2026-07-25T11:00',PK2:'2026-10-10T11:00',PK3:'2026-12-19T11:00'};
@@ -140,6 +160,7 @@ function draw(){
  const cols=picked.map(k=>ALL.find(c=>c.key===k)), sides=view==='part'?2:1;
  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
  document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',picked.includes(b.dataset.key)));
+ $('done').textContent=cols.length?cols.length+'人を並べて見る':'閉じる';
  $('none').hidden=cols.length>0;
  $('pace').hidden=!cols.length;
  if(!cols.length)return;
@@ -154,9 +175,10 @@ const plain=t=>t.normalize('NFKC').toLowerCase();
 function list(){
  const all=ALL.filter(c=>season==='all'||c.season===season), word=plain($('find').value.trim());
  $('find').hidden=ALL.length<=12;
+ $('sheet').classList.toggle('many',ALL.length>12);
  const hit=all.filter(c=>plain(c.name).includes(word));
  document.querySelectorAll('#seasons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.season===season));
- $('who').innerHTML=hit.map(c=>'<button data-key="'+esc(c.key)+'" type="button">'+(season==='all'?'<small>'+c.season+'</small>':'')+esc(c.name)+'</button>').join('')||'<p class="none">見つかりません。</p>';
+ $('who').innerHTML=hit.map(c=>'<button data-key="'+esc(c.key)+'" type="button"><i aria-hidden="true">✓</i><strong>'+esc(c.name)+'</strong><small>'+(season==='all'?c.season+'　':'')+('p10k' in c.at?'威信1万 '+dayName(c.at.p10k):'')+'</small></button>').join('')||'<p class="none">見つかりません。</p>';
  $('who').scrollTop=0;
 }
 function toggle(k){picked=picked.includes(k)?picked.filter(x=>x!==k):[...picked,k];
@@ -190,6 +212,15 @@ function byStone(cols){
 }
 $('seasons').innerHTML=[...names].reverse().map(s=>'<button data-season="'+s+'" type="button">'+s+'</button>').join('')+'<button data-season="all" type="button">すべて</button>';
 $('seasons').addEventListener('click',e=>{const b=e.target.closest('button');if(b){season=b.dataset.season;list();draw()}});
+// the page behind keeps its width while the list is open, so nothing shifts sideways when the scroll bar goes
+$('open').addEventListener('click',()=>{document.body.style.paddingRight=innerWidth-document.documentElement.clientWidth+'px';$('sheet').showModal();history.pushState({who:1},'')});
+// the phone's back button closes the list instead of leaving the page
+addEventListener('popstate',()=>{if($('sheet').open)$('sheet').close()});
+if(history.state&&history.state.who)history.replaceState(null,'');
+$('sheet').addEventListener('close',()=>{document.body.style.paddingRight='';if(history.state&&history.state.who)history.back()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
+$('shut').addEventListener('click',()=>$('sheet').close());
+$('done').addEventListener('click',()=>$('sheet').close());
 $('find').addEventListener('input',()=>{list();draw()});
 $('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.key)});
 $('pace').addEventListener('click',e=>{const b=e.target.closest('.drop');if(b)toggle(b.dataset.key)});
