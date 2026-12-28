@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#1f3443" name="theme-color"/>
+<title>スタダの記録</title>
+<meta content="PKシーズンで、初めてのLv5〜Lv8土地、侍大将、威信1万に、いつ届いたかの記録です。" name="description"/>
+<style>
+:root{--paper:#f6f3ed;--ink:#202a30;--navy:#1f3443;--navy2:#29495d;--gold:#b38a45;--line:#dde2df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--navy2);overflow-wrap:anywhere}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(31,52,67,.97);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 2px 14px rgba(0,0,0,.15)}
+.topbar-inner{max-width:1080px;margin:auto;height:60px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.back-link{color:#fff;text-decoration:none;font-size:14px;white-space:nowrap;padding:10px 0}
+.topbar-title{font-weight:900;font-size:15px}
+.layout{max-width:1080px;margin:auto;padding:22px 14px 80px}
+h1{font-size:clamp(25px,5vw,34px);line-height:1.3;margin:4px 0 14px;color:var(--navy)}
+.content-card{padding:22px 26px;margin-bottom:16px;container-type:inline-size}
+h2{font-size:24px;line-height:1.35;margin:0 0 12px;color:var(--navy)}
+p,li{font-size:15px}
+p,ul,ol{max-width:none}
+ul,ol{padding-left:22px}
+.table-scroll{overflow-x:auto;margin:0}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{border:1px solid #dfe4e1;padding:8px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+th{background:#eef1ef;text-align:center;white-space:nowrap}
+.page-nav{text-align:center;margin-top:20px}
+.page-nav a{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 18px;font-weight:800;font-size:14px;text-decoration:none}
+button,input{font:inherit}
+.content-card{background:#fff;border:1px solid var(--line);border-radius:18px}
+.lead{margin:0 0 18px}
+h2{font-size:20px}
+@media(max-width:650px){.content-card{padding:17px 15px}}
+/* three views of the same records: by part of the day (default), by day (short) and by milestone */
+.ctl{display:grid;grid-template-columns:64px minmax(0,460px);align-items:center;margin:0 0 10px;font-size:13px;font-weight:800}
+.views{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px}
+.order{margin:0 0 8px;font-size:13px;color:#5d6970}
+.views button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+/* the label columns and the reader's own stay in place while the records scroll sideways */
+.pace{--day:70px;--part:56px;--stone:90px;--col:84px;min-width:calc(var(--lead) + var(--n)*var(--col));table-layout:fixed;border-collapse:separate;border-spacing:0;border:solid #dfe4e1;border-width:1px 0 0 1px}
+.pace th,.pace td{border-width:0 1px 1px 0}
+.pace .corner,.pace .side,.pace .part{position:sticky;left:0;z-index:2}
+.pace .part{left:var(--day)}
+.pace th,.pace td{padding:6px;font-variant-numeric:tabular-nums}
+.pace thead th{padding:8px 4px;font-size:14px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+.pace thead small{display:block;font-size:12px;font-weight:400;color:#5d6970}
+.c-day{width:var(--day)}.c-part{width:var(--part)}.c-stone{width:var(--stone)}
+.pace .corner,.pace .part{background:#eef1ef}
+.pace .part{font-weight:400}
+.pace tbody td,.pace .part{border-bottom-color:#edf0ee}
+.pace .first>*{border-top:2px solid #b9c4be}
+.pace tbody th{vertical-align:middle;font-size:14px}
+.pace .me{background:#fbf5e9;position:sticky;left:var(--lead);z-index:1;box-shadow:1px 0 0 #dfe4e1}
+.chip{border-radius:9px;padding:4px 8px;margin:0 0 5px;line-height:1.4;background:var(--b);color:var(--t)}
+.chip:last-child{margin-bottom:0}
+.chip strong{display:block;font-size:14px}
+.chip strong,.chip span{white-space:nowrap}
+.chip span{font-size:13px}
+.lv5{--b:#dceafa;--t:#1f2f3a}.lv6{--b:#a8cbf0;--t:#14222c}.lv7{--b:#2a69ad;--t:#fff}.lv8{--b:#1b3558;--t:#fff}
+.samurai{--b:#f1d897;--t:#33260a}.p10k{--b:#7d5a1c;--t:#fff}
+.end{padding:3px 6px!important;text-align:center;font-size:12px;font-weight:800;color:#7a5a20;background:#fff8e8;border-top:2px dashed var(--gold)!important;border-bottom:2px dashed var(--gold)!important}
+.pace td .day{display:block}
+.gap{display:block;font-size:12px;color:#5d6970}
+.best{display:block;width:fit-content;white-space:nowrap;margin-top:2px;border-radius:6px;padding:0 6px;font-size:11px;font-weight:800;background:#f1d897;color:#33260a}
+@media(max-width:520px){.ctl{grid-template-columns:58px 1fr}.views{gap:5px}.views button{padding:9px 2px;font-size:13px}.pace{--day:46px;--part:34px;--stone:56px;--col:68px}.pace th,.pace td{padding:5px 2px}.pace tbody th{font-size:13px}.chip{padding:4px 3px 4px 5px}.chip strong{font-size:13px}.chip span{font-size:12px}}
+/* own times */
+.mine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mine-grid label{display:block;font-size:14px;font-weight:800}
+.mine-grid input{display:block;width:100%;height:44px;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+.mine-grid output{display:block;min-height:22px;font-size:13px;font-weight:400;color:var(--muted)}
+.mine-grid output.bad{color:#a5342c}
+.clear{margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 18px;font-weight:800;font-size:14px;color:var(--navy2);cursor:pointer}
+@media(max-width:760px){.mine-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mine-grid{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="back-link" href="index.html">&larr; ガイドへ</a><div class="topbar-title">スタダの記録</div>
+<a aria-label="真戦データ帳に戻る" class="back-link" href="https://ry12346.github.io/" style="margin-left:auto">データ帳へ</a></div></header>
+<main class="layout">
+<h1>スタダの記録</h1>
+<p class="lead">それぞれの節目に、いつ届いたかの記録です。シーズンが始まった日を1日目としています。</p>
+<section class="content-card"><h2>いつ届いたか</h2>
+<div class="ctl"><span>シーズン</span><div class="views" id="seasons"></div></div>
+<div class="ctl"><span>見方</span><div class="views" id="views"><button data-view="part" type="button">時間帯ごと</button><button data-view="day" type="button">日ごと</button><button data-view="stone" type="button">節目ごと</button></div></div>
+<p class="order" id="order"></p>
+<div class="table-scroll" tabindex="0"><table class="pace" id="pace"></table></div>
+</section>
+<section class="content-card"><h2>自分の記録と比べる</h2>
+<p>ゲーム内の「戦国実録」にある日時を入れると、上の表に自分の列が増えます。</p>
+<div class="mine-grid" id="mine"></div>
+<button class="clear" id="clear" type="button">入力を消す</button>
+</section>
+<div class="page-nav"><a href="index.html">&larr; スタダナビゲーションへ戻る</a></div>
+</main>
+<script>
+// All times are game times (JST) written as they appear in the game; they are compared as plain numbers, so the reader's time zone does not matter.
+const SEASONS={PK1:'2026-07-25T11:00',PK2:'2026-10-10T11:00',PK3:'2026-12-19T11:00'};
+const STONES=[['lv5','Lv5土地'],['lv6','Lv6土地'],['samurai','侍大将'],['lv7','Lv7土地'],['lv8','Lv8土地'],['p10k','威信1万']];
+// Names as shown in the game. No ranks here.
+const RECORDS=[
+ {season:'PK3',name:'高原万葉',lv5:'2026-12-19T14:41',lv6:'2026-12-19T23:13',lv7:'2026-12-21T05:28',samurai:'2026-12-21T06:17',lv8:'2026-12-22T23:01',p10k:'2026-12-23T01:16'},
+ {season:'PK3',name:'とみー',lv5:'2026-12-19T14:17',lv6:'2026-12-20T07:38',lv7:'2026-12-21T01:00',samurai:'2026-12-21T09:04',lv8:'2026-12-21T13:03',p10k:'2026-12-23T08:23'},
+ {season:'PK3',name:'光宙月兎',lv5:'2026-12-19T15:39',lv6:'2026-12-20T11:21',samurai:'2026-12-21T10:36',lv7:'2026-12-21T13:25',lv8:'2026-12-22T13:08',p10k:'2026-12-23T13:52'},
+ {season:'PK3',name:'本願寺金糸雀',lv5:'2026-12-19T14:24',lv6:'2026-12-19T20:17',lv7:'2026-12-21T00:17',samurai:'2026-12-21T00:18',lv8:'2026-12-22T21:01',p10k:'2026-12-24T17:16'},
+ {season:'PK3',name:'大谷頼親',lv5:'2026-12-19T15:30',lv6:'2026-12-20T15:04',samurai:'2026-12-21T08:32',lv7:'2026-12-21T14:47',lv8:'2026-12-23T07:16',p10k:'2026-12-24T01:43'},
+ {season:'PK2',name:'大谷頼親',lv5:'2026-10-10T15:27',lv6:'2026-10-11T17:57',samurai:'2026-10-13T00:30',lv7:'2026-10-13T18:57',lv8:'2026-10-14T13:29',p10k:'2026-10-16T03:17'},
+ {season:'PK1',name:'大谷頼親',lv5:'2026-07-25T14:42',lv6:'2026-07-26T12:04',samurai:'2026-07-28T00:33',lv7:'2026-07-28T00:51',lv8:'2026-07-29T22:56',p10k:'2026-07-30T16:52'}
+];
+const $=id=>document.getElementById(id), KEY='stada-pace-mine';
+const mins=t=>{const m=/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(t);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])/6e4:NaN};
+const names=Object.keys(SEASONS);
+// the season a time belongs to: the last one that had started by then
+function seasonOf(t){return names.filter(s=>mins(SEASONS[s])<=mins(t)).pop()}
+// minutes since 0:00 of the opening day, and the same moment in words: 3日目 朝8:32
+const DAY=1440, day0=s=>Math.floor(mins(SEASONS[s])/DAY)*DAY;
+const at=(t,s)=>mins(t)-day0(s);
+const PARTS=[[0,'深夜'],[5,'朝'],[11,'昼'],[16,'夕方'],[19,'夜']];
+const part=h=>PARTS.filter(([from])=>h>=from).pop()[1];
+const say=m=>{const h=Math.floor(m%DAY/60);return Math.floor(m/DAY)+1+'日目 '+part(h)+h+':'+String(m%60).padStart(2,'0')};
+const BONUS_END=48*60; // the opening bonus lasts 48 hours
+let mine={};
+try{mine=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+
+const MAX_DAYS=14;
+function myPoint(k){const t=mine[k];if(!t)return null;const s=seasonOf(t);if(!s)return {bad:'PK1の開始より前の日時です'};
+ const m=at(t,s);return m>=MAX_DAYS*DAY?{bad:s+'の'+(MAX_DAYS+1)+'日目以降の日時です'}:{t,s,m}}
+
+// one column per record: newest season first, then whoever reached 威信1万 first. The reader's own comes first
+let season=names[names.length-1];
+const ALL=[...names].reverse().flatMap(s=>{
+ const list=RECORDS.filter(r=>r.season===s).map(r=>({season:s,name:r.name,at:Object.fromEntries(STONES.filter(([k])=>r[k]).map(([k])=>[k,at(r[k],s)]))}));
+ list.sort((a,b)=>(a.at.p10k??Infinity)-(b.at.p10k??Infinity));
+ return list});
+function columns(){
+ const cols=ALL.filter(c=>season==='all'||c.season===season);
+ const my={}; STONES.forEach(([k])=>{const p=myPoint(k);if(p&&!p.bad)my[k]=p.m});
+ return Object.keys(my).length?[{name:'自分',me:true,at:my},...cols]:cols;
+}
+const VIEWS=['part','day','stone'], VIEW_KEY='stada-pace-view';
+let view=VIEWS[0];
+try{const v=localStorage.getItem(VIEW_KEY);if(VIEWS.includes(v))view=v}catch(e){}
+function draw(){
+ const cols=columns(), cls=c=>c.me?' class="me"':'';
+ const sides=view==='part'?2:1;
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ const head='<colgroup>'+(view==='stone'?'<col class="c-stone"/>':'<col class="c-day"/>'+(sides===2?'<col class="c-part"/>':''))+cols.map(()=>'<col/>').join('')+'</colgroup><thead><tr><td class="corner" colspan="'+sides+'"></td>'+cols.map(c=>'<th'+cls(c)+'>'+(season==='all'&&!c.me?'<small>'+c.season+'</small>':'')+c.name+'</th>').join('')+'</tr></thead>';
+ document.querySelectorAll('#seasons button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.season===season));
+ $('order').textContent=season==='all'?'シーズンごとに、威信1万に届いた順です。':'威信1万に届いた順です。';
+ $('order').hidden=cols.filter(c=>!c.me).length<2;
+ $('pace').style.setProperty('--n',cols.length);
+ $('pace').style.setProperty('--lead',{part:'calc(var(--day) + var(--part))',day:'var(--day)',stone:'var(--stone)'}[view]);
+ $('pace').innerHTML=head+'<tbody>'+(view==='stone'?byStone(cols,cls):byDay(cols,cls,view==='part'))+'</tbody>';
+}
+const time=m=>say(m).split(' ')[1], dayName=m=>say(m).split(' ')[0];
+// Rows run in time order. With parts, each day is split into 深夜, 朝, … so a chip further up is always earlier; parts with no record are left out.
+function byDay(cols,cls,parts){
+ const last=Math.floor(Math.max(...cols.flatMap(c=>Object.values(c.at)))/DAY), s=names[names.length-1];
+ const end=mins(SEASONS[s])-day0(s)+BONUS_END;
+ const inside=(c,from,to)=>STONES.filter(([k])=>c.at[k]>=from&&c.at[k]<to).sort((a,b)=>c.at[a[0]]-c.at[b[0]]);
+ const clock=m=>Math.floor(m%DAY/60)+':'+String(m%60).padStart(2,'0');
+ let h='';
+ for(let d=0;d<=last;d++){
+  const a=d*DAY,b=a+DAY,rows=[];
+  const cuts=[...new Set([...(parts?PARTS.map(([f])=>a+f*60):[a]),...(end>a&&end<b?[end]:[]),b])].sort((x,y)=>x-y);
+  for(let i=0;i<cuts.length-1;i++){
+   const from=cuts[i],to=cuts[i+1];
+   if(from===end) rows.push('<td class="end" colspan="'+(cols.length+(parts?1:0))+'">スタダ終了（'+time(end)+'）</td>');
+   if(cols.some(c=>inside(c,from,to).length)) rows.push((parts?'<th class="part" scope="row">'+part(Math.floor(from%DAY/60))+'</th>':'')
+    +cols.map(c=>'<td'+cls(c)+'>'+inside(c,from,to).map(([k,n])=>'<div class="chip '+k+'"><strong>'+n+'</strong><span>'+(parts?clock:time)(c.at[k])+'</span></div>').join('')+'</td>').join(''));
+  }
+  if(!rows.length) rows.push((parts?'<th class="part"></th>':'')+cols.map(c=>'<td'+cls(c)+'></td>').join(''));
+  h+=rows.map((r,i)=>'<tr'+(i?'':' class="first"')+'>'+(i?'':'<th class="side" scope="rowgroup" rowspan="'+rows.length+'">'+(d+1)+'日目</th>')+r+'</tr>').join('');
+ }
+ return h;
+}
+const gap=m=>m<60?'+'+m+'分':'+'+Math.round(m/60)+'時間';
+function byStone(cols,cls){
+ return STONES.map(([k,n])=>{const best=Math.min(...cols.map(c=>c.at[k]??Infinity));
+  return '<tr><th class="side" scope="row">'+n+'</th>'+cols.map(c=>'<td'+cls(c)+'>'+(k in c.at?'<span class="day">'+dayName(c.at[k])+'</span>'+time(c.at[k])+(c.at[k]===best?'<span class="best">最速</span>':'<span class="gap">'+gap(c.at[k]-best)+'</span>'):'—')+'</td>').join('')+'</tr>'}).join('');
+}
+$('seasons').innerHTML=[...names].reverse().map(s=>'<button data-season="'+s+'" type="button">'+s+'</button>').join('')+'<button data-season="all" type="button">すべて</button>';
+$('seasons').addEventListener('click',e=>{const b=e.target.closest('button');if(b){season=b.dataset.season;draw()}});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.view;
+ try{localStorage.setItem(VIEW_KEY,view)}catch(e){} draw()});
+$('mine').innerHTML=STONES.map(([k,n])=>'<label>'+(k==='p10k'||k==='samurai'?n:'初めての'+n)+'<input data-k="'+k+'" type="datetime-local"/><output></output></label>').join('');
+function outputs(){document.querySelectorAll('#mine input').forEach(i=>{const p=myPoint(i.dataset.k), o=i.nextElementSibling;
+ o.className=p&&p.bad?'bad':''; o.textContent=!p?'':p.bad||p.s+'の'+say(p.m)})}
+document.querySelectorAll('#mine input').forEach(i=>{i.value=mine[i.dataset.k]||'';
+ i.addEventListener('input',()=>{if(i.value)mine[i.dataset.k]=i.value;else delete mine[i.dataset.k];
+  try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){} refresh()})});
+$('clear').addEventListener('click',()=>{mine={};try{localStorage.removeItem(KEY)}catch(e){} document.querySelectorAll('#mine input').forEach(i=>i.value='');refresh()});
+function refresh(){draw();outputs()}
+
+refresh();
+</script>
+</body>
+</html>
